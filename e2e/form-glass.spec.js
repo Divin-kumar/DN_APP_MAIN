@@ -151,6 +151,13 @@ for (const width of [320, 430]) for (const theme of ['light', 'dark']) {
       expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
       await testInfo.attach(`${kind}-${theme}`, { body: await page.screenshot({ animations: 'disabled' }), contentType: 'image/png' });
       await dialog.getByRole('button', { name: 'Close dialog' }).click();
+      // Repeat was changed above; Transaction protects that unsaved draft.
+      if (kind === 'Transaction') {
+        const discard = dialog.getByRole('button', { name: 'Discard changes', exact: true });
+        await expect(discard).toBeVisible();
+        await discard.click();
+      }
+      await expect(dialog).toHaveCount(0);
     }
     expect(errors).toEqual([]);
   });

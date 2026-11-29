@@ -139,33 +139,34 @@ test('Action feedback remains available during keyboard focus and hover', async 
       message: 'Choose View to return to Moments',
       type: 'success',
       action: { label: 'View', to: '/events' },
-      duration: 450,
+      // Allow CI to acquire focus before the synthetic toast expires.
+      duration: 2000,
     } });
   });
   await showShortAction();
   const toast = page.getByRole('status').filter({ hasText: 'Choose View to return to Moments' });
   const view = toast.getByRole('button', { name: 'View' });
   await view.focus();
-  await page.waitForTimeout(620);
+  await page.waitForTimeout(2200);
   await expect(toast).toBeVisible();
   await view.evaluate((button) => button.blur());
-  await expect(toast).toHaveCount(0, { timeout: 1500 });
+  await expect(toast).toHaveCount(0, { timeout: 3000 });
 
   await showShortAction();
   await toast.hover();
-  await page.waitForTimeout(620);
+  await page.waitForTimeout(2200);
   await expect(toast).toBeVisible();
   await page.mouse.move(0, 0);
-  await expect(toast).toHaveCount(0, { timeout: 1500 });
+  await expect(toast).toHaveCount(0, { timeout: 3000 });
 
   // Pointer departure must not resume dismissal while the action retains focus.
   await showShortAction();
   await toast.hover();
   await view.focus();
   await page.mouse.move(0, 0);
-  await page.waitForTimeout(620);
+  await page.waitForTimeout(2200);
   await expect(toast).toBeVisible();
   await view.evaluate((button) => button.blur());
-  await expect(toast).toHaveCount(0, { timeout: 1500 });
+  await expect(toast).toHaveCount(0, { timeout: 3000 });
   expect(errors).toEqual([]);
 });

@@ -136,7 +136,7 @@ test('tablet Activity titles fit beside the sidebar and keyboard actions return 
   await seedGuest(page, { theme: 'light' });
   await page.goto('/activities');
   const grid = page.locator('.event-activity-list');
-  await expect.poll(() => grid.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(1);
+  await expect.poll(() => grid.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(2);
   const open = page.getByRole('button', { name: 'Open Book a lakeside stay', exact: true });
   const title = open.locator('strong');
   expect(await title.evaluate(el => el.scrollHeight <= el.clientHeight + 1)).toBe(true);

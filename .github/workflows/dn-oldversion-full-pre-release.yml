@@ -73,7 +73,8 @@ jobs:
         if: always()
         run: |
           if test -f .verification-full-browser.log; then
-            tail -n 180 .verification-full-browser.log
+            # Keep every failed assertion visible, not just the final few failures.
+            tail -n 1500 .verification-full-browser.log
           fi
       - name: Build release candidate
         env:

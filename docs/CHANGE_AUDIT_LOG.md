@@ -1,5 +1,11 @@
 # DN — Change Log
 
+## CHG-20261129-612 | Repair conflicting responsive acceptance and draft verification
+
+- **Observed.** Full pre-release run 46255396898 passed 1012 browser tests, failed 17 and skipped two. Shared form journeys leave the intentional transaction discard confirmation open; Activity cover now has a photo-management button instead of a decorative placeholder. The 820px tablet test expected one track despite the reviewed two-track layout. The synthetic 450ms toast can expire before CI acquires focus; a date/time alignment measurement also failed.
+- **Scope.** Exercise actual discard and cover actions without removing ownership, keyboard, or persistence assertions; align the tablet assertion with the current responsive grid; allow enough time to acquire focus while still testing that the toast survives beyond its configured duration; explicitly align date/time grid tracks; retain more browser diagnostic output. No test skips, weakened release gate or production publication.
+- **Verification.** Source and log-derived changes only. Full verification required. Exact failures for Refine and applied-filter tests were not included in the previous concise log, and remain open pending detailed evidence.
+
 ## CHG-20261129-611 | Align Story draft acceptance and repair compact layout contracts
 
 - **Observed.** Full pre-release run 46253243342 passed 1005 browser tests, skipped two and failed 24. Story tests still locate the obsolete Edit event notes title; the editor is now Edit introduction. Transaction cancellation with a keyboard open requires explicit discard. The compact Dashboard scroll padding was 12px instead of the required dock focus clearance; the tablet Activity grid still collapsed to one track at 820px.

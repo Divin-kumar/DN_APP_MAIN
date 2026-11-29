@@ -122,7 +122,9 @@ test('Activity cover stays with its owner and reflects the chosen Detail photo',
   const unrelated = page.getByRole('group', { name: 'Open A different activity with the same ID', exact: true });
   await expect(own.locator('.dn-v2-activity-cover img')).toBeVisible();
   await expect(unrelated.locator('.dn-v2-activity-cover img')).toHaveCount(0);
-  await expect(unrelated.locator('.dn-v2-activity-cover-symbol')).toBeVisible();
+  // A photo-management action now replaces the decorative fallback glyph.
+  // Preserve the no-cross-owner-image assertion above and verify the real control.
+  await expect(unrelated.getByRole('button', { name: 'Manage photos for A different activity with the same ID', exact: true })).toBeVisible();
   await page.goto('/events/moment-one/activities/shared');
   await page.getByRole('button', { name: 'Choose cover photo', exact: true }).click();
   const picker = page.getByRole('dialog', { name: 'Choose cover photo' });
