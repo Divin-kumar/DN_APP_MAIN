@@ -26,6 +26,12 @@ jobs:
       - name: Install locked dependencies
         id: install
         run: npm ci --no-audit --no-fund
+      - name: Verify core E2E discovery (inventory changes only)
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[verify-e2e-inventory]')
+        run: |
+          set -o pipefail
+          npm run test:e2e -- --list | tee /tmp/dn-core-e2e-inventory.log
+          grep '^Total:' /tmp/dn-core-e2e-inventory.log
       - name: Run Node unit tests
         run: npm test
       - name: Lint application and tests

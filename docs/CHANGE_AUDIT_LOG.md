@@ -1,5 +1,12 @@
 # DN — Change Log
 
+## CHG-20261129-615 | Reduce routine browser release coverage to business-critical journeys
+
+- **Observed.** Previous exhaustive full run discovered 1031 cases. Focused run 46266400733 at 8fe3e0c passed 48 and failed one animated-toast case; all six previously failing spec files, including toast, remain in the core suite.
+- **Scope.** Use a 46-spec release allowlist (approximately 300 cases based on previous results). Keep the exhaustive configuration and every historical spec available on demand, and provide a manual extended coverage option in the full verification workflow. Core selection covers account isolation, Guest records, backup/restore, originals, finances, recurring plans, Tasks, Moments, Activities, Story/PDF, filters and essential responsive interaction. All four selected shards and preservation checks remain blocking when full verification is required.
+- **Compatibility.** No application code, version, Guest tour, backend, production target or individual browser assertion changed. Less routine cosmetic/legacy coverage is an explicit speed tradeoff. The pending v2.3.14 release remains full-gated, including the known failing toast spec. No production publication requested.
+- **Verification.** Source-derived selection checked against the current tree; the ordinary governance run lists the actual core inventory without executing browser cases. Runtime and release results are unverified at commit time.
+
 ## CHG-20261129-614 | Target remaining v2.3.14 responsive regressions
 
 - **Observed.** Full run 46263520340 at 38c45690 passed 1013, failed 16 and skipped two. Six specs account for the failures. CI-only optimization 70bfd8a subsequently passed governance and development publication.

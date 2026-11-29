@@ -5,6 +5,13 @@ on:
   push:
     branches: [OldVersion]
   workflow_dispatch:
+    inputs:
+      coverage:
+        description: 'Core release checks (default) or exhaustive historical regression checks'
+        required: true
+        default: release
+        type: choice
+        options: [release, extended]
 permissions:
   contents: read
 jobs:
@@ -55,10 +62,10 @@ jobs:
         if: success()
         run: |
           {
-            echo "## Full pre-release verification passed"
+            echo "## Preservation and non-browser checks passed"
             echo "- Branch: OldVersion"
             echo "- Source SHA: $GITHUB_SHA"
-            echo "- Offline/PDF/originals, upgrade, Node, lint, build, docs and security: passed in this job; all four browser shards must also succeed"
+            echo "- Offline/PDF/originals, upgrade, Node, lint, build, docs and security: passed in this job; all four selected browser shards must also succeed"
             echo "- This workflow does not publish to Firebase or Vercel"
           } >> "$GITHUB_STEP_SUMMARY"
   browser:
@@ -82,9 +89,19 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Verify responsive browser journeys (shard ${{ matrix.shard }}/4)
+      - name: Verify selected browser coverage (shard ${{ matrix.shard }}/4)
         id: browser
-        run: npm run test:e2e -- --workers=2 --shard=${{ matrix.shard }}/4 > .verification-full-browser.log 2>&1
+        env:
+          COVERAGE: ${{ inputs.coverage || 'release' }}
+        run: |
+          set -euo pipefail
+          case "$COVERAGE" in
+            release) command=test:e2e ;;
+            extended) command=test:e2e:extended ;;
+            *) echo "::error::Unknown browser coverage"; exit 1 ;;
+          esac
+          echo "Browser coverage: $COVERAGE" >> "$GITHUB_STEP_SUMMARY"
+          npm run "$command" -- --workers=2 --shard=${{ matrix.shard }}/4 > .verification-full-browser.log 2>&1
       - name: Preserve browser evidence
         if: always() && (steps.browser.outcome == 'success' || steps.browser.outcome == 'failure')
         uses: actions/upload-artifact@v4
