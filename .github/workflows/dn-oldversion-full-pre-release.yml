@@ -23,7 +23,7 @@ jobs:
           node-version: '22'
           cache: npm
       - name: Install locked dependencies
-        run: npm ci
+        run: npm ci --no-audit --no-fund
       - name: Check dependency advisories
         run: npm audit --audit-level=moderate
       - name: Verify Node tests and lint
@@ -34,48 +34,6 @@ jobs:
         run: npm run check:docs
       - name: Install Chromium for pre-release tests only
         run: npx playwright install --with-deps chromium
-      # Catch version/About regressions before spending time on the broad suite.
-      - name: Check release information first
-        run: npx playwright test e2e/iphone-about-premium.spec.js e2e/release-phase9.spec.js --workers=2 > .verification-release-preflight.log 2>&1
-      - name: Retain release preflight evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-preflight-${{ github.sha }}
-          retention-days: 7
-          include-hidden-files: true
-          path: |
-            .verification-release-preflight.log
-            .verification/browser-results.json
-            .verification/browser-results
-      - name: Print release preflight result
-        if: always()
-        run: |
-          if test -f .verification-release-preflight.log; then
-            tail -n 100 .verification-release-preflight.log
-          fi
-      # Two workers match the verified focused suites; retain all full-suite cases.
-      - name: Verify responsive browser journeys
-        id: browser
-        run: npm run test:e2e -- --workers=2 > .verification-full-browser.log 2>&1
-      - name: Preserve browser failure evidence
-        if: always() && (steps.browser.outcome == 'success' || steps.browser.outcome == 'failure')
-        uses: actions/upload-artifact@v4
-        with:
-          name: full-browser-evidence-${{ github.sha }}
-          retention-days: 7
-          include-hidden-files: true
-          path: |
-            .verification-full-browser.log
-            .verification/browser-results.json
-            .verification/browser-results
-      - name: Print concise browser results
-        if: always()
-        run: |
-          if test -f .verification-full-browser.log; then
-            # Keep every failed assertion visible, not just the final few failures.
-            tail -n 1500 .verification-full-browser.log
-          fi
       - name: Build release candidate
         env:
           VITE_DEPLOY_ENV: Production
@@ -100,6 +58,47 @@ jobs:
             echo "## Full pre-release verification passed"
             echo "- Branch: OldVersion"
             echo "- Source SHA: $GITHUB_SHA"
-            echo "- Chromium, offline/PDF/originals, upgrade, Node, lint, build, docs and security: passed"
+            echo "- Offline/PDF/originals, upgrade, Node, lint, build, docs and security: passed in this job; all four browser shards must also succeed"
             echo "- This workflow does not publish to Firebase or Vercel"
           } >> "$GITHUB_STEP_SUMMARY"
+  browser:
+    if: >-
+      github.ref == 'refs/heads/OldVersion' &&
+      (github.event_name == 'workflow_dispatch' ||
+       contains(github.event.head_commit.message, '[verify-full]'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Verify responsive browser journeys (shard ${{ matrix.shard }}/4)
+        id: browser
+        run: npm run test:e2e -- --workers=2 --shard=${{ matrix.shard }}/4 > .verification-full-browser.log 2>&1
+      - name: Preserve browser evidence
+        if: always() && (steps.browser.outcome == 'success' || steps.browser.outcome == 'failure')
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-browser-evidence-${{ github.sha }}-shard-${{ matrix.shard }}
+          retention-days: 7
+          include-hidden-files: true
+          path: |
+            .verification-full-browser.log
+            .verification/browser-results.json
+            .verification/browser-results
+      - name: Print browser results
+        if: always()
+        run: |
+          if test -f .verification-full-browser.log; then
+            tail -n 1500 .verification-full-browser.log
+          fi

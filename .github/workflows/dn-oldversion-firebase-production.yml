@@ -35,8 +35,6 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - name: Install locked dependencies
-        run: npm ci
       - name: Choose verification tier
         id: verification
         shell: bash
@@ -66,18 +64,9 @@ jobs:
           fi
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
           echo "Verification tier: $mode for v$version" >> "$GITHUB_STEP_SUMMARY"
-      - name: Check dependency advisories
-        run: npm audit --audit-level=moderate
-      - name: Verify unit tests and lint
-        run: |
-          npm test
-          npm run lint
-      - name: Build production release
-        env:
-          VITE_DEPLOY_ENV: Production
-        run: npm run build
       - name: Require successful full pre-release verification for exact source SHA
         if: steps.verification.outputs.mode == 'full'
+        id: full_gate
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -94,7 +83,8 @@ jobs:
               echo "Verified completed independent full pre-release checks for $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
-            if jq -e --arg sha "$GITHUB_SHA" '.workflow_runs | any(.[]; .head_sha == $sha and .head_branch == "OldVersion" and .status == "completed" and (.conclusion == "failure" or .conclusion == "cancelled" or .conclusion == "timed_out" or .conclusion == "action_required"))' <<< "$runs" > /dev/null; then
+            # An older failed attempt must not defeat a newer in-progress retry.
+            if jq -e --arg sha "$GITHUB_SHA" '[.workflow_runs[] | select(.head_sha == $sha and .head_branch == "OldVersion" and .conclusion != "skipped")] | sort_by(.created_at) | last | . != null and .status == "completed" and (.conclusion != "success")' <<< "$runs" > /dev/null; then
               echo "::error::Independent full pre-release verification failed for this exact source SHA. No deployment."
               exit 1
             fi
@@ -107,6 +97,43 @@ jobs:
           done
           echo "::error::Timed out waiting for exact-SHA full pre-release verification. No deployment."
           exit 1
+      - name: Reuse successful exact-SHA fast checks
+        id: reuse
+        if: steps.verification.outputs.mode == 'fast'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "verified=false" >> "$GITHUB_OUTPUT"
+          # Only a completed, green push workflow and its actual successful smoke
+          # job count. Skipped jobs, other branches, and other SHAs never count.
+          if ! runs="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/documentation-governance.yml/runs?head_sha=${GITHUB_SHA}&branch=OldVersion&event=push&status=success&per_page=100")"; then
+            echo "::warning::Cannot look up existing checks; run fresh checks."
+            exit 0
+          fi
+          while read -r run_id; do
+            if ! jobs="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}/jobs?filter=latest&per_page=100")"; then continue; fi
+            if jq -e '.jobs | any(.[]; .name == "application-smoke-tests" and .conclusion == "success")' <<< "$jobs" >/dev/null; then
+              echo "verified=true" >> "$GITHUB_OUTPUT"
+              echo "Reused unit tests, lint and audit from exact-SHA governance run $run_id." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          done < <(jq -r --arg sha "$GITHUB_SHA" '.workflow_runs[] | select(.head_sha == $sha and .head_branch == "OldVersion" and .event == "push" and .status == "completed" and .conclusion == "success") | .id' <<< "$runs")
+      - name: Install locked dependencies (no duplicate implicit audit)
+        run: npm ci --no-audit --no-fund
+      - name: Check dependency advisories when not already verified
+        if: steps.verification.outputs.mode == 'fast' && steps.reuse.outputs.verified != 'true'
+        run: npm audit --audit-level=moderate
+      - name: Verify unit tests and lint when not already verified
+        if: steps.verification.outputs.mode == 'fast' && steps.reuse.outputs.verified != 'true'
+        run: |
+          npm test
+          npm run lint
+      - name: Build production release
+        env:
+          VITE_DEPLOY_ENV: Production
+        run: npm run build
       - name: Block duplicate or downgraded live version
         run: node scripts/check-hosting-release-version.mjs
       - name: Require configured Firebase service account
@@ -158,7 +185,7 @@ jobs:
             echo "- Firebase project: expense-tracker-divin"
             echo "- Source commit: $GITHUB_SHA"
             echo "- Verification tier: ${{ steps.verification.outputs.mode }}"
-            echo "- Always verified: unit tests, lint, dependency audit, production build, newer live version and Firebase credential"
+            echo "- Always verified: unit tests, lint and dependency audit (fresh or exact-SHA evidence), fresh production build, newer live version and Firebase credential"
             echo "- Full tier only: separately completed green full pre-release workflow verified at exact source SHA; no browser execution in production"
             echo "- Verification: live index bytes match dist/index.html"
           } >> "$GITHUB_STEP_SUMMARY"

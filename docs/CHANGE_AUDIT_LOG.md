@@ -1,5 +1,11 @@
 # DN — Change Log
 
+## CHG-20261129-613 | Deduplicate CI and parallelize full release verification
+
+- **Scope.** Reuse successful exact-commit governance smoke checks or required full verification in production; omit duplicate governance smoke on explicit release pushes. Run all browser cases once across four shards alongside offline/PDF/upgrade checks. Disable implicit npm install audits where an explicit blocking audit exists.
+- **Compatibility.** No app, Guest tour, package version, backend, Hosting target or production publication change. Keep v2.3.14 full-gated; preserve explicit deployment approval, fresh production build, newer-version guard, credentials and exact readback. Existing browser failures remain unresolved by this CI-only change.
+- **Verification.** Source-derived workflow review; actual GitHub runner and timing evidence pending. All four shards and the preservation job must pass for the full gate. No test skip or claim of green production verification.
+
 ## CHG-20261129-612 | Repair conflicting responsive acceptance and draft verification
 
 - **Observed.** Full pre-release run 46255396898 passed 1012 browser tests, failed 17 and skipped two. Shared form journeys leave the intentional transaction discard confirmation open; Activity cover now has a photo-management button instead of a decorative placeholder. The 820px tablet test expected one track despite the reviewed two-track layout. The synthetic 450ms toast can expire before CI acquires focus; a date/time alignment measurement also failed.
