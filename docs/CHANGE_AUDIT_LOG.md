@@ -1,5 +1,11 @@
 # DN — Change Log
 
+## CHG-20261129-609 | Constrain narrow Upcoming expenses action rows
+
+- **Observed.** The 28 November full pre-release run 46115676911 reported the payment button extending 5.484375 CSS px beyond its amount column at 320px, with a dark-mode row boundary and viewport clipping failure.
+- **Scope.** At up to 380px, reduce the action grid gaps and payment label padding while retaining the 12px label and minimum 44px interactive targets. No change to payment logic, stored records, focus restoration, or desktop layout. The documented layout and Guest tour already describe this same four-action row; no fixture or edition change is required.
+- **Verification.** Source-derived candidate fix only; existing planning-glass and recurring-plans browser assertions are retained unchanged. Request independent full verification of the new SHA; local build and browser execution are unavailable in this session. Other browser regressions from the prior run remain unresolved. No production publication requested by this commit.
+
 ## CHG-20261125-608 | Prepare DN v2.3.14 for production
 
 - **Scope.** Package the 18 pending development commits through d9c0169 for production. Update the installed version and About history for sign-in, Guest and offline recovery, draft protection, Moment editing, list feedback and financial screen improvements.

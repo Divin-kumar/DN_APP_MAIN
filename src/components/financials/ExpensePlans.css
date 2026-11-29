@@ -229,7 +229,7 @@ html[data-theme="dark"] .dn-expense-view-payment { color: #a0e9b8; }
 @media (max-width: 380px) {
   .dn-expense-plan-end-long { display: none; }
   .dn-expense-plan-end-short { display: inline; }
-  .dn-expense-plan-menu-actions { grid-template-columns: 44px 44px minmax(44px, 1fr) max-content; gap: 3px; }
+  .dn-expense-plan-menu-actions { grid-template-columns: 44px 44px minmax(44px, 1fr) max-content; gap: 2px; }
   .dn-expense-plan-data { column-gap: 5px; }
   .dn-expense-plan-groups { --dn-expense-date-width: 36px; }
   .dn-expense-plan-groups[data-displays-year="true"] { --dn-expense-date-width: 67px; }
@@ -424,5 +424,6 @@ html[data-theme] body .dn-expense-plan-menu-actions button { font-size:13px; fon
 html[data-theme] .dn-expense-plan-menu-actions .dn-expense-plan-record > span { font-size:12px; font-weight:700; min-height:36px; }
 @media (max-width:380px) {
   html[data-theme] body .dn-expense-plan-menu-actions button { font-size:12px; }
-  html[data-theme] .dn-expense-plan-menu-actions .dn-expense-plan-record > span { font-size:12px; padding-inline:7px; }
+  /* Preserve the 12px label and 44px button, but avoid overflowing the bill row. */
+  html[data-theme] .dn-expense-plan-menu-actions .dn-expense-plan-record > span { font-size:12px; padding-inline:4px; }
 }
