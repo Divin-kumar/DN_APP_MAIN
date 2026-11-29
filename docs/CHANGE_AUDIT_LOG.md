@@ -1,5 +1,11 @@
 # DN — Change Log
 
+## CHG-20261129-616 | Confirm reduced release inventory and stabilize toast test readiness
+
+- **Executed evidence.** Governance run 46267701686 at d1649cbf discovered exactly 300 tests in 46 files; 637 Node tests passed, lint/build/docs succeeded and audit reported zero vulnerabilities. The prior 1031-case inventory is reduced by 731 cases (70.9%). Development run 46267701420 succeeded; production was skipped.
+- **Scope.** The prior focused run failed because the animated toast action was not rendered within six frames. Wait for the mounted Dashboard and allow up to two seconds for rendering, sampling immediately when the action appears. Preserve the 17 frame measurements, animation name, 44px target assertion and console-error checks. No application or Guest tour change.
+- **Verification.** Request the reduced four-shard release verification and preservation checks using the explicit verify-full marker, with no live deployment marker. Browser results and runtime are unverified at commit time; the pending v2.3.14 release remains full-gated. The exhaustive suite remains available on demand.
+
 ## CHG-20261129-615 | Reduce routine browser release coverage to business-critical journeys
 
 - **Observed.** Previous exhaustive full run discovered 1031 cases. Focused run 46266400733 at 8fe3e0c passed 48 and failed one animated-toast case; all six previously failing spec files, including toast, remain in the core suite.

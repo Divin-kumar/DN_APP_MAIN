@@ -71,12 +71,17 @@ test('Animated success feedback keeps its 44px action target during the entire e
     return state.authReady && state.isGuest;
   });
 
+  // Wait for the mounted dashboard, not just the store's auth flag.
+  await expect(page.getByRole('button', { name: 'Open quick create menu' })).toBeVisible();
   const measurements = await page.evaluate(async () => {
     const { default: useAppStore } = await import('/src/store/useAppStore.js');
     useAppStore.getState().showToast('Moment saved', 'success', { label: 'View', to: '/events' });
     const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
-    let action = null;
-    for (let attempt = 0; attempt < 6 && !action; attempt += 1) {
+    // Begin sampling on the first rendered frame; allow a busy CI worker
+    // to commit the React update without skipping animation measurements.
+    const renderDeadline = performance.now() + 2000;
+    let action = document.querySelector('.app-toast-action');
+    while (!action && performance.now() < renderDeadline) {
       await nextFrame();
       action = document.querySelector('.app-toast-action');
     }
