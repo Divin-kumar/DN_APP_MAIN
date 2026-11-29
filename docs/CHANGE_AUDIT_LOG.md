@@ -1,5 +1,11 @@
 # DN — Change Log
 
+## CHG-20261129-610 | Stabilize tablet Activity layout and toast verification setup
+
+- **Observed.** Full pre-release run 46250742673 passed 997 browser tests, skipped two and failed 32. At 820px the Activity list had one column instead of two. Multiple synthetic toast checks write directly into the store immediately after navigation, before the initial Guest session can finish restoring (which clears transient feedback).
+- **Scope.** Allow two Activity columns at tablet widths when the available results container is at least 480px; keep phones single-column and retain the existing three-column container threshold. Wait for authenticated Guest readiness before synthetic feedback injection in the toast and motion tests. Preserve all original feedback assertions, accessibility, timings and production safety gates. No persistent data logic changed.
+- **Verification.** Source-derived candidates; require independent full verification of the new SHA. The auth timing explanation is a hypothesis pending CI. Other filter, form and Activity failures are not resolved by this change. No production publication requested.
+
 ## CHG-20261129-609 | Constrain narrow Upcoming expenses action rows
 
 - **Observed.** The 28 November full pre-release run 46115676911 reported the payment button extending 5.484375 CSS px beyond its amount column at 320px, with a dark-mode row boundary and viewport clipping failure.

@@ -50,6 +50,12 @@ test('Success toast rises on entrance, with all motion disabled by reduced-motio
   await page.setViewportSize({ width: 390, height: 844 });
   const errors = await seedGuest(page);
   await page.goto('/dashboard');
+  // Do not inject feedback while initial session restoration can clear it.
+  await page.waitForFunction(async () => {
+    const { default: store } = await import('/src/store/useAppStore.js');
+    const state = store.getState();
+    return state.authReady && state.isGuest;
+  });
   const publish = async () => page.evaluate(async () => {
     const store = (await import('/src/store/useAppStore.js')).default;
     store.getState().showToast('Saved with care', 'success', { label: 'View', to: '/tasks' });

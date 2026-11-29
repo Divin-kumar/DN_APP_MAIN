@@ -8,6 +8,12 @@ for (const [width, height] of [[320, 640], [390, 844], [430, 932]]) {
       await page.setViewportSize({ width, height });
       const errors = await seedGuest(page, { theme });
       await page.goto('/dashboard');
+  // Synthetic store writes must follow the initial auth/Guest restoration.
+  await page.waitForFunction(async () => {
+    const { default: store } = await import('/src/store/useAppStore.js');
+    const state = store.getState();
+    return state.authReady && state.isGuest;
+  });
       const originalRecords = await page.evaluate(() => ['dn_guest_eventGroups', 'dn_guest_incomes', 'dn_guest_expenses']
         .map((key) => localStorage.getItem(key)));
       const duration = await page.evaluate(async () => {
@@ -57,6 +63,12 @@ test('Animated success feedback keeps its 44px action target during the entire e
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   const errors = await seedGuest(page, { theme: 'light' });
   await page.goto('/dashboard');
+  // Synthetic store writes must follow the initial auth/Guest restoration.
+  await page.waitForFunction(async () => {
+    const { default: store } = await import('/src/store/useAppStore.js');
+    const state = store.getState();
+    return state.authReady && state.isGuest;
+  });
 
   const measurements = await page.evaluate(async () => {
     const { default: useAppStore } = await import('/src/store/useAppStore.js');
@@ -87,6 +99,12 @@ test('Animated success feedback keeps its 44px action target during the entire e
 test('Error feedback is announced as an alert and does not change saved records', async ({ page }) => {
   const errors = await seedGuest(page, { theme: 'dark' });
   await page.goto('/dashboard');
+  // Synthetic store writes must follow the initial auth/Guest restoration.
+  await page.waitForFunction(async () => {
+    const { default: store } = await import('/src/store/useAppStore.js');
+    const state = store.getState();
+    return state.authReady && state.isGuest;
+  });
   const originalRecords = await page.evaluate(() => localStorage.getItem('dn_guest_eventGroups'));
   await page.evaluate(async () => {
     const { default: useAppStore } = await import('/src/store/useAppStore.js');
@@ -109,6 +127,12 @@ test('Action feedback remains available during keyboard focus and hover', async 
   await page.setViewportSize({ width: 390, height: 844 });
   const errors = await seedGuest(page, { theme: 'dark' });
   await page.goto('/dashboard');
+  // Synthetic store writes must follow the initial auth/Guest restoration.
+  await page.waitForFunction(async () => {
+    const { default: store } = await import('/src/store/useAppStore.js');
+    const state = store.getState();
+    return state.authReady && state.isGuest;
+  });
   const showShortAction = () => page.evaluate(async () => {
     const { default: useAppStore } = await import('/src/store/useAppStore.js');
     useAppStore.setState({ toast: {
