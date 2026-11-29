@@ -1,5 +1,12 @@
 # DN — Change Log
 
+## CHG-20261129-614 | Target remaining v2.3.14 responsive regressions
+
+- **Observed.** Full run 46263520340 at 38c45690 passed 1013, failed 16 and skipped two. Six specs account for the failures. CI-only optimization 70bfd8a subsequently passed governance and development publication.
+- **Scope.** Preserve equal-width date/time controls and align label tracks; keep Refine footer labels on one line; give tablet Activity names room above status. Exercise Task's actual discard confirmation, compare chip centers and measure date/time in one frame, and wait for the mounted dashboard before synthetic toast injection. Add a six-spec opt-in focused run; no full verification until the targeted repair is assessed.
+- **Compatibility.** Responsive presentation and test setup only; no record model, Guest tour content, version or backend changes. Full release verification remains required for v2.3.14. Production not requested or triggered.
+- **Verification.** Source/log-derived candidate changes; focused runner results and physical Safari acceptance unverified at commit time.
+
 ## CHG-20261129-613 | Deduplicate CI and parallelize full release verification
 
 - **Scope.** Reuse successful exact-commit governance smoke checks or required full verification in production; omit duplicate governance smoke on explicit release pushes. Run all browser cases once across four shards alongside offline/PDF/upgrade checks. Disable implicit npm install audits where an explicit blocking audit exists.

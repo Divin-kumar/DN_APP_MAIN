@@ -415,7 +415,7 @@ html[data-theme] body .activity-date-time-row .activity-time-control > input[typ
   min-height: 44px;
 }
 html[data-theme] body .activity-date-time-row > :is(.date-field, .activity-time-field) {
-  display: grid; grid-template-rows: auto 46px; align-self: start;
+  display: grid; grid-template-rows: minmax(1.35em, auto) 46px; align-self: start;
   align-content: start; gap: 5px; margin: 0;
 }
 html[data-theme] body .activity-date-time-row > :is(.date-field, .activity-time-field) > :is(span, label) {
@@ -438,7 +438,7 @@ html[data-theme] body .activity-date-time-row :is(.date-field > span, .activity-
   html[data-theme] body .dn-expense-payment-form .dn-payment-fields { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 360px) {
-  html[data-theme] body .activity-date-time-row { grid-template-columns:minmax(0, .94fr) minmax(0, 1.06fr); }
+  html[data-theme] body .activity-date-time-row { grid-template-columns:repeat(2,minmax(0,1fr)); }
   html[data-theme] body .activity-date-time-row :is(input[type="date"], input[type="time"]) { padding-inline: 4px !important; }
   html[data-theme] body .activity-date-time-row input::-webkit-calendar-picker-indicator { width: 14px; }
   html[data-theme] body .activity-date-time-row .activity-time-control > input[type="time"] { padding-inline-end:0 !important; }
@@ -477,3 +477,12 @@ html[data-theme] body .activity-time-control > .activity-time-clear[aria-hidden=
     transition: opacity 135ms ease-out;
   }
 }
+
+/* Keep native controls aligned even when a readable date is present. */
+html[data-theme] body .activity-date-time-row > :is(.date-field, .activity-time-field) {
+  grid-template-rows: 1.35em 46px;
+  font-size: var(--dn-form-label-size);
+}
+html[data-theme] body .activity-date-time-row > .date-field { grid-column: 1; grid-row: 1; }
+html[data-theme] body .activity-date-time-row > .activity-time-field { grid-column: 2; grid-row: 1; }
+html[data-theme] body .activity-date-time-row > .dn-date-field-readable { grid-column: 1; grid-row: 2; }

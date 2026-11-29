@@ -259,3 +259,11 @@ html[data-theme] :is(.activities-page,.workspace-activities) .event-activity-con
     font-size:13px !important;line-height:1.5;
   }
 }
+
+/* At tablet widths the sidebar and photo leave less room for long titles.
+   Put status below the title rather than truncating the actual Activity name. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  html[data-theme] .activities-page .event-activity-content .dn-v2-activity-card .event-activity-title-row { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+  html[data-theme] .activities-page .event-activity-content .dn-v2-activity-card .event-activity-title-row > strong { display: block; overflow: visible; -webkit-line-clamp: unset; line-clamp: unset; }
+  html[data-theme] .activities-page .event-activity-content .dn-v2-activity-card .event-activity-status { justify-self: start; }
+}

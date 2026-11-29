@@ -97,7 +97,8 @@ test('side-by-side applied filters retain OR logic, share Code Lists changes and
   await page.getByRole('button', { name: 'Show 1 more active filter', exact: true }).click();
   const chips=page.locator('.dn-condition-chip');await expect(chips).toHaveCount(2);
   const boxes=await chips.evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height};}));
-  expect(Math.abs(boxes[1].y - boxes[0].y)).toBeLessThan(1);
+  // The rail centers chips of different heights on the same horizontal row.
+  expect(Math.abs((boxes[1].y + boxes[1].h / 2) - (boxes[0].y + boxes[0].h / 2))).toBeLessThan(1);
   expect(boxes[1].x).toBeGreaterThanOrEqual(boxes[0].x + boxes[0].w - 1);
   await chips.filter({hasText:'Completed'}).getByRole('combobox',{name:'Change Status filter'}).click();await page.getByRole('option',{name:'Cancelled',exact:true}).click();
   const changed=await saved(page,'activities');expect(changed).toEqual({...before,children:before.children.map(n=>n.id==='completed-filter'?{...n,value:'cancelled'}:n)});

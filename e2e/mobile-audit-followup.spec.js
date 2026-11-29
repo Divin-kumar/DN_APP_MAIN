@@ -54,7 +54,11 @@ for (const [width, height, theme] of [[320, 680, 'light'], [320, 680, 'dark'], [
     await expect(readable).toHaveText('3 May 2026');
     await expect(readable).toHaveAttribute('datetime', '2026-05-03');
     await expect(date).toHaveAccessibleDescription('3 May 2026');
-    expect(Math.abs((await date.boundingBox()).y - (await time.boundingBox()).y)).toBeLessThan(2);
+    // Read both controls in the same frame, then require aligned geometry.
+    await expect.poll(() => task.evaluate(el => Math.abs(
+      el.querySelector('input[type="date"]').getBoundingClientRect().top -
+      el.querySelector('input[type="time"]').getBoundingClientRect().top
+    ))).toBeLessThan(2);
     await date.fill('');
     await expect(readable).toHaveCount(0);
     await expect(time).toBeDisabled();

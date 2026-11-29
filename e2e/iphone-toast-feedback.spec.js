@@ -14,6 +14,7 @@ for (const [width, height] of [[320, 640], [390, 844], [430, 932]]) {
     const state = store.getState();
     return state.authReady && state.isGuest;
   });
+      await expect(page.getByRole('button', { name: 'Open quick create menu' })).toBeVisible();
       const originalRecords = await page.evaluate(() => ['dn_guest_eventGroups', 'dn_guest_incomes', 'dn_guest_expenses']
         .map((key) => localStorage.getItem(key)));
       const duration = await page.evaluate(async () => {
