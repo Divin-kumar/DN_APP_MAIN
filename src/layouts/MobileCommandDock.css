@@ -385,7 +385,8 @@ body.dn-modal-open .dn-command-root .dn-command-bar {
     padding-bottom: var(--dn-standalone-dock-clearance) !important;
   }
   html[data-theme] .dn-shell:has(.dashboard-page-shell):has(> .dn-command-root:not(.is-floating) .dn-command-controls:empty) .dn-content {
-    scroll-padding-bottom: 12px;
+    /* Preserve focus clearance without adding a blank content padding row. */
+    scroll-padding-bottom: var(--dn-standalone-dock-clearance);
   }
 }
 @media (prefers-reduced-motion:reduce) {

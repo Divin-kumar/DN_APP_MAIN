@@ -23,15 +23,15 @@ html[data-theme] .activities-page .event-activity-content {
 html[data-theme] .activities-page .event-activity-content .event-activity-list {
   grid-template-columns: minmax(0, 1fr);
 }
+/* The standalone list has a viewport-based column contract. The shell's
+   sidebar can narrow the results container at 820px; minmax(0, 1fr) keeps
+   the tracks shrinkable rather than silently collapsing the tablet grid. */
 @media (min-width: 768px) {
-  /* The tablet shell reserves navigation width; size cards against the remaining workspace. */
-  @container activity-results (min-width: 480px) {
-    html[data-theme] .activities-page .event-activity-content .event-activity-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  html[data-theme] .activities-page .event-activity-content .event-activity-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@container activity-results (min-width: 1050px) {
+@media (min-width: 1440px) {
   html[data-theme] .activities-page .event-activity-content .event-activity-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

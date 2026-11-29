@@ -81,7 +81,7 @@ for (const [width, height] of [[320, 640], [390, 844], [430, 932]]) for (const t
     ].map((key) => localStorage.getItem(key)));
 
     await action.click();
-    const dialog = page.getByRole('dialog', { name: 'Edit event notes' });
+    const dialog = page.getByRole('dialog', { name: 'Edit introduction', exact: true });
     const editor = dialog.getByRole('textbox', { name: 'Moment notes' });
     await expect(editor).toBeVisible();
     await expect(editor).not.toBeFocused();
@@ -91,6 +91,8 @@ for (const [width, height] of [[320, 640], [390, 844], [430, 932]]) for (const t
     await expect(editor).toBeFocused();
     await editor.fill('Unsaved phone introduction draft');
     await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
+    await expect(dialog.getByRole('button', { name: 'Discard changes', exact: true })).toBeVisible();
+    await dialog.getByRole('button', { name: 'Discard changes', exact: true }).click();
     await expect(dialog).toHaveCount(0);
     const after = await page.evaluate(() => [
       'dn_guest_eventGroups', 'dn_guest_incomes', 'dn_guest_expenses',

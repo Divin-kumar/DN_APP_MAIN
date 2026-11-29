@@ -1,5 +1,11 @@
 # DN — Change Log
 
+## CHG-20261129-611 | Align Story draft acceptance and repair compact layout contracts
+
+- **Observed.** Full pre-release run 46253243342 passed 1005 browser tests, skipped two and failed 24. Story tests still locate the obsolete Edit event notes title; the editor is now Edit introduction. Transaction cancellation with a keyboard open requires explicit discard. The compact Dashboard scroll padding was 12px instead of the required dock focus clearance; the tablet Activity grid still collapsed to one track at 820px.
+- **Scope.** Exercise the actual introduction editor and explicit draft discard, preserve all content and focus assertions, assert transaction discard is reachable, restore compact Dashboard scroll clearance without increasing content padding, and use the reviewed 768/1440px standalone Activity grid breakpoints. No production data changes, test skips or gate weakening.
+- **Verification.** Source and failed-log-derived changes; independent CI verification required. Other Refine, form, Activity cover and toast failures still need their exact failure evidence and repair. No production publication requested.
+
 ## CHG-20261129-610 | Stabilize tablet Activity layout and toast verification setup
 
 - **Observed.** Full pre-release run 46250742673 passed 997 browser tests, skipped two and failed 32. At 820px the Activity list had one column instead of two. Multiple synthetic toast checks write directly into the store immediately after navigation, before the initial Guest session can finish restoring (which clears transient feedback).

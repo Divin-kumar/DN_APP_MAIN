@@ -139,6 +139,12 @@ test('mobile create actions stay tappable when forms expand or the viewport shri
     await assertActions(250);
     await expect(input).toBeFocused();
     await cancel.tap();
+    // Transaction drafts require explicit confirmation, including with a keyboard open.
+    if (kind === 'Transaction') {
+      const discard = dialog.getByRole('button', { name: 'Discard changes', exact: true });
+      await expect(discard).toBeInViewport();
+      await discard.tap();
+    }
     await expect(dialog).toHaveCount(0);
   }
   expect(errors).toEqual([]);
