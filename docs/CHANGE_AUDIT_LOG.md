@@ -1,5 +1,11 @@
 # DN — Change Log
 
+## CHG-20261130-618 | Resolve competing narrow-screen form geometry requirements
+
+- **Executed evidence.** Release run 46331107956 passed preservation and browser shards 1, 3 and 4; shard 2 passed 71, skipped two and failed two 320px form-glass theme cases because the previous clock-width repair made date and time surfaces differ by 12.40625px. Production run 46331107871 was blocked before publication.
+- **Scope.** Restore equal grid columns and reclaim six pixels from the horizontal gap at widths up to 360px, providing approximately three extra pixels per input column. Keep both the existing clock-width and equal-surface assertions, and the 44px Clear target. No business logic, data, version or Guest tour changes.
+- **Verification.** Trigger the same 300-case exact-SHA release gate and previously authorized production publication; browser and live results are pending. No main branch change.
+
 ## CHG-20261130-617 | Repair narrow clock width and authorize production release
 
 - **Executed evidence.** Reduced release run 46272525265 at 4f1cdcb2 passed preservation and three browser shards; shard 1 passed 74 and failed only the 320px Moment/transaction clock width assertion (84px, required greater than 85px). Development passed. Production had not been authorized in that run.
