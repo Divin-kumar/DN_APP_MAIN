@@ -1,5 +1,11 @@
 # DN — Change Log
 
+## CHG-20261130-617 | Repair narrow clock width and authorize production release
+
+- **Executed evidence.** Reduced release run 46272525265 at 4f1cdcb2 passed preservation and three browser shards; shard 1 passed 74 and failed only the 320px Moment/transaction clock width assertion (84px, required greater than 85px). Development passed. Production had not been authorized in that run.
+- **Scope.** At widths up to 360px allocate slightly more of the paired field row to the native clock, preserving the date column, aligned labels, and 44px Clear control. No test assertion, storage, business logic, app version or Guest tour content changed.
+- **Verification.** Owner authorized production on 30 November. Trigger the exact-SHA reduced release gate and gated production publication together; publishing remains blocked until all required checks pass. Actual browser and live results are pending. Main is untouched.
+
 ## CHG-20261129-616 | Confirm reduced release inventory and stabilize toast test readiness
 
 - **Executed evidence.** Governance run 46267701686 at d1649cbf discovered exactly 300 tests in 46 files; 637 Node tests passed, lint/build/docs succeeded and audit reported zero vulnerabilities. The prior 1031-case inventory is reduced by 731 cases (70.9%). Development run 46267701420 succeeded; production was skipped.

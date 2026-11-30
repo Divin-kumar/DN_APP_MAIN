@@ -438,7 +438,8 @@ html[data-theme] body .activity-date-time-row :is(.date-field > span, .activity-
   html[data-theme] body .dn-expense-payment-form .dn-payment-fields { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 360px) {
-  html[data-theme] body .activity-date-time-row { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  /* Reserve enough room for the native clock beside its 44px Clear target. */
+  html[data-theme] body .activity-date-time-row { grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); }
   html[data-theme] body .activity-date-time-row :is(input[type="date"], input[type="time"]) { padding-inline: 4px !important; }
   html[data-theme] body .activity-date-time-row input::-webkit-calendar-picker-indicator { width: 14px; }
   html[data-theme] body .activity-date-time-row .activity-time-control > input[type="time"] { padding-inline-end:0 !important; }
