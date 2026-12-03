@@ -16,6 +16,8 @@ import { BookOpen, ChevronDown, Info, RefreshCw, Sparkles } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import './AboutPremium.css';
+import AndroidUpdatePanel from '../components/common/AndroidUpdatePanel';
+const isAndroidOffline = import.meta.env.MODE === 'android';
 
 const appVersion = import.meta.env.VITE_APP_VERSION || 'dev';
 const deployedAt = new Date(import.meta.env.VITE_DEPLOYED_AT);
@@ -543,6 +545,7 @@ export default function About() {
 
   return (
     <div className="feature-page settings-page about-page dn-premium-about">
+      {isAndroidOffline && <AndroidUpdatePanel />}
       <section className="settings-section about-panel">
         <div className="settings-section-heading">
           <span className="settings-accordion-icon"><Info size={18} /></span>
@@ -570,7 +573,7 @@ export default function About() {
           </div>
         </div>
 
-        <div className="about-refresh-row">
+        {!isAndroidOffline && <div className="about-refresh-row">
           <div>
             <strong>App updates</strong>
             <span>Check for and apply the latest release.</span>
@@ -579,7 +582,7 @@ export default function About() {
             <RefreshCw size={15} className={refreshing ? 'is-spinning' : ''} aria-hidden="true" />
             {refreshing ? 'Refreshing…' : 'Refresh app'}
           </button>
-        </div>
+        </div>}
       </section>
 
       {isDevelopmentHosting ? (
