@@ -1,5 +1,11 @@
 # DN — Change Log
 
+## CHG-20261203-636 | Android upgrade evidence and interrupted publication recovery
+
+On Android only, run [47145383559](https://github.com/Divin-kumar/DN_APP_MAIN/actions/runs/47145383559) built both release variants at commit `7883ec1`. The Android 35 emulator installed build 1034, changed a saved theme, installed build 1035 in place, and verified the same application UID, first-install time, theme and the My DN → DN profile transition. On the exact APK web assets, a separate offline browser test created a task in the baseline and verified its contents and stable ID after switching to the update. Isolated test certificates were used only for verification. The run found all five permanent signing settings absent. Production signing and channel publication remained pending.
+
+The publisher now handles a retry when both immutable version tags exist and the current manifest still points to the baseline or its channel asset is missing. In a local release API fixture, first publication, repeated publication, and both interruption states advanced to the expected DN manifest. No personal phone data, Guest tour fixtures, web branches or Firebase changes.
+
 ## CHG-20261203-635 | Permanent Android release preparation and upgrade verification
 
 Android branch only. The two archived prototype APKs have different debug certificate fingerprints, so the signed edition uses a separate package ID. Its baseline and update retain a single ID, signer and WebView origin. The bootstrap builds My DN then DN, gates signing on the emulator upgrade, and reads back each published asset and the public manifest. App dependencies and the Capacitor toolchain share a lockfile. Private signing material stays out of Git. Guest tour fixtures and versions are unaffected because the change covers packaging and the personal offline profile.

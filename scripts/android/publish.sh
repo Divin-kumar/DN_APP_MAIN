@@ -12,8 +12,13 @@ active=0
 has_channel=false
 if grep -Fxq "$channel" "$tmp/tags"; then
   has_channel=true
-  gh release download "$channel" -p update.json -O "$tmp/active.json"
-  active=$(jq -er '.versionCode | numbers' "$tmp/active.json")
+  count=$(gh release view "$channel" --json assets --jq '[.assets[] | select(.name == "update.json")] | length')
+  if [[ "$count" == 1 ]]; then
+    gh release download "$channel" -p update.json -O "$tmp/active.json"
+    active=$(jq -er '.versionCode | numbers' "$tmp/active.json")
+  elif [[ "$count" != 0 || -z "$last_version" ]]; then
+    echo 'Cannot verify the previous Android release.' >&2; exit 1
+  fi
 fi
 builds=(release)
 if [[ "$1" == bootstrap ]]; then
@@ -39,7 +44,7 @@ for kind in "${builds[@]}"; do
     gh release download "dn-android-$last_version" -p update.json -O "$tmp/last.json" --clobber
     jq -e --arg cert "$cert" '.appId == "com.dn.offline.stable" and .certSha256 == $cert' "$tmp/last.json" >/dev/null
   fi
-  if [[ "$has_channel" == true ]]; then
+  if [[ "$active" -gt 0 ]]; then
     jq -e --arg cert "$cert" '.appId == "com.dn.offline.stable" and .certSha256 == $cert' "$tmp/active.json" >/dev/null
   fi
   if grep -Fxq "$tag" "$tmp/tags"; then
@@ -53,13 +58,18 @@ for kind in "${builds[@]}"; do
   gh release download "$tag" -p update.json -O "$tmp/remote.json" --clobber
   cmp "$out/DN.apk" "$tmp/remote.apk"
   cmp "$manifest" "$tmp/remote.json"
-  if [[ "$active" -gt "$code" ]]; then
-    # Only the baseline of this already-completed two-version run may be skipped.
-    [[ "$kind" == baseline && "$active" == "$next" ]]; continue
-  fi
-  [[ "$code" -ge "${last_version:-0}" ]]
   if [[ "$active" == "$code" ]]; then
     cmp "$manifest" "$tmp/active.json"
+    continue
+  fi
+  if [[ "${last_version:-0}" -gt "$code" || "$active" -gt "$code" ]]; then
+    # The update tag can exist before its channel upload. Skip only this same
+    # run's already-verified baseline; never move a channel backwards.
+    [[ "$kind" == baseline && "$last_version" == "$next" && ( "$active" == 0 || "$active" == "$next" ) ]]
+    continue
+  fi
+  if [[ "$has_channel" == true && "$active" == 0 ]]; then
+    gh release upload "$channel" "$manifest"
   elif [[ "$has_channel" == true ]]; then
     if ! gh release upload "$channel" "$manifest" --clobber; then
       # A failed clobber can remove the old asset. Restore the last verified
