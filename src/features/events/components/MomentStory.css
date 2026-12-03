@@ -563,8 +563,8 @@ html[data-theme] .dn-missing-moment-back {
     transform-origin:center;
     animation:dn-story-emblem-arrive 560ms cubic-bezier(.18,.82,.24,1) both;
   }
-  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-page-date > span[aria-hidden="true"] {
-    animation:dn-story-star-ink 600ms cubic-bezier(.2,.8,.22,1) both;
+  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-page-date[data-motion-entered="true"] > span[aria-hidden="true"] {
+    animation:dn-story-star-ink 850ms cubic-bezier(.2,.8,.22,1) both;
   }
 }
 @keyframes dn-story-photo-develop {
@@ -578,11 +578,28 @@ html[data-theme] .dn-missing-moment-back {
   to { opacity:1; transform:none; }
 }
 @keyframes dn-story-star-ink {
-  from { opacity:.4; transform:scale(.65) rotate(-24deg); }
+  from { opacity:.4; transform:scale(.55) rotate(-65deg); }
+  55% { opacity:1; transform:scale(1.38) rotate(12deg); }
   to { opacity:1; transform:none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-theme] .dn-v2-story[data-presentation="journey"] :is(.dn-attachment-open img,.dn-v2-story-kicker > svg,.dn-journal-page-date > span[aria-hidden="true"]) {
     animation:none !important;
   }
+}
+
+
+/* One-shot light pass as the chapter date enters the viewport. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-page-date[data-motion-entered="true"] > time {
+    animation:dn-journal-date-luminous 1000ms cubic-bezier(.18,.8,.25,1) both;
+  }
+}
+@keyframes dn-journal-date-luminous {
+  0% { text-shadow:none; }
+  45% { text-shadow:0 0 12px color-mix(in srgb,var(--dn-book-accent, var(--color-primary)) 68%,transparent); }
+  100% { text-shadow:none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-page-date > time { animation:none !important; }
 }

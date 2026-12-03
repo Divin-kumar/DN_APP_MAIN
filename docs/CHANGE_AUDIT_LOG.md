@@ -1,5 +1,11 @@
 # DN — Change Log
 
+## CHG-20261203-621 | Repair visible Journal and Moment motion; enrich mobile command graphics
+
+- **Owner acceptance.** Five of seven checks passed (celestial, Activity completion, photo reveal, dark mode and Reduce Motion); Journal graphics and Moment navigation were unconfirmed, not failed. Phase 2 development run 47059595914 succeeded; governance 47059596008 failed dependency advisories; Story acceptance was skipped.
+- **Root cause and scope.** The previous light trace targeted the hidden legacy tab pseudo-element. Apply it instead to a child of the visible Framer shared-layout underline, preserving its layout transform. Make Journal date decoration and text glow viewport-triggered, not offscreen on mount. Add staggered spatial icon effects inside the mobile command sheet without changing button gestures, target geometry or shared modal handling. No new dependencies, data, PDF, version, Guest fixture or production changes.
+- **Verification.** Source-derived checks and updated existing Story and navigation browser assertions for the real underline, visible chapter and Reduce Motion. Request focused Story and command browser checks; exact-SHA execution and physical iPhone review pending. The dependency security audit remains blocking; no production marker or weakening of the release gate.
+
 ## CHG-20261203-620 | Extend Immersive Motion to Journal photos and Moment navigation
 
 - **Executed prior-phase evidence.** Development run 47058861278 published 3741c4121c44e534da3678462079e8e3147951c8 successfully; governance run 47058861265 passed 637 Node tests, lint, build and documentation, but failed the blocking dependency audit (cross-spawn, minimatch and websocket-driver advisories; one high and two critical). The production job skipped. Dependency remediation is a separate open release blocker; no audit gate is removed or weakened here.

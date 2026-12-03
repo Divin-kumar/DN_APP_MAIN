@@ -61,6 +61,7 @@ for (const width of [390, 1280]) {
 }
 
 test('Moment section underline follows the selected tab without changing route destinations', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.setViewportSize({ width: 390, height: 844 });
   const errors = await seedGuest(page);
   await page.goto('/events/moment-one/story');
@@ -69,7 +70,11 @@ test('Moment section underline follows the selected tab without changing route d
   await nav.getByRole('link', { name: 'Gallery' }).click();
   await expect(page).toHaveURL(/\/events\/moment-one\/gallery$/);
   await expect(nav.locator('[aria-current="page"]')).toHaveAttribute('aria-label', 'Gallery');
-  await expect(nav.locator('[aria-current="page"] .dn-moment-nav-motion-underline')).toHaveCount(1);
+  const underline = nav.locator('[aria-current="page"] .dn-moment-nav-motion-underline');
+  await expect(underline).toBeVisible();
+  expect(await underline.evaluate(node => getComputedStyle(node, '::after').animationName)).toBe('dn-moment-nav-trace');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect(await underline.evaluate(node => getComputedStyle(node, '::after').animationName)).toBe('none');
   expect(errors).toEqual([]);
 });
 

@@ -240,28 +240,41 @@ html[data-theme] .dn-moment-nav .event-workspace-nav-item[aria-current="page"] >
 }
 
 
-/* DN Immersive Motion: the active Moment destination receives a one-shot
-   light trace and icon spring. No additional tab, layout or hit-area changes. */
+/* Animate the visible Framer shared-layout underline, not the hidden legacy
+   tab pseudo-element. The child light sweep never competes with layoutId. */
+html[data-theme] .dn-moment-nav .dn-moment-nav-motion-underline {
+  height:3px;
+  border-radius:3px 3px 0 0;
+  background:var(--color-primary);
+}
+html[data-theme] .dn-moment-nav .dn-moment-nav-motion-underline::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-primary) 35%, white), transparent);
+  opacity:0;
+}
 @media screen and (prefers-reduced-motion: no-preference) {
-  html[data-theme] .dn-moment-nav .event-workspace-nav-item[aria-current="page"]::after {
-    transform-origin:center;
-    animation:dn-moment-nav-trace 420ms cubic-bezier(.19,.86,.23,1) both;
+  html[data-theme] .dn-moment-nav .dn-moment-nav-motion-underline::after {
+    animation:dn-moment-nav-trace 650ms cubic-bezier(.19,.86,.23,1) both;
   }
   html[data-theme] .dn-moment-nav .event-workspace-nav-item[aria-current="page"] > svg {
-    animation:dn-moment-nav-icon 390ms cubic-bezier(.2,.8,.25,1) both;
+    animation:dn-moment-nav-icon 480ms cubic-bezier(.2,.8,.25,1) both;
   }
 }
 @keyframes dn-moment-nav-trace {
-  0% { opacity:.45; transform:scaleX(.22); box-shadow:0 0 0 transparent; }
-  65% { opacity:1; transform:scaleX(1); box-shadow:0 0 9px 1px color-mix(in srgb,var(--color-primary) 45%,transparent); }
-  100% { opacity:1; transform:none; box-shadow:none; }
+  0% { opacity:0; transform:scaleX(.2); box-shadow:none; }
+  45% { opacity:1; transform:scaleX(.95); box-shadow:0 0 12px 2px color-mix(in srgb,var(--color-primary) 60%,transparent); }
+  100% { opacity:0; transform:scaleX(1); box-shadow:none; }
 }
 @keyframes dn-moment-nav-icon {
-  0% { transform:translateY(2px) scale(.88); }
-  65% { transform:translateY(-1px) scale(1.09); }
+  0% { transform:translateY(2px) scale(.85); }
+  60% { transform:translateY(-2px) scale(1.16); }
   100% { transform:none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html[data-theme] .dn-moment-nav .event-workspace-nav-item[aria-current="page"]::after,
+  html[data-theme] .dn-moment-nav .dn-moment-nav-motion-underline::after,
   html[data-theme] .dn-moment-nav .event-workspace-nav-item[aria-current="page"] > svg { animation:none !important; }
 }

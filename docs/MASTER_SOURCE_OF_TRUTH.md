@@ -1,5 +1,9 @@
 # DN — MASTER SOURCE OF TRUTH
 
+## Immersive Motion, visible chapter and command effects (3 December 2026, development)
+
+Journal date ornaments animate on their first viewport intersection, using one observer per book; the date text receives a short luminous effect while remaining readable. The actual shared-layout Moment underline is three pixels tall and its child light sweep animates without overriding the existing Framer layout transition. Mobile Navigate & create icons enter with a spatial tilt, spring and stagger; menu targets, sheet transitions, drag, single-tap and 195ms double-tap Back remain unchanged. All effects are screen-only and respect Reduce Motion. Existing records, originals, exports, Guest tour actions and version remain unchanged. Physical and automated browser acceptance pending.
+
 ## Immersive Motion, Journal and Moment navigation (3 December 2026, development)
 
 Journal photos receive a one-shot cinematic development effect when their existing lazy image node mounts: opacity, restrained scale and saturation settle to the original presentation, with a short stagger for the first few album photos. The Journal emblem and existing date ornaments briefly animate. The selected Moment navigation tab has an expanding light trace and icon spring. All effects are screen-only, respect system Reduce Motion, and do not alter the attachment layout, original bytes, aspect ratio, focus targets, navigation, saved Story content, PDF export or data. Keyboard-focused photos remain steady. Guest tour actions and examples are unchanged. Browser and physical iPhone verification are pending.

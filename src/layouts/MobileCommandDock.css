@@ -437,3 +437,29 @@ html[data-theme] .dn-command-root .dn-command-trigger.is-tap-pending:not(.is-dra
 @media (prefers-reduced-motion: reduce) {
   html[data-theme] .dn-command-root .dn-command-trigger.is-tap-pending { transition: none; }
 }
+
+
+/* Animate icon surfaces only, leaving sheet motion, keyboard targets, footer
+   and the 195ms gesture logic alone. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html[data-theme] .dn-modal-viewport .dn-command-dialog .dn-command-destination-icon,
+  html[data-theme] .dn-modal-viewport .dn-command-dialog .dn-command-actions button > svg {
+    transform-origin:center;
+    animation:dn-command-glass-icon 600ms cubic-bezier(.19,.85,.23,1) both;
+    animation-delay:var(--dn-command-stagger, 45ms);
+  }
+  html[data-theme] .dn-command-dialog :is(.dn-command-destinations > a,.dn-command-actions > div > button):nth-child(2) { --dn-command-stagger:95ms; }
+  html[data-theme] .dn-command-dialog :is(.dn-command-destinations > a,.dn-command-actions > div > button):nth-child(3) { --dn-command-stagger:145ms; }
+  html[data-theme] .dn-command-dialog :is(.dn-command-destinations > a,.dn-command-actions > div > button):nth-child(4) { --dn-command-stagger:195ms; }
+  html[data-theme] .dn-command-dialog :is(.dn-command-destinations > a,.dn-command-actions > div > button):nth-child(5) { --dn-command-stagger:245ms; }
+  html[data-theme] .dn-command-dialog :is(a,button):focus-visible :is(.dn-command-destination-icon,svg) { animation:none; }
+}
+@keyframes dn-command-glass-icon {
+  0% { opacity:.6; transform:perspective(160px) rotateX(-28deg) scale(.82); }
+  54% { opacity:1; transform:perspective(160px) rotateX(4deg) scale(1.08); box-shadow:0 0 14px color-mix(in srgb,var(--color-primary) 25%,transparent); }
+  100% { opacity:1; transform:none; box-shadow:none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .dn-modal-viewport .dn-command-dialog .dn-command-destination-icon,
+  html[data-theme] .dn-modal-viewport .dn-command-dialog .dn-command-actions button > svg { animation:none !important; }
+}

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, BookHeart, BookOpenText, CalendarDays, CheckCircle2, ChevronDown, Clock3, FileText, NotebookPen, Pencil, Rows3 } from 'lucide-react';
 import AttachmentGallery from '../../../components/common/AttachmentGallery';
@@ -106,7 +107,22 @@ function Chapter({ entry, momentId, uid, isGuest, presentation }) {
 // with each original picture attached to its own entry and an editable source
 // Activity behind the title.
 function RecordedJournal({ story, entries }) {
-  return <div className="dn-journal-book" data-story-layout="journal-book">
+  const book = useRef(null);
+  // One observer per book; dates stay readable before entry and without the API.
+  useEffect(() => {
+    if (!book.current || typeof IntersectionObserver !== 'function') return undefined;
+    const observer = new IntersectionObserver((changes) => {
+      for (const change of changes) {
+        if (!change.isIntersecting) continue;
+        change.target.setAttribute('data-motion-entered', 'true');
+        observer.unobserve(change.target);
+      }
+    }, { threshold: .45 });
+    book.current.querySelectorAll('.dn-journal-page-date:not([data-motion-entered])')
+      .forEach((header) => observer.observe(header));
+    return () => observer.disconnect();
+  }, [story.timeline]);
+  return <div ref={book} className="dn-journal-book" data-story-layout="journal-book">
     {story.timeline.map((month) => <section key={month.key} className="dn-journal-month" aria-label={'Activities in ' + month.key}>
       <p className="dn-journal-month-caption">{monthLabel(month.key)}</p>
       {month.days.map((day) => <section key={day.date} className="dn-journal-page">
