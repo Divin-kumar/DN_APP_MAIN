@@ -1,5 +1,11 @@
 # DN — Change Log
 
+## CHG-20261203-623 | Record Journal motion verification and development readback
+
+- **Executed exact-SHA CI.** OldVersion code commit `249b21fa29887262bf0b4e7eba42d6110c3f17a2` passed Story workflow 47066571606, including the new mobile-scroll regression and full Story acceptance group. Development workflow 47066571408 built, published to `expense-tracker-divin` and verified the exact build and About ledger at `https://expense-tracker-divin.web.app`.
+- **Governance and release state.** Documentation governance 47066571646 passed its documentation contract; its application audit remains blocked by 3 dependency advisories (1 high, 2 critical). Production workflow 47066571665 was skipped, and `main` remains at `4111817ab1c092ada40c9abb014ace8a24adcad5`.
+- **Unverified.** Physical iPhone Safari/VoiceOver acceptance remains. No production marker or production deployment.
+
 ## CHG-20261203-622 | Make Journal chapter motion visible during mobile scrolling
 
 - **Owner acceptance.** The Phase 3 Journal chapter graphics check failed; Moment navigation, rich universal + menu, create form transition, double-tap Back and Reduce Motion passed and are preserved.
