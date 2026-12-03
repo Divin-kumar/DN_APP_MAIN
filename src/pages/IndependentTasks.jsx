@@ -6,6 +6,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import ModalDialog, { ConfirmDialog } from '../components/common/ModalDialog';
 import { RepeatActionSummary } from '../components/common/RepeatField';
 import SwipeActionCard from '../components/common/SwipeActionCard';
+import CompletionCheck from '../components/common/CompletionCheck';
 import TaskEditor, { TaskRepeatActionSummary } from '../components/tasks/TaskEditor';
 import TaskRefineSheet, { TASK_VIEW_DEFAULTS, TASK_VIEW_RULES } from '../components/tasks/TaskRefineSheet';
 import { ConditionChips } from '../components/common/ConditionBuilder';
@@ -14,6 +15,7 @@ import { TASK_STATUS_OPTIONS, taskFilterFields, taskStatusSelection, taskStatusT
 import { filterTaskResults } from '../utils/taskListFilters.js';
 import { configuredConditionGroup, LIST_CONDITION_DEFAULTS, LIST_CONDITION_RULES } from '../utils/listViewDefaults.js';
 import usePersistentListState from '../hooks/usePersistentListState';
+import useTaskCompletionMotion from '../hooks/useTaskCompletionMotion';
 import useDashboardClock from '../features/dashboard/useDashboardClock';
 import useAppStore from '../store/useAppStore';
 import useEventStore from '../store/useEventStore';
@@ -32,7 +34,6 @@ const formatDate = (value) => {
   const [year, month, day] = value.split('-').map(Number);
   return new Date(year, month - 1, day).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 };
-const statusLabel = (status) => status === 'in-progress' ? 'In progress' : status === 'completed' ? 'Completed' : 'Cancelled';
 const taskDueLabel = (task, date = task.dueDate) => `${formatDate(date)}${task.dueTime ? ` · ${task.dueTime}` : ''}`;
 
 export default function IndependentTasks() {
@@ -101,6 +102,13 @@ export function TaskListContent() {
     const sorted = sortIndependentTasks(matches, view.direction, view.field);
     return highlightedOutsideFilters ? [selectedTask, ...sorted] : sorted;
   }, [matches, view.direction, view.field, selectedTask, highlightedOutsideFilters]);
+  const { listRef, prepareCompletion, cancelCompletion } = useTaskCompletionMotion({
+    tasks, displayedTasks, view, resultRef,
+    onCompleted: (shown) => {
+      if (shown) setNotice('Task completed');
+      else toast('Task completed', 'success');
+    },
+  });
   const viewGroup = useMemo(() => taskViewConditionGroup(view), [view]);
   const statusTabChipId = useMemo(() => taskStatusTabRuleId(view), [view]);
   const activeFilterCount = conditionCount(viewGroup) - (statusTabChipId ? 1 : 0);
@@ -143,7 +151,8 @@ export function TaskListContent() {
     pendingRef.current = true; setBusy(true);
     try {
       const result = await change();
-      setError(''); setNotice(message);
+      setError('');
+      if (message !== null) setNotice(message);
       return result;
     } catch (cause) {
       setError(cause?.message || 'Task could not be saved.');
@@ -155,12 +164,19 @@ export function TaskListContent() {
     if (item) { setEditor(null); toast(patch.id ? 'Task updated' : 'Task created', 'success'); }
   };
   const statusChange = async (task, status) => {
+    if (pendingRef.current) return false;
     const nextDate = ['completed', 'skip'].includes(status) && previewNextRepeat(task, task.repeat?.frequency, task.dueDate);
     const pausing = task.repeat && status === 'cancelled';
     const resuming = task.repeat && task.status === 'cancelled' && status === 'in-progress';
+    const completing = status === 'completed' && task.status === 'in-progress';
+    const completion = completing ? prepareCompletion(task.id, !nextDate) : null;
+    if (completion) setNotice('');
     const saved = await run(() => store.setTaskStatus(task.id, status, task.updatedAt),
-      nextDate || pausing || resuming ? '' : status === 'completed' ? 'Task completed' : 'Task status updated');
-    if (!saved) return false;
+      completion ? null : nextDate || pausing || resuming ? '' : status === 'completed' ? 'Task completed' : 'Task status updated');
+    if (!saved) {
+      if (completion) cancelCompletion(completion);
+      return false;
+    }
     setConfirm(null);
     if (task.id === nextTask?.id) setSelection(null);
     if (taskScopeKey(useAppStore.getState()) !== scope) return true;
@@ -274,7 +290,7 @@ export function TaskListContent() {
       </div>
       <button type="button" onClick={() => setSelection(null)}>Dismiss</button>
     </div> : null}
-    <section className="dn-task-list" aria-label="Task list">
+    <section ref={listRef} className="dn-task-list" aria-label="Task list">
       {displayedTasks.map((task) => {
         const parent = resolveIndependentTaskParent(task, moments);
         const context = parent.kind === 'activity' && parent.activity.title?.trim() === task.title?.trim() ? parent.moment.name
@@ -327,8 +343,11 @@ export function TaskListContent() {
               aria-label={overdue ? 'Overdue' : 'High priority'} title={overdue ? 'Overdue' : 'High priority'}>
               <Flag size={15} aria-hidden="true" />
             </span> : null}
-            {task.status !== 'in-progress' ? <span role="img" aria-label={statusLabel(task.status)} title={statusLabel(task.status)}>
-              {task.status === 'completed' ? <Check size={16} aria-hidden="true" /> : <XCircle size={16} aria-hidden="true" />}
+            <span hidden={task.status !== 'completed'} role="img" aria-label="Completed" title="Completed">
+              <CompletionCheck active={task.status === 'completed'} effects={false} />
+            </span>
+            {task.status === 'cancelled' ? <span role="img" aria-label="Cancelled" title="Cancelled">
+              <XCircle size={16} aria-hidden="true" />
             </span> : null}
           </span>
         </SwipeActionCard>;

@@ -1,3 +1,5 @@
+**Task completion (3 December 2026, development).** Tap a Task and choose Done. A short checkmark confirms completion, and the list keeps your place if the Task moves. If a filter hides the completed Task, a short confirmation appears. Reduce Motion makes the change instant.
+
 **PDF Studio on phones (3 December 2026, development).** The Design form has a complete rounded frame, page controls are above the paper, and the + button sits in the header while you work on a PDF.
 
 **Moment reading and navigation (3 December 2026, development).** Moment tabs stay in place as you switch sections, and Back returns you to your reading position. PDF opens at its preview and shows the whole sheet at 100% on short screens. Journal titles stay inside the page, and writing lines up with photos.

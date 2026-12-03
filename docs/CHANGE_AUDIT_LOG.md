@@ -1,5 +1,13 @@
 # DN — Change Log
 
+## CHG-20261203-629 | Smooth Task completion
+
+- **Owner direction.** Add a brief completion check and keep the Tasks list steady if the current sort changes the row's position.
+- **Scope.** Draw the check after completion, settle nearby rows under the existing sort and preserve the visible list position. If a completed row leaves the viewport or no longer matches a filter, confirm the save and keep keyboard focus near the original task. Use the final state immediately under Reduce Motion. Preserve repeat scheduling, existing records, data scope, sorting and filtering rules.
+- **Guest tour.** Reviewed `src/dev/sampleData.js`. The tour already demonstrates Done and View next with representative Tasks. The sample records and tour edition still apply.
+- **Executed locally.** Thirteen distinct browser checks passed across the new completion regression, independent Tasks and recurring Tasks. Coverage includes the Status sort, In progress filtered removal, keyboard focus, Reduce Motion, a rejected save and View next. Build, lint, documentation and all 637 unit tests passed.
+- **Unverified at commit time.** OldVersion CI and development readback are pending. Physical iPhone Safari and VoiceOver remain unverified.
+
 ## CHG-20261203-628 | Keep portrait PDF panels clear of the shell
 
 - **Observed.** The owner's screenshot shows a clipped pager under the pinned Moment tabs and a saved floating Create button over the Minimal cover. At 430px dark the Design form painted glass with zero border, radius and inset.

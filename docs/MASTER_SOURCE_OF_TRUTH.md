@@ -1,5 +1,9 @@
 # DN — MASTER SOURCE OF TRUTH
 
+## Task completion feedback (3 December 2026, development)
+
+On the Tasks page, choosing Done briefly draws the completed checkmark. If the current sort moves the row, nearby rows settle while the list keeps a visible neighbor in place. When a completed result leaves the current view, the existing confirmation style still acknowledges the save and focus moves to a nearby result when needed. Reduce Motion shows the final state immediately. Repeating Tasks keep their existing next occurrence and View next action. Tasks that were already completed load with a still checkmark.
+
 ## Portrait PDF Studio panel clearance (3 December 2026, development)
 
 Mobile PDF Studio places Navigate & create in the header, outside the full-width preview and Design form. A saved movable button position applies again outside PDF Studio. The Moment tab rail is flush with the scroll area on phones, so content does not show above it. PDF page controls sit before the paper. Preview and Design jumps account for the sticky tab rail. The Design panel uses one rounded border and a modest inset around its existing controls.

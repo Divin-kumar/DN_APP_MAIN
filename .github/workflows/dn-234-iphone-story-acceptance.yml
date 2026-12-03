@@ -65,6 +65,7 @@ jobs:
       - name: Verify Tasks and impacted Settings flows
         run: >-
           npx playwright test
+          e2e/task-completion-motion.spec.js
           e2e/tasks-settings-refinement-234.spec.js
           e2e/task-refine-dashboard-230.spec.js
           e2e/task-actions-calendar-230.spec.js

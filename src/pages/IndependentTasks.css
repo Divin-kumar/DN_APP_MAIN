@@ -40,7 +40,9 @@ html[data-theme] .dn-task-applied button {
   background:var(--action-fill); color:var(--action-ink); font:inherit; font-size:11px; font-weight:650;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer;
 }
-html[data-theme] .dn-task-list { display:grid; gap:9px; min-width:0; }
+/* React keeps Task identities through a reorder. The list chooses its own
+   scroll anchor after Done so the browser doesn't follow the moving card. */
+html[data-theme] .dn-task-list { display:grid; gap:9px; min-width:0; overflow-anchor:none; }
 html[data-theme] .dn-independent-task-row[data-status="completed"] { opacity:.82; }
 html[data-theme] .dn-independent-task-row .dn-task-done {
   display:inline-flex; align-items:center; justify-content:center; gap:6px; flex:0 0 auto;
