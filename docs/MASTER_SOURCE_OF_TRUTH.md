@@ -1,5 +1,10 @@
 # DN — MASTER SOURCE OF TRUTH
 
+## Android offline prototype (3 December 2026)
+
+Owner-authorized Android-only branch `android-apk`, based on `OldVersion` at `b31d49c323fc6566066a213a84730da0090d7776`. Web changes remain on OldVersion; no Firebase/Vercel publication or main changes are authorized by Android work. Vite mode `android` opens the existing personal Guest workspace, bypasses the Firebase auth listener, disables web analytics/service-worker startup, hides Google login, and avoids automatic Guest sample seeding. This is a prototype, not a fully isolated storage implementation: Firebase SDK imports, browser-local records, IndexedDB, legacy cloud references and other cloud-oriented settings remain for follow-up. The new Android workflow installs Capacitor 7.4.4, packages bundled assets, removes INTERNET permission, disables platform auto-backup and verifies debug APK signature and permissions before storing a temporary GitHub artifact. The app ID is `com.dn.offline` for this proposed Android edition; durable signing/versioning, native file access, SQLite, migration tests, dependency review, physical Android acceptance and Google Drive distribution remain pending. Do not distribute the debug artifact as a verified release. No sample fixture or edition changes are needed because existing web Guest tour is unchanged; Android does not automatically start it. Evidence: source reviewed and committed; native build and runtime not yet verified.
+
+
 ## Transaction save feedback (3 December 2026, development)
 
 After adding or editing a transaction from the ledger, DN briefly highlights the saved row if its title is in view. The confirmation message still appears after the form closes. When a transaction is outside the current view, the ledger stays at the same scroll position and keeps its current filters and sort. Reduce Motion shows a still outline. Upcoming expenses keep their separate payment receipt flow.
