@@ -1,5 +1,12 @@
 # DN — Change Log
 
+## CHG-20261203-633 | Recover Android Gradle dependency throttling
+
+- Observed: Android updater run 47138834759 passed focused tests, Vite build, native project generation and SDK setup, then failed configuring Gradle because Maven Central returned HTTP 429 for multiple pinned dependencies. Native Java compilation was not reached on that attempt.
+- Scope: Android-only CI caches Gradle dependencies and retries debug assembly up to three attempts with 60/120-second backoff only for recognized transient HTTP 429/502/503/504 errors. Other failures remain blocking. No source behavior, signing policy, versioning, storage or release gate change; Guest tour is unaffected.
+- Evidence: original failure logs reviewed; failed-job rerun accepted; resilience change committed at `923cbed1e6fafa818bf24d6fd83826111a331ea0`. Replacement CI and APK verification pending. No web or production changes.
+
+
 ## CHG-20261203-632 | Android software updater foundation
 
 Android-only update channel: Settings → About → Software update shows installed native version, manual check, automatic foreground check (at most once every six hours after a successful check), Wi-Fi-only download toggle (default on), download progress and Android installer handoff. No background silent installation. The fixed GitHub release manifest and versioned asset URL are checked natively over HTTPS with restricted redirect hosts; size, SHA-256, installed package ID, increasing version code and matching signer are required before handoff through a private scoped FileProvider. Android still confirms the install. Android-only Vite packaging enables Internet/network state/install-source permissions, disables platform backup and adds a local-origin WebView CSP to limit cloud calls; physical testing of all existing offline flows remains necessary. No personal records are sent by the updater; no data storage migration in this change. The existing prototype uses transient debug signing and cannot be assumed upgrade-compatible; export a backup before replacing it.
