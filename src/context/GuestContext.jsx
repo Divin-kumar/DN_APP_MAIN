@@ -42,7 +42,7 @@ export function GuestProvider({ children }) {
   const continueAsGuest = () => {
     // A first-time empty Guest receives a separate, versioned product tour.
     // Real Guest records are never seeded, overwritten, or transferred.
-    const startTour = !getActiveSampleScenario() && canOfferGuestTour();
+    const startTour = import.meta.env.MODE !== 'android' && !getActiveSampleScenario() && canOfferGuestTour();
     if (startTour) activateSampleScenario(GUEST_TOUR_SCENARIO);
     localStorage.setItem(GUEST_MODE_KEY, 'true');
     setGuestMode(true);
