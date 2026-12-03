@@ -1964,8 +1964,17 @@ html[data-theme] .dn-transaction-details > summary > span { overflow: hidden; te
 html[data-theme] .dn-transaction-details > summary > svg { flex: 0 0 auto; }
 html[data-theme] .dn-transaction-details[open] > summary > svg { transform: rotate(180deg); }
 html[data-theme] .dn-transaction-details > summary:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: 4px; }
-html[data-theme] .dn-transaction-details-content { display: grid; gap: 4px; padding: 1px 0 4px; }
-html[data-theme] .dn-transaction-details-content > small { font-size: 11px; line-height: 1.35; }
+html[data-theme] .dn-transaction-details-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding: 1px 0 4px;
+}
+html[data-theme] .dn-transaction-details-content > small {
+  font-size: 11px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
 html[data-theme] .dn-transaction-card-side { display: grid; justify-items: end; flex: 0 0 auto; gap: 8px; }
 html[data-theme] .dn-transaction-value { white-space: nowrap; font-weight: 700; letter-spacing: -.01em; font-size: 13px; }
 html[data-theme] .dn-transaction-value.is-income { color: var(--color-success); }

@@ -3,6 +3,9 @@
 html[data-theme] .event-workspace-shell.dn-moment-workspace {
   gap:12px !important;
 }
+html[data-theme] .dn-moment-workspace .event-moment-content h1 {
+  overflow-wrap:anywhere;
+}
 @media (min-width:1024px) and (min-height:501px) {
   html[data-theme] .dn-route-transition > .event-workspace-shell.dn-moment-workspace {
     width:100%;

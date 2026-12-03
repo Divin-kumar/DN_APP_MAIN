@@ -128,6 +128,9 @@ html[data-theme] .dn-cloud-delete-modal .dn-cloud-delete-account {
 html[data-theme] .dn-cloud-delete-modal .dn-cloud-delete-account strong {
   color:var(--color-text);font-weight:720;
 }
+html[data-theme] .dn-cloud-delete-modal .dn-cloud-delete-account > span {
+  min-width:0;overflow-wrap:anywhere;
+}
 html[data-theme] .dn-cloud-delete-modal .dn-cloud-confirm-check {
   display:flex;align-items:flex-start;gap:10px;min-height:44px;
   font-size:12px;line-height:1.5;color:var(--color-text);cursor:pointer;
@@ -210,9 +213,11 @@ html[data-theme] .dn-data-page .settings-back-button {
   color:var(--color-text);background:var(--color-card);box-shadow:none;
 }
 html[data-theme] .dn-data-page .settings-back-button:focus-visible,
-html[data-theme] .dn-data-page .dn-data-page-jumps a:focus-visible,
 html[data-theme] .dn-data-page .dn-data-recovery-guide summary:focus-visible {
   outline:2px solid var(--color-primary);outline-offset:3px;
+}
+html[data-theme] .dn-data-page .dn-data-page-jumps a:focus-visible {
+  outline:2px solid var(--color-primary);outline-offset:-3px;
 }
 html[data-theme] .dn-data-page .settings-subpage-title-wrap {min-width:0;display:grid;gap:2px;}
 html[data-theme] .dn-data-page .settings-subpage-eyebrow {

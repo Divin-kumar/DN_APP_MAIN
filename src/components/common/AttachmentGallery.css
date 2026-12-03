@@ -10,6 +10,7 @@ html[data-theme] .dn-attachment-remove { display: grid; place-items: center; wid
 html[data-theme] .dn-attachment-gallery.is-compact { display: flex; overflow-x: auto; gap: 6px; padding: 4px 0; max-width: 100%; }
 html[data-theme] .dn-attachment-tile.is-compact { flex: 0 0 74px; }
 html[data-theme] .dn-attachment-tile.is-compact .dn-attachment-open { display: grid; gap: 3px; padding: 4px; }
+html[data-theme] .dn-attachment-gallery.is-compact .dn-attachment-open:focus-visible { outline-offset: -3px; }
 html[data-theme] .dn-attachment-tile.is-compact .dn-attachment-open img { width: 64px; height: 54px; }
 html[data-theme] .dn-attachment-tile.is-compact .dn-attachment-open > svg { width:64px; height:54px; padding:17px 22px; }
 html[data-theme] .dn-attachment-tile.is-compact .dn-attachment-open strong { max-width: 64px; font-size: 11px; }

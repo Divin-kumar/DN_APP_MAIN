@@ -62,7 +62,7 @@ html[data-theme] .dn-appearance-theme-pick[aria-pressed="true"] {
   }
 }
 html[data-theme] .dn-appearance-theme-preview {
-  display:grid; align-content:start; gap:7px; width:68px; height:61px;
+  display:grid; grid-template-rows:5px minmax(0,1fr); gap:7px; width:68px; height:61px;
   padding:8px; border:1px solid rgb(50 60 78 / 20%);
   border-radius:10px; overflow:hidden;
   box-shadow:0 2px 9px rgb(0 0 0 / 5%);
@@ -73,9 +73,9 @@ html[data-theme] .dn-appearance-preview-header {
   display:block; width:35%; height:5px; border-radius:3px;
   background:#527ed0;
 }
-html[data-theme] .dn-appearance-preview-body { display:grid; gap:4px; }
+html[data-theme] .dn-appearance-preview-body { display:grid; grid-template-rows:repeat(3,minmax(0,1fr)); gap:4px; }
 html[data-theme] .dn-appearance-preview-body i {
-  display:block; width:100%; height:8px; border-radius:3px;
+  display:block; width:100%; border-radius:3px;
   background:#dce6f2;
 }
 html[data-theme] .dn-appearance-theme-pick.is-dark .dn-appearance-preview-body i { background:#2d3c5e; }
@@ -210,12 +210,15 @@ html[data-theme] .dn-settings-redesign .settings-reset-card { min-width:0; }
   html[data-theme] .settings-page.dn-settings-appearance { gap:14px; padding:12px; }
   html[data-theme] .dn-appearance-theme-options { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
   html[data-theme] .dn-appearance-theme-pick {
-    grid-template-columns:minmax(0,1fr) 20px; gap:8px;
+    grid-template-columns:minmax(0,1fr) 20px;
+    grid-template-rows:auto 1fr;
+    align-items:start; gap:8px;
     min-height:108px; padding:10px;
   }
   html[data-theme] .dn-appearance-theme-preview {
-    grid-column:1; grid-row:1; width:100%; max-width:125px; height:48px;
+    grid-column:1; grid-row:1; width:100%; max-width:125px; height:48px; gap:4px;
   }
+  html[data-theme] .dn-appearance-preview-body { gap:3px; }
   html[data-theme] .dn-appearance-theme-copy { grid-column:1; grid-row:2; }
   html[data-theme] .dn-appearance-theme-indicator { grid-column:2; grid-row:1; align-self:start; }
   /* Keep the text in the two theme choices comfortable at 320px. */

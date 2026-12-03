@@ -1,5 +1,13 @@
 # DN — Change Log
 
+## CHG-20261203-626 | Repair responsive layout boundaries
+
+- **Owner direction.** Audit containers, forms, card borders and spacing across mobile and desktop in light and dark themes. Keep the existing glass surfaces and compact layout.
+- **Scope.** Give sign-in a vertical scroll area on short viewports, keep the brand sweep inside the mark, contain filter badges and long titles, wrap expanded transaction details and make finance figures fit narrow panels. Restore the distinction between Journal file strips and photo albums. Keep form, PDF thumbnail and backup shortcut focus rings visible, align the Appearance theme choices and fit their artwork inside the borders. Wrap long account identifiers in the confirmation.
+- **Guest tour.** Reviewed `src/dev/sampleData.js`. Its sample records and actions still exercise the same routes, so the edition is unchanged. No change to saved records, calculations or generated PDFs.
+- **Executed.** The read-only browser audit passed 23 screens or states in each of 10 viewport and theme combinations. The final focused browser pass was 19/19, including the eight boundary tests, sign-in, forms and motion. Build, lint, documentation checks and all 637 unit tests passed. A 320px dark before/after capture shows the aligned theme choices and the whole preview artwork.
+- **Unverified at commit time.** OldVersion audit and automatic development readback are pending. Physical iPhone Safari and VoiceOver remain unverified. The pre-existing dependency audit blocker is tracked separately.
+
 ## CHG-20261203-625 | Record immersive motion verification
 
 - **Exact-SHA browser verification.** Code commit `4c0d94ca974626aa3bd10833673a75a709fdd8a1` passed the opt-in DN targeted browser run 47070108300, including `immersive-motion-graphics`. The job passed the focused mobile motion regression.

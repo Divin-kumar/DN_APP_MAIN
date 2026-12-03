@@ -36,10 +36,62 @@ html[data-theme] .insights-page .category-insight-row {
   line-height: 1.45;
 }
 
-html[data-theme] .insights-page .category-insight-row > strong,
-html[data-theme] .insights-page .financial-insight-totals strong {
+html[data-theme] .insights-page .category-insight-row > strong {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+}
+
+html[data-theme] .insights-page .insights-panel:has(> .financial-insight-totals) {
+  container: finance-overview / inline-size;
+}
+
+html[data-theme] .insights-page .financial-insight-totals strong {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-overflow: clip;
+}
+
+/* The desktop rail and adjacent panel can leave less space than a phone. */
+@container finance-overview (max-width: 300px) {
+  html[data-theme] .insights-page .financial-insight-totals {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  html[data-theme] .insights-page .financial-insight-totals > div {
+    grid-template-columns: minmax(0, 1fr) fit-content(72%);
+    align-items: baseline;
+    padding: 7px 0;
+    border: 0;
+    border-bottom: 1px solid var(--color-border);
+    border-radius: 0;
+    background: transparent !important;
+  }
+}
+
+/* Share the value row so wrapped labels keep all six bars aligned. */
+@supports (grid-template-rows: subgrid) {
+  html[data-theme] .insights-page .insights-expense-chart {
+    min-height: 90px;
+    height: auto;
+    grid-template-rows: minmax(17px, auto) minmax(46px, 1fr) 15px;
+    row-gap: 3px;
+  }
+
+  html[data-theme] .insights-page .insights-expense-chart .insights-bar-column {
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+  }
+
+  html[data-theme] .insights-page .insights-expense-chart .insights-bar-column > span {
+    align-self: end;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    text-overflow: clip;
+    text-align: center;
+    line-height: 1.25;
+  }
 }
 
 html[data-theme] .insights-page .category-insight-row > i {
@@ -72,7 +124,7 @@ html[data-theme] .insights-page .category-insight-row > i {
   }
 
   html[data-theme] .insights-page .financial-insight-totals > div {
-    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-columns: minmax(0, 1fr) fit-content(72%);
     align-items: baseline;
     padding: 7px 0;
     border: 0;

@@ -146,7 +146,8 @@ html[data-theme] body .dn-form-disclosure > summary > svg {
 }
 .dn-form-disclosure-panel[data-moving] { overflow: clip; }
 .dn-form-reveal { display: grid; min-width: 0; }
-.dn-form-reveal > div { min-height: 0; min-width: 0; overflow: clip; }
+.dn-form-reveal > div { min-height: 0; min-width: 0; }
+.dn-form-reveal[data-moving] > div { overflow: clip; }
 
 html[data-theme] body .dn-form-disclosure-content { gap: var(--dn-form-gap); padding-block: 5px 8px; }
 @media (min-width: 761px) and (min-height: 501px) {

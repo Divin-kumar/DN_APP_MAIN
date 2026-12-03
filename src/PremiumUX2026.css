@@ -75,8 +75,7 @@ html[data-theme] .dn-shell .dn-header .brand-mark {
     inset: 1px;
     border-radius: inherit;
     background: linear-gradient(112deg, transparent 34%, color-mix(in srgb, white 48%, transparent) 49%, transparent 64%);
-    opacity: .6;
-    transform: translateX(-130%);
+    background-size: 240% 100%;
     mix-blend-mode: screen;
     animation: dn-brand-sheen 920ms cubic-bezier(.2,.72,.25,1) 80ms both;
   }
@@ -92,8 +91,9 @@ html[data-theme] .dn-shell .dn-header .brand-mark {
   100% { opacity: 0; transform: scale(1.28); }
 }
 @keyframes dn-brand-sheen {
-  0% { transform: translateX(-130%); }
-  100% { transform: translateX(130%); }
+  0% { background-position: 100% 0; opacity: 0; }
+  28%, 72% { opacity: .6; }
+  100% { background-position: 0 0; opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-theme] .dn-shell .dn-header .brand-mark,

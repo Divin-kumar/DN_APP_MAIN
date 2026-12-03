@@ -75,13 +75,14 @@ html[data-theme] .dn-journal-chapter {display:grid;gap:15px;border:0 !important;
 html[data-theme] .dn-journal-chapter .dn-v2-story-entry-body {display:grid;gap:10px;padding:0 clamp(2px,1vw,13px);}
 html[data-theme] .dn-journal-chapter h4 {font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(1.15rem,2.4vw,1.52rem);line-height:1.35;}
 html[data-theme] .dn-journal-chapter .dn-v2-story-entry-description {font-family:Georgia,"Times New Roman",serif;font-size:clamp(.92rem,1.8vw,1.04rem);line-height:1.9;color:var(--color-text);}
-html[data-theme] .dn-journal-gallery .dn-attachment-gallery {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;min-width:0;}
-html[data-theme] .dn-journal-gallery .dn-attachment-tile {min-width:0;display:block;}
-html[data-theme] .dn-journal-gallery .dn-attachment-open {display:block;width:100%;padding:0;border:0;background:transparent;box-shadow:none;border-radius:17px;overflow:hidden;cursor:zoom-in;}
-html[data-theme] .dn-journal-gallery .dn-attachment-open img {display:block;width:100%;height:clamp(240px,43vw,520px);max-width:100%;border-radius:17px;object-fit:cover;object-position:center;}
-html[data-theme] .dn-journal-gallery .dn-attachment-open>svg {display:block;width:100%;height:125px;padding:38px;}
+/* The direct child contains photos; the nested files strip uses compact tiles. */
+html[data-theme] .dn-journal-gallery > .dn-attachment-gallery {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;min-width:0;}
+html[data-theme] .dn-journal-gallery > :where(.dn-attachment-gallery) .dn-attachment-tile {min-width:0;display:block;}
+html[data-theme] .dn-journal-gallery > :where(.dn-attachment-gallery) .dn-attachment-open {display:block;width:100%;padding:0;border:0;background:transparent;box-shadow:none;border-radius:17px;overflow:hidden;cursor:zoom-in;}
+html[data-theme] .dn-journal-gallery > :where(.dn-attachment-gallery) .dn-attachment-open img {display:block;width:100%;height:clamp(240px,43vw,520px);max-width:100%;border-radius:17px;object-fit:cover;object-position:center;}
+html[data-theme] .dn-journal-gallery > :where(.dn-attachment-gallery) .dn-attachment-open>svg {display:block;width:100%;height:125px;padding:38px;}
 @media (hover: hover) and (pointer: fine) {
-  html[data-theme] .dn-journal-gallery .dn-attachment-open:hover img {filter:brightness(1.035);}
+  html[data-theme] .dn-journal-gallery > :where(.dn-attachment-gallery) .dn-attachment-open:hover img {filter:brightness(1.035);}
 }
 html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-v2-story-intro>.dn-journal-gallery {margin-top:4px;}
 html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-v2-story-aux .dn-journal-chapter {padding:8px 0 18px !important;border-bottom:1px solid var(--color-border) !important;}
@@ -152,8 +153,8 @@ html[data-theme] .dn-v2-story[data-presentation="chronicle"] .dn-v2-story-reflec
   html[data-theme] .dn-v2-story-header {padding:17px 15px;border-radius:15px;}
   html[data-theme] .dn-v2-story-stats {gap:6px;}
   html[data-theme] .dn-v2-story-intro {padding:15px 13px;}
-  html[data-theme] .dn-journal-gallery .dn-attachment-gallery {grid-template-columns:minmax(0,1fr);gap:13px;}
-  html[data-theme] .dn-journal-gallery .dn-attachment-open img {width:100%;height:clamp(280px,82vw,470px);border-radius:13px;}
+  html[data-theme] .dn-journal-gallery > .dn-attachment-gallery {grid-template-columns:minmax(0,1fr);gap:13px;}
+  html[data-theme] .dn-journal-gallery > :where(.dn-attachment-gallery) .dn-attachment-open img {width:100%;height:clamp(280px,82vw,470px);border-radius:13px;}
   html[data-theme] .dn-journal-chapter .dn-v2-story-entry-body {padding:0 4px;}
   html[data-theme] .dn-journal-page {padding:12px 0 27px;}
   html[data-theme] .dn-diary-entry {padding:12px 0 22px;}
@@ -169,18 +170,18 @@ html[data-theme] .dn-v2-story[data-presentation="chronicle"] .dn-v2-story-reflec
 
 /* Phase 4 final Journal photo polish: documentary-size album spreads. Aspect
    ratios are preserved, including portrait originals; no crop-to-cover. */
-html[data-theme] .dn-journal-gallery .dn-attachment-gallery {
+html[data-theme] .dn-journal-gallery > .dn-attachment-gallery {
   grid-template-columns:minmax(0,1fr);
   gap:clamp(10px,1.5vw,19px);
   align-items:start;
 }
-html[data-theme] .dn-journal-gallery .dn-attachment-open {
+html[data-theme] .dn-journal-gallery > :where(.dn-attachment-gallery) .dn-attachment-open {
   overflow:hidden;
   background:color-mix(in srgb,var(--color-text) 3%,var(--color-card));
   border-radius:clamp(9px,1.3vw,16px);
   transition:filter .16s ease,box-shadow .16s ease;
 }
-html[data-theme] .dn-journal-gallery .dn-attachment-open img {
+html[data-theme] .dn-journal-gallery > :where(.dn-attachment-gallery) .dn-attachment-open img {
   width:100%;
   height:auto;
   max-height:min(76dvh,820px);
@@ -189,29 +190,29 @@ html[data-theme] .dn-journal-gallery .dn-attachment-open img {
   border-radius:inherit;
 }
 @media (hover: hover) and (pointer: fine) {
-  html[data-theme] .dn-journal-gallery .dn-attachment-open:hover {
+  html[data-theme] .dn-journal-gallery > :where(.dn-attachment-gallery) .dn-attachment-open:hover {
     box-shadow:0 10px 26px color-mix(in srgb,var(--color-text) 9%,transparent);
   }
 }
-html[data-theme] .dn-journal-gallery[data-album-layout="solo"] .dn-attachment-gallery {
+html[data-theme] .dn-journal-gallery[data-album-layout="solo"] > .dn-attachment-gallery {
   grid-template-columns:minmax(0,1fr);
 }
-html[data-theme] .dn-journal-gallery[data-album-layout="pair"] .dn-attachment-gallery {
+html[data-theme] .dn-journal-gallery[data-album-layout="pair"] > .dn-attachment-gallery {
   grid-template-columns:repeat(2,minmax(0,1fr));
 }
-html[data-theme] .dn-journal-gallery[data-album-layout="pair"] .dn-attachment-open img {
+html[data-theme] .dn-journal-gallery[data-album-layout="pair"] > :where(.dn-attachment-gallery) .dn-attachment-open img {
   max-height:min(58dvh,600px);
 }
-html[data-theme] .dn-journal-gallery[data-album-layout="series"] .dn-attachment-gallery {
+html[data-theme] .dn-journal-gallery[data-album-layout="series"] > .dn-attachment-gallery {
   grid-template-columns:repeat(2,minmax(0,1fr));
 }
-html[data-theme] .dn-journal-gallery[data-album-layout="series"] .dn-attachment-tile:first-child {
+html[data-theme] .dn-journal-gallery[data-album-layout="series"] > :where(.dn-attachment-gallery) .dn-attachment-tile:first-child {
   grid-column:1 / -1;
 }
-html[data-theme] .dn-journal-gallery[data-album-layout="series"] .dn-attachment-tile:first-child img {
+html[data-theme] .dn-journal-gallery[data-album-layout="series"] > :where(.dn-attachment-gallery) .dn-attachment-tile:first-child img {
   max-height:min(78dvh,860px);
 }
-html[data-theme] .dn-journal-gallery[data-album-layout="series"] .dn-attachment-tile:not(:first-child) img {
+html[data-theme] .dn-journal-gallery[data-album-layout="series"] > :where(.dn-attachment-gallery) .dn-attachment-tile:not(:first-child) img {
   max-height:min(48dvh,490px);
 }
 html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-page-entries {
@@ -230,13 +231,13 @@ html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-page-date
   margin-bottom:clamp(18px,3vw,28px);
 }
 @media(max-width:680px) {
-  html[data-theme] .dn-journal-gallery[data-album-layout] .dn-attachment-gallery {
+  html[data-theme] .dn-journal-gallery[data-album-layout] > .dn-attachment-gallery {
     grid-template-columns:minmax(0,1fr);
   }
-  html[data-theme] .dn-journal-gallery[data-album-layout="series"] .dn-attachment-tile:first-child {
+  html[data-theme] .dn-journal-gallery[data-album-layout="series"] > :where(.dn-attachment-gallery) .dn-attachment-tile:first-child {
     grid-column:auto;
   }
-  html[data-theme] .dn-journal-gallery[data-album-layout] .dn-attachment-open img {
+  html[data-theme] .dn-journal-gallery[data-album-layout] > :where(.dn-attachment-gallery) .dn-attachment-open img {
     width:100%;
     height:auto;
     max-height:72dvh;
@@ -290,7 +291,7 @@ html[data-theme] .dn-task-row.is-cancelled .dn-task-status-control {color:var(--
   html[data-theme] .dn-task-status-control {min-width:114px;}
 }
 @media(prefers-reduced-motion:reduce) {
-  html[data-theme] .dn-journal-gallery .dn-attachment-open {transition:none;}
+  html[data-theme] .dn-journal-gallery > :where(.dn-attachment-gallery) .dn-attachment-open {transition:none;}
 }
 
 /* Lightweight status action with native select accessibility. The iPhone
@@ -483,27 +484,27 @@ html[data-theme] .dn-v2-story[data-presentation="diary"] .dn-story-writing-part 
 /* iPhone documentary photo presentation: quiet framing for the original,
    no forced crop, no new photo overlay or competing card chrome. */
 @media (max-width:680px) {
-  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-gallery[data-album-layout] .dn-attachment-gallery {
+  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-gallery[data-album-layout] > .dn-attachment-gallery {
     gap:clamp(12px,3vw,16px);
   }
-  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-gallery[data-album-layout] .dn-attachment-open {
+  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-gallery[data-album-layout] > :where(.dn-attachment-gallery) .dn-attachment-open {
     display:grid;place-items:center;
     min-width:0;min-height:44px;padding:0;
     border:0;border-radius:14px;
     background:color-mix(in srgb,var(--dn-book-ink) 4%,var(--dn-book-paper));
     box-shadow:0 1px 12px color-mix(in srgb,var(--dn-book-ink) 9%,transparent);
   }
-  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-gallery[data-album-layout] .dn-attachment-open img {
+  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-gallery[data-album-layout] > :where(.dn-attachment-gallery) .dn-attachment-open img {
     width:100%;height:auto;max-height:72dvh;
     object-fit:contain;object-position:center;
     border-radius:inherit;
   }
-  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-gallery .dn-attachment-open:focus-visible {
+  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-gallery > :where(.dn-attachment-gallery) .dn-attachment-open:focus-visible {
     outline:2px solid var(--dn-book-accent);outline-offset:2px;
   }
 }
 @media(max-width:680px) and (hover:none) {
-  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-gallery .dn-attachment-open:hover img {
+  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-gallery > :where(.dn-attachment-gallery) .dn-attachment-open:hover img {
     filter:none;
   }
 }
@@ -543,21 +544,21 @@ html[data-theme] .dn-missing-moment-back {
    original, its aspect ratio, the album grid or any PDF rendering. Lazy
    attachment mounting naturally scopes the entrance to approaching photos. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-gallery .dn-attachment-open img {
+  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-gallery > :where(.dn-attachment-gallery) .dn-attachment-open img {
     transform-origin:50% 50%;
     animation:dn-story-photo-develop 640ms cubic-bezier(.19,.8,.23,1) both;
   }
-  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-gallery .dn-attachment-tile:nth-child(2) .dn-attachment-open img {
+  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-gallery > :where(.dn-attachment-gallery) .dn-attachment-tile:nth-child(2) .dn-attachment-open img {
     animation-delay:70ms;
   }
-  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-gallery .dn-attachment-tile:nth-child(3) .dn-attachment-open img {
+  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-gallery > :where(.dn-attachment-gallery) .dn-attachment-tile:nth-child(3) .dn-attachment-open img {
     animation-delay:130ms;
   }
-  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-gallery .dn-attachment-tile:nth-child(4) .dn-attachment-open img {
+  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-gallery > :where(.dn-attachment-gallery) .dn-attachment-tile:nth-child(4) .dn-attachment-open img {
     animation-delay:190ms;
   }
   /* A focused image preview must be immediately clear and steady. */
-  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-gallery .dn-attachment-open:focus-visible img {
+  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-gallery > :where(.dn-attachment-gallery) .dn-attachment-open:focus-visible img {
     animation:none;
   }
   html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-v2-story-kicker > svg {

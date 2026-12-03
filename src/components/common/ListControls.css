@@ -287,7 +287,7 @@ html[data-theme] .dn-list-controls-row:has(> .dn-list-controls-search) .dn-list-
   }
 }
 html[data-theme] .dn-list-controls-row:has(> .dn-list-controls-search) .dn-list-controls-trigger .dn-list-controls-badge {
-  position:absolute; top:-4px; right:-3px;
+  position:absolute; top:-4px; inset-inline-end:0;
   min-width:17px; height:17px; padding:0 4px;
   border:1px solid var(--color-card); border-radius:999px;
   background:var(--color-primary); color:var(--color-card);

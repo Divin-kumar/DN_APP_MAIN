@@ -6,12 +6,11 @@ html[data-theme] .dn-login {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   isolation: isolate;
-  min-height: 100vh;
-  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
   padding: max(28px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
-  overflow-x: clip;
+  overflow: hidden auto;
   background: radial-gradient(ellipse 65% 65% at 9% 2%, var(--dn-login-haze), transparent 72%),
               radial-gradient(ellipse 55% 70% at 100% 100%, color-mix(in srgb, var(--color-primary) 6%, transparent), transparent 76%),
               var(--color-bg);
@@ -19,6 +18,7 @@ html[data-theme] .dn-login {
 }
 html[data-theme] .dn-login-layout {
   display: grid;
+  flex: none;
   grid-template-columns: minmax(0, 1fr) minmax(330px, 400px);
   gap: clamp(32px, 6vw, 100px);
   align-items: center;
@@ -96,7 +96,12 @@ html[data-theme] .dn-login-error {
 }
 html[data-theme] .dn-login-error svg { flex: 0 0 17px; }
 @media (max-width: 760px) {
-  html[data-theme] .dn-login { justify-content: flex-start; padding: max(20px, env(safe-area-inset-top, 0px)) 18px max(20px, env(safe-area-inset-bottom, 0px)); }
+  html[data-theme] .dn-login {
+    padding: max(20px, env(safe-area-inset-top, 0px))
+      max(18px, env(safe-area-inset-right, 0px))
+      max(20px, env(safe-area-inset-bottom, 0px))
+      max(18px, env(safe-area-inset-left, 0px));
+  }
   html[data-theme] .dn-login-layout { display: flex; flex-direction: column; align-items: stretch; gap: 26px; max-width: 480px; margin: auto; }
   html[data-theme] .dn-login-story { gap: 21px; }
   html[data-theme] .dn-login-brand { font-size: 17px; }
@@ -107,7 +112,10 @@ html[data-theme] .dn-login-error svg { flex: 0 0 17px; }
   html[data-theme] .dn-login-actions { margin-top: 19px; }
 }
 @media (max-width: 360px) {
-  html[data-theme] .dn-login { padding-inline: 14px; }
+  html[data-theme] .dn-login {
+    padding-left: max(14px, env(safe-area-inset-left, 0px));
+    padding-right: max(14px, env(safe-area-inset-right, 0px));
+  }
   html[data-theme] .dn-login-layout { gap: 18px; }
   html[data-theme] .dn-login-story { gap: 14px; }
   html[data-theme] .dn-login-story h1 { font-size: 32px; }

@@ -843,7 +843,7 @@ jobs:
           if-no-files-found: ignore
 
   audit-230:
-    # Screenshot-only synthetic Guest audit. Never deploy.
+    # Synthetic Guest layout audit and container regressions.
     if: >-
       github.ref == 'refs/heads/OldVersion' &&
       github.event_name == 'push' &&
@@ -861,7 +861,10 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Capture synthetic cross-app routes and UI metrics
-        run: npx playwright test e2e/cross-app-visual-audit-230.spec.js
+        run: >-
+          npx playwright test --workers=2
+          e2e/cross-app-visual-audit-230.spec.js
+          e2e/dn-container-boundaries.spec.js
       - name: Upload read-only audit evidence
         if: always()
         uses: actions/upload-artifact@v4
