@@ -1,0 +1,66 @@
+name: DN Android prototype APK
+on:
+  push:
+    branches: [android-apk]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'package*.json'
+      - 'vite.config.js'
+      - 'capacitor.config.json'
+      - 'scripts/prepare-android-prototype.mjs'
+      - '.github/workflows/android-apk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dn-android-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    if: github.ref == 'refs/heads/android-apk'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install existing locked web dependencies
+        run: npm ci
+      - name: Build bundled Android web assets
+        run: npm run build -- --mode android
+      - name: Install pinned prototype Capacitor toolchain
+        run: npm install --no-save --package-lock=false @capacitor/core@7.4.4 @capacitor/cli@7.4.4 @capacitor/android@7.4.4
+      - name: Generate native project
+        run: |
+          npx --no-install cap add android
+          npx --no-install cap sync android
+          node scripts/prepare-android-prototype.mjs
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Assemble debug prototype
+        working-directory: android
+        run: bash gradlew --no-daemon assembleDebug
+      - name: Verify APK permissions and signature
+        run: |
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          TOOL="$ANDROID_HOME/build-tools/35.0.0"
+          "$TOOL/apksigner" verify "$APK"
+          "$TOOL/aapt" dump permissions "$APK" > apk-permissions.txt
+          if grep -q 'android.permission.INTERNET' apk-permissions.txt; then echo "Unexpected INTERNET permission"; exit 1; fi
+          mkdir -p android-artifact
+          cp "$APK" android-artifact/DN_Android_PROTOTYPE.apk
+          cp apk-permissions.txt android-artifact/
+          (cd android-artifact && sha256sum DN_Android_PROTOTYPE.apk > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DN-Android-PROTOTYPE
+          path: android-artifact/
+          if-no-files-found: error
+          retention-days: 14
