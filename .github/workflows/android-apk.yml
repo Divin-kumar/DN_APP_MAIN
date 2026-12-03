@@ -79,9 +79,25 @@ jobs:
           sdkmanager --version
           test -f "$ANDROID_HOME/platforms/android-35/android.jar"
           test -x "$ANDROID_HOME/build-tools/35.0.0/apksigner"
+      - name: Cache Gradle dependencies
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
       - name: Assemble debug test APK
         working-directory: android
-        run: bash gradlew --no-daemon assembleDebug
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if bash gradlew --no-daemon assembleDebug 2>&1 | tee "$RUNNER_TEMP/dn-gradle-debug.log"; then
+              exit 0
+            fi
+            if ! grep -Eqi 'status code 429|429 Too Many Requests|Received status code (502|503|504)' "$RUNNER_TEMP/dn-gradle-debug.log" || [ "$attempt" = 3 ]; then
+              exit 1
+            fi
+            delay=$((attempt * 60))
+            echo "::warning::Temporary dependency repository throttling; retrying after ${delay}s."
+            sleep "$delay"
+          done
       - name: Verify test APK
         run: |
           APK=android/app/build/outputs/apk/debug/app-debug.apk
