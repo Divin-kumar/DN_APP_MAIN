@@ -1,5 +1,13 @@
 # DN — Change Log
 
+## CHG-20261203-625 | Record immersive motion verification
+
+- **Exact-SHA browser verification.** Code commit `4c0d94ca974626aa3bd10833673a75a709fdd8a1` passed the opt-in DN targeted browser run 47070108300, including `immersive-motion-graphics`. The job passed the focused mobile motion regression.
+- **Local validation.** The focused two-theme test passed 2/2; combined motion and existing empty-state/Finance mobile journeys passed 30/30. Build, lint, docs and all 637 unit tests passed.
+- **Development readback.** Automatic Firebase development run 47070108394 passed, including publish and exact live build verification at `https://expense-tracker-divin.web.app`.
+- **Governance and release state.** Documentation contract run 47070108412 passed. Its application audit remains blocked by the existing 3 dependency advisories (1 high, 2 critical). Production workflow 47070108336 was skipped. `main` remains `4111817ab1c092ada40c9abb014ace8a24adcad5`; no production marker or deployment.
+- **Unverified.** Physical iPhone Safari/VoiceOver review remains outstanding.
+
 ## CHG-20261203-624 | Extend cinematic motion to DN loading and Finance
 
 - **Owner direction.** Continue the visual group proposed in the referenced DN motion conversation: cinematic DN mark, animated loading and empty states, and Finance graphics.

@@ -2,7 +2,7 @@
 
 ## Immersive Motion, DN mark, loading, empty and Finance (3 December 2026, development)
 
-The header DN mark gets a one-shot dimensional arrival and light sweep. Loading skeleton marks show a small orbit; first-use and filtered empty states give their existing icon a short bloom. Finance Insights bars rise in a brief stagger, and the monthly balance and totals arrive with a soft glow. These screen-only effects preserve layout dimensions, headings, records and calculations, and stop under Reduce Motion. No new dependencies, app version or Guest tour actions. Focused browser checks passed 30/30, build, lint, docs and all 637 unit tests passed; exact-SHA CI and development readback will follow the OldVersion push. Physical iPhone review remains unverified.
+The header DN mark gets a one-shot dimensional arrival and light sweep. Loading skeleton marks show a small orbit; first-use and filtered empty states give their existing icon a short bloom. Finance Insights bars rise in a brief stagger, and the monthly balance and totals arrive with a soft glow. These screen-only effects preserve layout dimensions, headings, records and calculations, and stop under Reduce Motion. No new dependencies, app version or Guest tour actions. Focused browser checks passed 30/30, build, lint, docs and all 637 unit tests passed. Exact-SHA browser run 47070108300 and development publish/readback run 47070108394 passed for `4c0d94ca974626aa3bd10833673a75a709fdd8a1`. Documentation contract passed; the application audit remains blocked by the known three dependency advisories (1 high, 2 critical). Physical iPhone review remains unverified.
 
 ## Immersive Motion, visible chapter and command effects (3 December 2026, development)
 
