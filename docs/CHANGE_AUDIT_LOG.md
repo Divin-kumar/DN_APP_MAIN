@@ -1,5 +1,14 @@
 # DN — Change Log
 
+## CHG-20261203-627 | Stabilize Moment reading and PDF preview
+
+- **Owner direction.** After the broader layout audit, the owner called out Story, PDF and uneven Moment section navigation.
+- **Observed.** A deep Story-to-PDF transition at 390px sent the rail back down the screen while the PDF loaded and lost the Story position on Back. Legacy reflection text measured over 3,100px inside a 240px card at 320px. At 568 by 320 the PDF preview hid over 400px of the paper at 100% zoom.
+- **Scope.** Use consistent compact Moment header geometry, keep the pinned rail steady across sections and restore browser history positions. Let Story wrap imported titles and align chapter text with photos. Fit the PDF paper inside its preview at default zoom and leave room for the sticky rail in landscape. Clear the corner Create button at the end of scrolling. Keep Reduce Motion support and the existing PDF renderer, download, records and routes.
+- **Guest tour.** Reviewed `src/dev/sampleData.js`. The tour already uses these Moment sections and needs no sample or edition change.
+- **Executed locally.** The combined Story, navigation and PDF browser group passed 46 checks. The final short-landscape rail adjustment passed the 11-case focused rerun, including whole-page fit at default zoom, scrolling after zoom and Back/Forward restoration. Build, lint, all 637 unit tests and the documentation contract passed.
+- **Unverified at commit time.** OldVersion browser CI and development readback are pending. Physical iPhone Safari and VoiceOver remain unverified.
+
 ## CHG-20261203-626 | Repair responsive layout boundaries
 
 - **Owner direction.** Audit containers, forms, card borders and spacing across mobile and desktop in light and dark themes. Keep the existing glass surfaces and compact layout.

@@ -57,7 +57,7 @@ function Media({ items, uid, isGuest, label, album = false }) {
 function ActivityTitle({ entry, momentId }) {
   const url = activityLink(momentId, entry);
   return <h4>{url ? <Link to={url} state={{ activityOrigin: '/events/' + encodeURIComponent(momentId) + '/overview' }}>
-    {entry.title || 'Untitled activity'} <ArrowUpRight size={15} aria-hidden="true" />
+    <span>{entry.title || 'Untitled activity'}</span><ArrowUpRight size={15} aria-hidden="true" />
   </Link> : (entry.title || 'Untitled activity')}</h4>;
 }
 
@@ -159,7 +159,7 @@ function TaskRow({ entry, momentId, onStatusChange, statusBusy, completionBlocke
     <div className="dn-task-row-main">
       <div className="dn-task-row-heading">
         {url ? <Link to={url} state={{ activityOrigin: '/events/' + encodeURIComponent(momentId) + '/overview' }}>
-          {entry.title || 'Untitled task'} <ArrowUpRight size={13} aria-hidden="true" />
+          <span>{entry.title || 'Untitled task'}</span><ArrowUpRight size={13} aria-hidden="true" />
         </Link> : <strong>{entry.title || 'Untitled task'}</strong>}
       </div>
       {entry.description ? <RichText className="dn-task-row-description free-text-content" value={entry.description} /> : null}

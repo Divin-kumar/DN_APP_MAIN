@@ -378,6 +378,15 @@ body.dn-modal-open .dn-command-root .dn-command-bar {
   html[data-theme] .dn-shell:has(> .dn-command-root:not(.is-floating) .dn-command-controls:empty) .dn-content {
     scroll-padding-bottom:12px;
   }
+  /* Story and PDF can use the full reading viewport. Clear the corner +
+     at the scroll end instead of cutting off the whole scrollport. */
+  html[data-theme] .dn-shell:has(.dn-moment-workspace):has(> .dn-command-root:not(.is-floating) .dn-command-controls:empty) > .dn-main {
+    padding-bottom:0 !important;
+  }
+  html[data-theme] .dn-shell:has(.dn-moment-workspace):has(> .dn-command-root:not(.is-floating) .dn-command-controls:empty) .dn-content {
+    padding-bottom:var(--dn-standalone-dock-clearance) !important;
+    scroll-padding-bottom:var(--dn-standalone-dock-clearance);
+  }
 }
 /* Keep a docked + below Dashboard controls on compact phones as cards expand. */
 @media (max-width:360px) and (max-height:740px) {

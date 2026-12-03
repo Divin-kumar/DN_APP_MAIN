@@ -32,7 +32,7 @@ import useEventStore from '../store/useEventStore';
 import useTransactionManager from '../hooks/useTransactionManager';
 import ConnectivityBanner from '../components/common/ConnectivityBanner';
 import { activityMomentTypes, filterActivityMoments } from '../utils/activityMomentPicker';
-import { getMomentWorkspaceKey, getRouteTransitionKey, getShellPageTitle, isSameMomentWorkspace, primaryNavigationPath, shellSettingsBackPath } from '../utils/momentWorkspaceRoutes';
+import { getMomentWorkspaceKey, getMomentWorkspaceSection, getRouteTransitionKey, getShellPageTitle, isSameMomentWorkspace, primaryNavigationPath, shellSettingsBackPath } from '../utils/momentWorkspaceRoutes';
 import { recordId } from '../utils/recordIdentity';
 import { financialDate } from '../utils/financialRecords';
 import { scopedRecordActions as records } from '../services/scopedRecordActions';
@@ -252,26 +252,40 @@ export default function DashboardLayout() {
       primaryRoute: primaryNavigationPath(location.pathname) || segment,
     };
     const previousLocation = previousLocationRef.current;
+    const sameMoment = previousLocation && isSameMomentWorkspace(previousLocation.pathname, currentLocation.pathname);
+    const sectionChanged = sameMoment &&
+      getMomentWorkspaceSection(previousLocation.pathname) !== getMomentWorkspaceSection(currentLocation.pathname);
 
     if (previousLocation) {
-      scrollPositionsRef.current.set(previousLocation.key, contentNode.scrollTop);
+      scrollPositionsRef.current.set(previousLocation.key, previousLocation.scrollTop);
       if (scrollPositionsRef.current.size > 80) {
         const oldestKey = scrollPositionsRef.current.keys().next().value;
         scrollPositionsRef.current.delete(oldestKey);
       }
     }
 
-    if (previousLocation && isSameMomentWorkspace(previousLocation.pathname, currentLocation.pathname)) {
-      // Section navigation belongs to one workspace; keep its position and drafts.
-    } else if (previousLocation && navigationType === 'POP') {
+    if (previousLocation && navigationType === 'POP' && (!sameMoment || sectionChanged)) {
       const savedPosition = scrollPositionsRef.current.get(currentLocation.key) || 0;
-      contentNode.scrollTo({ top: savedPosition, left: 0, behavior: 'auto' });
-    } else if (!previousLocation || previousLocation.pathname !== currentLocation.pathname) {
+      contentNode.scrollTo({ top: savedPosition, left: 0, behavior: 'instant' });
+    } else if (sectionChanged) {
+      const workspace = contentNode.querySelector('.dn-moment-workspace');
+      const rail = workspace?.querySelector('.dn-moment-nav');
+      const hero = workspace?.querySelector(':scope > .dn-moment-hero-swipe');
+      if (rail && hero) {
+        // The sticky rail's rectangle may already be pinned. Its natural
+        // position follows the hero and the workspace gap.
+        const gap = parseFloat(getComputedStyle(workspace).rowGap) || 0;
+        const stickyInset = parseFloat(getComputedStyle(rail).top) || 0;
+        const viewportTop = contentNode.getBoundingClientRect().top + contentNode.clientTop;
+        const sectionStart = contentNode.scrollTop + hero.getBoundingClientRect().bottom + gap - viewportTop - stickyInset;
+        contentNode.scrollTop = Math.min(previousLocation.scrollTop, Math.max(0, sectionStart));
+      }
+    } else if (!sameMoment && (!previousLocation || previousLocation.pathname !== currentLocation.pathname)) {
       contentNode.scrollTo({ top: 0, left: 0, behavior: 'auto' });
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     }
 
-    previousLocationRef.current = currentLocation;
+    previousLocationRef.current = { ...currentLocation, scrollTop: contentNode.scrollTop };
   }, [location.key, location.pathname, navigationType]);
 
   useEffect(() => {
@@ -680,7 +694,10 @@ export default function DashboardLayout() {
 
         {!sidebarCollapsed ? <button className="mobile-nav-overlay" type="button" aria-label="Close navigation" onClick={() => setSidebarCollapsed(true)} /> : null}
 
-        <main id="dn-page-content" ref={contentRef} tabIndex={-1} className="dn-content" style={styles.contentPane}>
+        <main id="dn-page-content" ref={contentRef} tabIndex={-1} className="dn-content" style={styles.contentPane}
+          onScroll={(event) => {
+            if (previousLocationRef.current) previousLocationRef.current.scrollTop = event.currentTarget.scrollTop;
+          }}>
           <ConnectivityBanner />
           <motion.div
             key={getRouteTransitionKey(location.pathname)}

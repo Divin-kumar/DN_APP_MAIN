@@ -126,12 +126,29 @@ html[data-theme] .dn-pdf-preview-tools button[aria-pressed="true"] {border-color
 html[data-theme] .dn-pdf-preview-zoom-controls {display:flex;align-items:center;gap:4px;}
 html[data-theme] .dn-pdf-preview-zoom-controls button:nth-child(2) {min-width:56px;}
 html[data-theme] .dn-pdf-preview-viewport {
+  --dn-pdf-rail-clearance:calc(76px + var(--space-xs));
+  --dn-pdf-preview-max-height:min(75dvh,920px);
+  --dn-pdf-preview-inset:6px;
   display:flex;justify-content:safe center;align-items:flex-start;
-  width:100%;min-width:0;max-height:min(75vh,920px);overflow:auto;overscroll-behavior:contain;
-  border-radius:7px;padding:6px;
+  width:100%;min-width:0;max-height:var(--dn-pdf-preview-max-height);overflow:auto;overscroll-behavior:contain;
+  border-radius:7px;padding:var(--dn-pdf-preview-inset);
+  scroll-margin-block-start:var(--dn-pdf-rail-clearance);
+}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse) {
+  html[data-theme] .dn-pdf-preview-viewport {
+    /* Leave room for the header and pinned Moment rail when the viewer scrolls into place. */
+    --dn-pdf-preview-max-height:min(
+      75dvh,
+      max(80px, calc(100dvh - 60px - var(--dn-pdf-rail-clearance) - max(12px, env(safe-area-inset-bottom))))
+    );
+  }
 }
 html[data-theme] .dn-pdf-preview-page {
-  --dn-pdf-preview-width:clamp(455px,43cqi,540px);
+  /* Fit the complete A4 page at 100% before zoom adds scrolling. */
+  --dn-pdf-preview-width:min(
+    clamp(455px,43cqi,540px),
+    calc((var(--dn-pdf-preview-max-height) - 2 * var(--dn-pdf-preview-inset)) * 595 / 842)
+  );
   flex:0 0 auto;width:min(calc(100% * var(--dn-preview-zoom,1)),calc(var(--dn-pdf-preview-width) * var(--dn-preview-zoom,1)));
   min-width:0;display:flex;align-items:flex-start;justify-content:center;
 }

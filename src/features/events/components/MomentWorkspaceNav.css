@@ -40,7 +40,7 @@ html[data-theme] .dn-moment-nav .event-workspace-nav-item {
   border:0 !important; border-radius:0 !important;
   background:transparent !important; box-shadow:none !important;
   color:var(--color-text-muted) !important;
-  font-size:12px !important; font-weight:630; letter-spacing:0 !important;
+  font-size:12px !important; font-weight:680; letter-spacing:0 !important;
   line-height:1.2; white-space:nowrap; text-decoration:none;
   -webkit-tap-highlight-color:transparent;
   transition:color .16s ease,background-color .16s ease;
@@ -63,7 +63,7 @@ html[data-theme] .dn-moment-nav .event-workspace-nav-item > small {
 html[data-theme] .dn-moment-nav .event-workspace-nav-item.is-active,
 html[data-theme] .dn-moment-nav .event-workspace-nav-item[aria-current="page"] {
   background:transparent !important; box-shadow:none !important;
-  color:var(--color-text) !important; font-weight:750;
+  color:var(--color-text) !important;
 }
 html[data-theme] .dn-moment-nav .event-workspace-nav-item[aria-current="page"]::after {
   content:""; position:absolute; right:11px; bottom:0; left:11px;
@@ -214,25 +214,30 @@ html[data-theme] .dn-moment-nav .event-workspace-nav-item[aria-current="page"] >
 }
 
 @media (max-width:580px) {
-  /* Reading and preview tabs keep the Moment context in a shorter header. */
-  html[data-theme] .dn-moment-workspace:is([data-moment-section="story"], [data-moment-section="pdf"]) .dn-moment-hero-swipe .event-moment-hero {
+  /* Use the same compact hero for each section so the rail cannot jump. */
+  html[data-theme] .dn-moment-workspace .dn-moment-hero-swipe .event-moment-hero {
     padding-block:8px 10px !important;
   }
-  html[data-theme] .dn-moment-workspace:is([data-moment-section="story"], [data-moment-section="pdf"]) .dn-moment-hero-swipe .event-moment-content h1 {
+  html[data-theme] .dn-moment-workspace .dn-moment-hero-swipe .event-moment-content h1 {
     font-size:clamp(18px,5.15vw,23px) !important;
     line-height:1.15;
   }
-  html[data-theme] .dn-moment-workspace:is([data-moment-section="story"], [data-moment-section="pdf"]) .dn-moment-hero-swipe .event-moment-content .event-moment-stat-line {
+  html[data-theme] .dn-moment-workspace .dn-moment-hero-swipe .event-moment-content .event-moment-stat-line {
     grid-template-columns:minmax(0,.78fr) minmax(0,1.28fr) minmax(0,1.44fr);
     padding-top:6px; margin-top:6px !important;
   }
-  html[data-theme] .dn-moment-workspace:is([data-moment-section="story"], [data-moment-section="pdf"]) .dn-moment-hero-swipe .dn-moment-metric {
+  html[data-theme] .dn-moment-workspace .dn-moment-hero-swipe .dn-moment-metric {
     flex-flow:row wrap; align-items:baseline;
     gap:2px 4px; padding-block:0;
   }
   html[data-theme] .dn-moment-nav .dn-moment-nav-short {
     font-size:clamp(11px,3.4vw,12px); white-space:normal; overflow-wrap:anywhere;
   }
+}
+
+/* Preserve the pinned rail while the lazy Studio or its first page loads. */
+html[data-theme] .dn-moment-panel.event-section-pdf:has(> .loading-skeleton, .dn-pdf-studio-loading) {
+  min-block-size: max(0px, calc(100dvh - 120px));
 }
 
 @media (max-width:760px), (orientation:landscape) and (max-height:500px) and (pointer:coarse) {

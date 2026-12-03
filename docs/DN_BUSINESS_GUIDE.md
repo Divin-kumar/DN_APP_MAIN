@@ -1,3 +1,5 @@
+**Moment reading and navigation (3 December 2026, development).** Moment tabs stay in place as you switch sections, and Back returns you to your reading position. PDF opens at its preview and shows the whole sheet at 100% on short screens. Journal titles stay inside the page, and writing lines up with photos.
+
 **Screen layout repairs (3 December 2026, development).** Sign-in can scroll on short screens. Long Moment names and linked details wrap, Finance labels fit their panels, and Journal files stay in a compact row. Keyboard highlights remain visible in forms, Settings shortcuts and preview thumbnails.
 
 **Immersive Motion, DN mark, loading and Finance (3 December 2026, development).** The DN mark gets a brief dimensional entrance. Loading placeholders show a small orbit, empty lists give their icon a soft bloom, and Finance totals and charts appear in a stagger. Reduce Motion keeps these effects still. They do not change your records or amounts.
