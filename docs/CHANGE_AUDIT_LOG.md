@@ -1,5 +1,13 @@
 # DN — Change Log
 
+## CHG-20261203-624 | Extend cinematic motion to DN loading and Finance
+
+- **Owner direction.** Continue the visual group proposed in the referenced DN motion conversation: cinematic DN mark, animated loading and empty states, and Finance graphics.
+- **Scope.** Add one-shot CSS motion to the existing header mark and empty-state icon, an orbit to the existing loading placeholder mark, and staggered reveals for Finance bars and monthly totals. Reduced Motion disables each effect. Sizes, focus and targets, routes, wording, saved records, amounts, calculations, PDF output, Guest tour and app version remain unchanged. No new dependencies.
+- **Guest tour.** Reviewed `src/dev/sampleData.js`; these presentation-only effects do not add, remove or alter a tour interaction or example.
+- **Executed local validation.** Focused two-theme motion test passed 2/2, and the motion plus existing empty-state/Finance mobile journeys passed 30/30. Build, lint, documentation checks and all 637 unit tests passed.
+- **Pending evidence.** Exact-SHA GitHub browser and automatic development publish/readback will follow the OldVersion push. Dependency audit remains a known blocker (3 advisories, 1 high and 2 critical); no production marker or deployment. Physical iPhone Safari/VoiceOver remains unverified.
+
 ## CHG-20261203-623 | Record Journal motion verification and development readback
 
 - **Executed exact-SHA CI.** OldVersion code commit `249b21fa29887262bf0b4e7eba42d6110c3f17a2` passed Story workflow 47066571606, including the new mobile-scroll regression and full Story acceptance group. Development workflow 47066571408 built, published to `expense-tracker-divin` and verified the exact build and About ledger at `https://expense-tracker-divin.web.app`.

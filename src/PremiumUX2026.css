@@ -52,6 +52,54 @@ html[data-theme] .dn-shell .dn-header .brand-mark {
   border-color: color-mix(in srgb, var(--color-primary) 24%, var(--color-border));
   color: var(--dn-accent-ink);
 }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme] .dn-shell .dn-header .brand-mark {
+    position: relative;
+    isolation: isolate;
+    animation: dn-brand-arrive 760ms cubic-bezier(.18,.82,.24,1) both;
+  }
+  html[data-theme] .dn-shell .dn-header .brand-mark::before,
+  html[data-theme] .dn-shell .dn-header .brand-mark::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 16px;
+    pointer-events: none;
+  }
+  html[data-theme] .dn-shell .dn-header .brand-mark::before {
+    border: 1px solid color-mix(in srgb, var(--color-primary) 55%, transparent);
+    opacity: 0;
+    animation: dn-brand-halo 920ms cubic-bezier(.19,.82,.24,1) both;
+  }
+  html[data-theme] .dn-shell .dn-header .brand-mark::after {
+    inset: 1px;
+    border-radius: inherit;
+    background: linear-gradient(112deg, transparent 34%, color-mix(in srgb, white 48%, transparent) 49%, transparent 64%);
+    opacity: .6;
+    transform: translateX(-130%);
+    mix-blend-mode: screen;
+    animation: dn-brand-sheen 920ms cubic-bezier(.2,.72,.25,1) 80ms both;
+  }
+}
+@keyframes dn-brand-arrive {
+  0% { opacity: .72; transform: perspective(180px) rotateY(-26deg) rotateZ(-8deg) scale(.78); box-shadow: inset 0 1px var(--dn-form-highlight), 0 0 0 transparent; }
+  62% { opacity: 1; transform: perspective(180px) rotateY(5deg) rotateZ(2deg) scale(1.08); box-shadow: inset 0 1px var(--dn-form-highlight), 0 0 18px color-mix(in srgb, var(--color-primary) 38%, transparent); }
+  100% { opacity: 1; transform: none; box-shadow: inset 0 1px var(--dn-form-highlight); }
+}
+@keyframes dn-brand-halo {
+  0% { opacity: 0; transform: scale(.76); }
+  38% { opacity: .86; }
+  100% { opacity: 0; transform: scale(1.28); }
+}
+@keyframes dn-brand-sheen {
+  0% { transform: translateX(-130%); }
+  100% { transform: translateX(130%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .dn-shell .dn-header .brand-mark,
+  html[data-theme] .dn-shell .dn-header .brand-mark::before,
+  html[data-theme] .dn-shell .dn-header .brand-mark::after { animation: none !important; }
+}
 html[data-theme] .dn-shell .dn-header .dn-shell-page-title.brand-lockup-title {
   font-weight: 730;
 }

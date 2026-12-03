@@ -1,5 +1,9 @@
 # DN — MASTER SOURCE OF TRUTH
 
+## Immersive Motion, DN mark, loading, empty and Finance (3 December 2026, development)
+
+The header DN mark gets a one-shot dimensional arrival and light sweep. Loading skeleton marks show a small orbit; first-use and filtered empty states give their existing icon a short bloom. Finance Insights bars rise in a brief stagger, and the monthly balance and totals arrive with a soft glow. These screen-only effects preserve layout dimensions, headings, records and calculations, and stop under Reduce Motion. No new dependencies, app version or Guest tour actions. Focused browser checks passed 30/30, build, lint, docs and all 637 unit tests passed; exact-SHA CI and development readback will follow the OldVersion push. Physical iPhone review remains unverified.
+
 ## Immersive Motion, visible chapter and command effects (3 December 2026, development)
 
 Journal dates animate once as their chapters enter the usable viewport during scrolling. A short date lift and glow, larger star burst and accent flare make the reveal visible on a phone without changing layout. The actual shared-layout Moment underline is three pixels tall and its child light sweep animates without overriding the existing Framer layout transition. Mobile Navigate & create icons enter with a spatial tilt, spring and stagger; menu targets, sheet transitions, drag, single-tap and 195ms double-tap Back remain unchanged. All effects are screen-only and respect Reduce Motion. Existing records, originals, exports, Guest tour actions and version remain unchanged. Focused browser regression and exact-SHA Story/development verification passed; physical iPhone Safari/VoiceOver acceptance remains unverified.

@@ -647,3 +647,50 @@ html[data-theme] a.milestone-row {
 }
 html[data-theme] a.milestone-row:hover > strong { text-decoration: underline; }
 html[data-theme] a.milestone-row:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+/* Finance reveals use paint-only motion: saved totals and chart dimensions stay fixed. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme] .insights-page .dn-finance-month-summary {
+    animation: dn-finance-summary-arrive 560ms cubic-bezier(.18,.82,.24,1) both;
+  }
+  html[data-theme] .insights-page .dn-finance-balance {
+    animation: dn-finance-balance-gleam 920ms cubic-bezier(.2,.8,.24,1) 90ms both;
+  }
+  html[data-theme] .insights-page .dn-finance-month-summary dl > div {
+    animation: dn-finance-stat-arrive 480ms cubic-bezier(.18,.82,.24,1) both;
+  }
+  html[data-theme] .insights-page .dn-finance-month-summary dl > div:nth-child(2) { animation-delay: 85ms; }
+  html[data-theme] .insights-page .insights-bar-chart .insights-bar-column > i > b {
+    animation: dn-finance-chart-rise 680ms cubic-bezier(.18,.82,.24,1) both;
+  }
+  html[data-theme] .insights-page .insights-bar-chart .insights-bar-column:nth-child(2) > i > b { animation-delay: 45ms; }
+  html[data-theme] .insights-page .insights-bar-chart .insights-bar-column:nth-child(3) > i > b { animation-delay: 90ms; }
+  html[data-theme] .insights-page .insights-bar-chart .insights-bar-column:nth-child(4) > i > b { animation-delay: 135ms; }
+  html[data-theme] .insights-page .insights-bar-chart .insights-bar-column:nth-child(5) > i > b { animation-delay: 180ms; }
+  html[data-theme] .insights-page .insights-bar-chart .insights-bar-column:nth-child(6) > i > b { animation-delay: 225ms; }
+}
+@keyframes dn-finance-summary-arrive {
+  from { opacity: .62; transform: translateY(9px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes dn-finance-balance-gleam {
+  0% { text-shadow: none; }
+  42% { text-shadow: 0 0 17px color-mix(in srgb, var(--color-primary) 58%, transparent); }
+  100% { text-shadow: none; }
+}
+@keyframes dn-finance-stat-arrive {
+  from { opacity: .5; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes dn-finance-chart-rise {
+  from { transform: scaleY(.12); transform-origin: bottom; }
+  to { transform: scaleY(1); transform-origin: bottom; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .insights-page .dn-finance-month-summary,
+  html[data-theme] .insights-page .dn-finance-balance,
+  html[data-theme] .insights-page .dn-finance-month-summary dl > div,
+  html[data-theme] .insights-page .insights-bar-chart .insights-bar-column > i > b {
+    animation: none !important;
+  }
+}

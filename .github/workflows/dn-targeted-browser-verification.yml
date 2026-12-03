@@ -7,6 +7,24 @@ on:
 permissions:
   contents: read
 jobs:
+  immersive-motion-graphics:
+    if: >-
+      github.ref == 'refs/heads/OldVersion' &&
+      github.event_name == 'push' &&
+      contains(github.event.head_commit.message, '[verify-immersive-motion]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Verify DN mark, empty state and Finance motion
+        run: npx playwright test e2e/dn-immersive-motion-graphics.spec.js --workers=2
+
   release-action-regressions:
     if: >-
       github.ref == 'refs/heads/OldVersion' &&
