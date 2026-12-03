@@ -2,6 +2,9 @@ import useAppStore from '../../../store/useAppStore';
 import { dashboardGreeting, dashboardMonthKey, dashboardProfileName } from '../dashboardSummary';
 import './DashboardGreeting.css';
 
+const periodForGreeting = (greeting) => greeting === 'Good morning' ? 'morning'
+  : greeting === 'Good afternoon' ? 'afternoon' : 'evening';
+
 const emojiForGreeting = (greeting) => greeting === 'Good morning' ? '☀️'
   : greeting === 'Good afternoon' ? '🌤️' : '🌙';
 
@@ -19,7 +22,17 @@ export default function DashboardGreeting({ now = new Date(), isViewingSampleDat
     <div className="dashboard-greeting-topline">
       <span className="dashboard-greeting-eyebrow">{isViewingSampleData ? 'Viewing sample data' : 'Your day'}</span>
       <span className="dashboard-greeting-create-guide">Use + to navigate or create</span>
-      <span className="dashboard-greeting-emoji" aria-hidden="true">{emojiForGreeting(salutation)}</span>
+      <span className="dashboard-greeting-emoji" aria-hidden="true">
+        <span className="sr-only">{emojiForGreeting(salutation)}</span>
+        <span key={periodForGreeting(salutation)} className="dn-celestial" data-period={periodForGreeting(salutation)}>
+          <span className="dn-celestial-halo" />
+          <span className="dn-celestial-orbit" />
+          <span className="dn-celestial-orb" />
+          <span className="dn-celestial-cloud" />
+          <span className="dn-celestial-spark" />
+          <span className="dn-celestial-spark dn-celestial-spark-secondary" />
+        </span>
+      </span>
     </div>
     <h2 className="dashboard-greeting-title">{salutation}, {name}</h2>
     <time className="dashboard-greeting-date"

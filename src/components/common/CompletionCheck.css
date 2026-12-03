@@ -1,9 +1,22 @@
-/* Deliberate 180ms completion acknowledgement, never a looping celebration. */
+/* One-shot vector acknowledgement; the final status retains its old size/color. */
 .dn-completion-check { display:block; flex:0 0 auto; }
-.dn-completion-check.is-just-completed { animation:dn-completion-tick-in 180ms cubic-bezier(.2,.85,.22,1) both; }
+.dn-completion-check.is-just-completed { animation:dn-completion-tick-in 520ms cubic-bezier(.2,.85,.22,1) both; overflow:visible; }
+.dn-completion-check.is-just-completed .dn-completion-stroke {
+  stroke-dasharray:24; stroke-dashoffset:24;
+  animation:dn-completion-draw 330ms 45ms ease-out both;
+}
+.dn-completion-ring,.dn-completion-sparks { transform-box:view-box; transform-origin:50% 50%; pointer-events:none; }
+.dn-completion-ring { animation:dn-completion-ripple 530ms ease-out both; }
+.dn-completion-sparks { animation:dn-completion-burst 470ms 80ms ease-out both; }
 @keyframes dn-completion-tick-in {
-  0% { opacity:.4; transform:scale(.76); }
-  65% { opacity:1; transform:scale(1.09); }
+  0% { opacity:.5; transform:scale(.76); }
+  55% { opacity:1; transform:scale(1.12); }
   100% { opacity:1; transform:scale(1); }
 }
-@media (prefers-reduced-motion:reduce) { .dn-completion-check.is-just-completed { animation:none; } }
+@keyframes dn-completion-draw { to { stroke-dashoffset:0; } }
+@keyframes dn-completion-ripple { from { opacity:.65; transform:scale(.5); } to { opacity:0; transform:scale(1.5); } }
+@keyframes dn-completion-burst { 0% { opacity:0; transform:scale(.55); } 35% { opacity:.8; } 100% { opacity:0; transform:scale(1.35); } }
+@media (prefers-reduced-motion:reduce) {
+  .dn-completion-check.is-just-completed,.dn-completion-check.is-just-completed .dn-completion-stroke { animation:none; stroke-dasharray:none; stroke-dashoffset:0; }
+  .dn-completion-effects { display:none; }
+}

@@ -1,5 +1,11 @@
 # DN — Change Log
 
+## CHG-20261203-619 | Introduce DN Immersive Motion, first visual layer
+
+- **Scope.** Add a compact, time-aware celestial illustration to Home and a one-shot drawn check, ripple and vector spark effect to the Activity list completion indicator. Retain the original greeting text/date, status geometry, section visibility, gestures and accessibility; honor reduced motion. No additional dependencies, persistent animation loops, business logic, app version, backend or production publication changes.
+- **Guest tour.** Reviewed the sample edition and existing Task and Dashboard guidance. No sample records, actions, or instructions change, so no fixture or edition bump is needed.
+- **Verification.** Source-derived: reviewed greeting and Activity list callers, added local-time scene assertions to the existing greeting unit test, and retained its identity and date checks. Build, Node test run, browser and physical iPhone checks are unverified at commit time. Development CI only; no production marker or authorization for this change.
+
 ## CHG-20261130-618 | Resolve competing narrow-screen form geometry requirements
 
 - **Executed evidence.** Release run 46331107956 passed preservation and browser shards 1, 3 and 4; shard 2 passed 71, skipped two and failed two 320px form-glass theme cases because the previous clock-width repair made date and time surfaces differ by 12.40625px. Production run 46331107871 was blocked before publication.

@@ -1,5 +1,9 @@
 # DN — MASTER SOURCE OF TRUTH
 
+## Immersive Motion, first visual layer (3 December 2026, development)
+
+Home replaces the decorative greeting emoji with a compact layered sun, afternoon cloud or evening orb, selected from the existing local-clock greeting. It animates once on entry or a change of greeting period, not continuously; name, date, section order and navigation are unchanged. Activity list completion uses a short drawn check, expanding ring and vector sparks only when a mounted status changes to completed. Existing completed rows stay static. Both effects honor system Reduce Motion and require no external media or new dependencies. Guest tour fixtures and edition stay unchanged because the same sample records, completion and navigation actions remain in place. Browser and physical-device verification are pending.
+
 ## Sign-in, Guest transfer and offline recovery (25 November 2026, development)
 
 A protected link retains its path, query and section through Guest or Google sign-in. Google returns to that destination once the account is ready. The login screen explains what to do when a popup is blocked or closed, or when the network is unavailable. A requested logout returns to sign-in and starts the next session at Home. A failed logout keeps the current workspace available with a retry.

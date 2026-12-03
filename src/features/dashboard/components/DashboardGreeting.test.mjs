@@ -60,6 +60,9 @@ test('greeting and emoji change together at local morning, afternoon and evening
     const tree = h.render();
     assert.equal(h.salutation(), `${expected}, Kumar`);
     assert.equal(textOf(nodes(tree).find((node) => node.props?.className === 'dashboard-greeting-emoji')), emoji);
+    const celestial = nodes(tree).find((node) => node.props?.className === 'dn-celestial');
+    assert.equal(celestial.props['data-period'], hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening');
+    assert.equal(nodes(celestial).filter((node) => node.props?.className?.startsWith('dn-celestial-')).length, 6);
     assert.equal(nodes(tree).find((node) => node.type === 'time').props.dateTime, '2026-10-26');
   }
 });
