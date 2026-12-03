@@ -42,8 +42,15 @@ jobs:
           npx --no-install cap add android
           npx --no-install cap sync android
           node scripts/prepare-android-prototype.mjs
-      - name: Install Android SDK
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Set up Android SDK command-line tools
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - name: Validate SDK installation
+        run: |
+          sdkmanager --version
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          test -x "$ANDROID_HOME/build-tools/35.0.0/apksigner"
       - name: Assemble debug prototype
         working-directory: android
         run: bash gradlew --no-daemon assembleDebug
