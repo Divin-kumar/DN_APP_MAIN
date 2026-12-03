@@ -16,6 +16,7 @@ import App from './App';
 import useAppStore from './store/useAppStore';
 import { readServiceWorkerVersion, shouldPromptForServiceWorkerUpdate } from './utils/serviceWorkerUpdate';
 import { initializeFirebaseAnalytics } from './firebase/session';
+import { startAndroidUpdateChecks } from './utils/androidUpdates';
 import './index.css';
 import './design-system.css';
 import './PremiumUX2026.css';
@@ -41,6 +42,13 @@ try {
 }
 
 const APP_VERSION = String(import.meta.env.VITE_APP_VERSION || 'dev');
+if (import.meta.env.MODE === 'android') {
+  window.addEventListener('load', () => startAndroidUpdateChecks(result => {
+    useAppStore.getState().showToast('DN ' + result.versionName + ' is available.', 'success', {
+      label: 'View update', to: '/settings/about', duration: 10000,
+    });
+  }), { once: true });
+}
 if (import.meta.env.PROD && import.meta.env.MODE !== 'android') {
   window.addEventListener('load', () => {
     void initializeFirebaseAnalytics();
