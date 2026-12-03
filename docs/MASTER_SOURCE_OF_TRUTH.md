@@ -2,7 +2,7 @@
 
 ## Immersive Motion, visible chapter and command effects (3 December 2026, development)
 
-Journal date ornaments animate on their first viewport intersection, using one observer per book; the date text receives a short luminous effect while remaining readable. The actual shared-layout Moment underline is three pixels tall and its child light sweep animates without overriding the existing Framer layout transition. Mobile Navigate & create icons enter with a spatial tilt, spring and stagger; menu targets, sheet transitions, drag, single-tap and 195ms double-tap Back remain unchanged. All effects are screen-only and respect Reduce Motion. Existing records, originals, exports, Guest tour actions and version remain unchanged. Physical and automated browser acceptance pending.
+Journal dates animate once as their chapters enter the usable viewport during scrolling. A short date lift and glow, larger star burst and accent flare make the reveal visible on a phone without changing layout. The actual shared-layout Moment underline is three pixels tall and its child light sweep animates without overriding the existing Framer layout transition. Mobile Navigate & create icons enter with a spatial tilt, spring and stagger; menu targets, sheet transitions, drag, single-tap and 195ms double-tap Back remain unchanged. All effects are screen-only and respect Reduce Motion. Existing records, originals, exports, Guest tour actions and version remain unchanged. Focused browser regression, exact-SHA CI and physical iPhone acceptance pending.
 
 ## Immersive Motion, Journal and Moment navigation (3 December 2026, development)
 

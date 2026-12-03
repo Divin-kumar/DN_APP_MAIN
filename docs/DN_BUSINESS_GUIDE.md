@@ -1,4 +1,4 @@
-**Immersive Motion, chapter and command graphics (3 December 2026, development).** Journal dates sparkle as you scroll them into view. The selected Moment tab slides with a luminous highlight, and the mobile Navigate & create icons enter in a brief spatial cascade. All existing gestures, records and original photos are preserved. Reduce Motion keeps effects static.
+**Immersive Motion, chapter and command graphics (3 December 2026, development).** Journal dates lift into view with a bright star burst and brief accent flare as you scroll. The selected Moment tab slides with a luminous highlight, and the mobile Navigate & create icons enter in a brief spatial cascade. All existing gestures, records and original photos are preserved. Reduce Motion keeps effects static.
 
 **Immersive Motion, Journal and navigation (3 December 2026, development).** Journal photos gently develop into view, with a short stagger in an album. The Journal emblem, date ornaments and selected Moment tab receive a brief animated finish. Reduce Motion disables these effects; original photos, their downloads, Story content and PDF output remain unchanged.
 

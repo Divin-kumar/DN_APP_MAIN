@@ -117,7 +117,7 @@ function RecordedJournal({ story, entries }) {
         change.target.setAttribute('data-motion-entered', 'true');
         observer.unobserve(change.target);
       }
-    }, { threshold: .45 });
+    }, { threshold: .12, rootMargin: '0px 0px -8% 0px' });
     book.current.querySelectorAll('.dn-journal-page-date:not([data-motion-entered])')
       .forEach((header) => observer.observe(header));
     return () => observer.disconnect();

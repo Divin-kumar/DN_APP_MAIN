@@ -1,5 +1,13 @@
 # DN — Change Log
 
+## CHG-20261203-622 | Make Journal chapter motion visible during mobile scrolling
+
+- **Owner acceptance.** The Phase 3 Journal chapter graphics check failed; Moment navigation, rich universal + menu, create form transition, double-tap Back and Reduce Motion passed and are preserved.
+- **Root cause and scope.** The prior date glow and star movement were too restrained to read as rich motion on a phone, and the existing browser case scrolled its target only after other page interactions. Strengthen the one-shot date lift, star burst and accent flare, start the observer as a chapter enters the usable viewport, and add a dedicated real-scroll browser regression. Layout, Story/PDF content, saved data, originals, Guest tour and app version do not change; no new dependencies.
+- **Guest tour and compatibility.** The change is decorative and the existing Journal route and sample records already exercise dated chapters, so no Guest fixture or tour edition update is needed.
+- **Executed verification.** Focused mobile-scroll regression passed; the complete Story browser group passed 30/30, including the existing Journal photo, paper contrast, Moment header/navigation and Task Story checks. `npm run build`, `npm run lint`, `npm run check:docs` (five approved Markdown files, 82 links, historical preservation) and `npm test` (637/637) passed. `npm ci` reported the existing dependency audit blocker: 3 advisories (1 high, 2 critical).
+- **Pending evidence.** New exact-SHA GitHub Story run and authorized OldVersion development publish/readback will follow push. Physical iPhone Safari/VoiceOver acceptance remains unverified. No production marker or production deployment.
+
 ## CHG-20261203-621 | Repair visible Journal and Moment motion; enrich mobile command graphics
 
 - **Owner acceptance.** Five of seven checks passed (celestial, Activity completion, photo reveal, dark mode and Reduce Motion); Journal graphics and Moment navigation were unconfirmed, not failed. Phase 2 development run 47059595914 succeeded; governance 47059596008 failed dependency advisories; Story acceptance was skipped.
