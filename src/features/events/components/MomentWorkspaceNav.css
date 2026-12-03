@@ -91,12 +91,6 @@ html[data-theme] .dn-moment-panel > .dn-workspace-section-heading h2 {
   overflow-wrap:anywhere;
 }
 @media(max-width:760px) {
-  /* Keep scrolling PDF form labels fully masked under the pinned section rail.
-     The theme background supplies the same palette without transparency. */
-  html[data-theme] .event-workspace-nav.dn-moment-nav {
-    background:var(--color-bg) !important;
-    backdrop-filter:none; -webkit-backdrop-filter:none;
-  }
   html[data-theme] .dn-moment-nav .event-workspace-nav-item {
     gap:6px !important; padding:0 11px !important;
     min-height:46px !important; font-size:12px !important;
@@ -107,6 +101,28 @@ html[data-theme] .dn-moment-panel > .dn-workspace-section-heading h2 {
   }
   html[data-theme] .dn-moment-nav .event-workspace-nav-item > small { display:none !important; }
   html[data-theme] .dn-moment-panel > .dn-workspace-section-heading { margin:2px 0 11px !important; }
+}
+
+@media (max-width:760px), (orientation:landscape) and (max-height:500px) and (pointer:coarse) {
+  html[data-theme] .event-workspace-nav.dn-moment-nav {
+    top:0;
+    background:var(--color-bg) !important;
+    backdrop-filter:none; -webkit-backdrop-filter:none;
+  }
+  /* Sticky offsets start inside the scrollport padding. Keep the opening
+     gutter on the route so scrolled paper cannot peek above the pinned tabs. */
+  html[data-theme] .dn-shell .dn-main > .dn-content:has(> .dn-route-transition > .dn-moment-workspace) {
+    padding-block-start:0 !important;
+  }
+  html[data-theme] .dn-content > .dn-route-transition:has(> .dn-moment-workspace) {
+    padding-block-start:var(--space-md);
+  }
+}
+
+@media (min-width:761px) and (orientation:landscape) and (max-height:500px) and (pointer:coarse) {
+  html[data-theme] .dn-content > .dn-route-transition:has(> .dn-moment-workspace) {
+    padding-block-start:10px;
+  }
 }
 @media(prefers-reduced-motion:reduce) {
   html[data-theme] .dn-moment-nav .event-workspace-nav-item { transition:none; }

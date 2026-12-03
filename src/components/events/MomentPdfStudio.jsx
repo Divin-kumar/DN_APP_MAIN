@@ -329,12 +329,12 @@ export default function MomentPdfStudio({ event }) {
               aria-label="Open full-screen PDF preview" title="Full-screen preview">
               <Maximize2 size={17} aria-hidden="true" /></button>
           </div>
+          {controls()}
           <div ref={pageViewportRef} className="dn-pdf-preview-viewport" aria-label="PDF document page" style={{ '--dn-preview-zoom': zoom }}>
             <div className="dn-pdf-preview-page">
               <img src={preview.pageUrls[pageIndex]} alt={'Rendered PDF page ' + (pageIndex + 1)} />
             </div>
           </div>
-          {controls()}
           {thumbsOpen ? <div className="dn-pdf-thumbnail-browser">
             <div className="dn-pdf-thumbnail-tools">
               <button type="button" onClick={() => goToPage(0)} disabled={pageIndex === 0}

@@ -1,8 +1,12 @@
 # DN — MASTER SOURCE OF TRUTH
 
+## Portrait PDF Studio panel clearance (3 December 2026, development)
+
+Mobile PDF Studio places Navigate & create in the header, outside the full-width preview and Design form. A saved movable button position applies again outside PDF Studio. The Moment tab rail is flush with the scroll area on phones, so content does not show above it. PDF page controls sit before the paper. Preview and Design jumps account for the sticky tab rail. The Design panel uses one rounded border and a modest inset around its existing controls.
+
 ## Moment reading and tab navigation (3 December 2026, development)
 
-Moment sections share one compact phone hero. Switching sections after the rail pins opens the next section directly below it. Browser Back and Forward restore each visit's reading position. PDF Studio keeps the rail in place while its first page loads. The inline preview fits the whole sheet at 100%, even in short landscape, and lets users pan after increasing the zoom. Story and PDF use the available scroll area in short landscape, with clearance for the floating Create button at the scroll end. Section content fades in briefly when system Reduce Motion is off. Long Story titles wrap inside their panels, chapter links keep their arrows beside the first line, and Journal writing aligns with its photos.
+Moment sections share one compact phone hero. Switching sections after the rail pins opens the next section directly below it. Browser Back and Forward restore each visit's reading position. PDF Studio keeps the rail in place while its first page loads. The inline preview fits the whole sheet at 100%, even in short landscape, and lets users pan after increasing the zoom. Story and PDF use the available scroll area in short landscape. Story keeps clearance for Create at the scroll end. Section content fades in briefly when system Reduce Motion is off. Long Story titles wrap inside their panels, chapter links keep their arrows beside the first line, and Journal writing aligns with its photos.
 
 ## Responsive layout boundaries (3 December 2026, development)
 

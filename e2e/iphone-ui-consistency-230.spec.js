@@ -38,9 +38,13 @@ for (const [width, height, theme] of [
       .toBeEnabled({ timeout: 30000 });
     const panel = await studio.locator('.dn-pdf-studio-controls').evaluate((el) => ({
       border: getComputedStyle(el).borderTopWidth,
+      radius: parseFloat(getComputedStyle(el).borderTopLeftRadius),
+      inset: parseFloat(getComputedStyle(el).paddingInlineStart),
       background: getComputedStyle(el).backgroundImage,
     }));
-    expect(panel.border).toBe('0px');
+    expect(panel.border).toBe('1px');
+    expect(panel.radius).toBeGreaterThan(0);
+    expect(panel.inset).toBeGreaterThanOrEqual(10);
     expect(panel.background).toBe(settingsGlass);
     const style = studio.getByRole('button', { name: 'PDF design Minimal' });
     await style.tap();

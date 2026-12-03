@@ -34,6 +34,8 @@ jobs:
           e2e/iphone-moment-header-metrics.spec.js
           e2e/iphone-moment-nav-premium.spec.js
           e2e/iphone-pdf-tap-targets-230.spec.js
+          e2e/iphone-pdf-panel-overlap.spec.js
+          e2e/iphone-ui-consistency-230.spec.js
           --workers=2
       - name: Preserve synthetic visual evidence
         if: always()

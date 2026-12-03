@@ -1,5 +1,13 @@
 # DN — Change Log
 
+## CHG-20261203-628 | Keep portrait PDF panels clear of the shell
+
+- **Observed.** The owner's screenshot shows a clipped pager under the pinned Moment tabs and a saved floating Create button over the Minimal cover. At 430px dark the Design form painted glass with zero border, radius and inset.
+- **Scope.** Fit the glass to one complete rounded frame. Place the pager above the paper, close the gap above the pinned tab rail, and reserve rail clearance for PDF jumps. Move mobile PDF Create to the header and restore the saved button position outside PDF Studio. PDF rendering, export and stored records use the existing paths.
+- **Guest tour.** Reviewed `src/dev/sampleData.js`. The tour opens the same PDF workflow. The record examples and tour edition still apply.
+- **Executed locally.** The focused browser group passed 34 cases. The screenshot regression passed at 320px light and on the actual “Our little getaway” Guest tour Moment at 430px dark. It checks the complete panel frame, hits all three cover choices, reaches the panel bottom without obstruction, verifies the pager clears the tabs and checks the saved Create position after leaving PDF. Build, lint, documentation and all 637 unit tests passed.
+- **Unverified at commit time.** OldVersion browser CI and development readback are pending. Physical iPhone Safari and VoiceOver remain unverified.
+
 ## CHG-20261203-627 | Stabilize Moment reading and PDF preview
 
 - **Owner direction.** After the broader layout audit, the owner called out Story, PDF and uneven Moment section navigation.

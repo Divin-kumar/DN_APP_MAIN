@@ -2,6 +2,14 @@
    On mobile the real paper is the first focusable experience; on desktop it
    remains the wider left-hand workspace. No source Moment data is edited. */
 html[data-theme] .dn-pdf-studio-page {min-width:0;container-type:inline-size;}
+@media (max-width:760px), (orientation:landscape) and (max-height:500px) and (pointer:coarse) {
+  html[data-theme] .dn-content:has(.dn-moment-workspace[data-moment-section="pdf"]) {
+    scroll-padding-block-start:68px;
+  }
+  html[data-theme] .dn-moment-workspace .dn-pdf-studio-page :is(.dn-pdf-preview-viewport,.dn-pdf-studio-preview,.dn-pdf-studio-controls) {
+    scroll-margin-block-start:0;
+  }
+}
 html[data-theme] .dn-pdf-studio {
   display:grid;grid-template-columns:minmax(0,1fr) clamp(296px,28cqi,352px);
   align-items:start;gap:20px;min-width:0;
@@ -504,12 +512,11 @@ html[data-theme] .dn-pdf-content-options .dn-pdf-studio-sections legend {
   html[data-theme] .dn-pdf-studio-controls .dn-pdf-studio-toggle input::after {transition:none;}
 }
 
-/* DN 2.3 iPhone reading-first PDF Studio: the page preview stays a paper
-   surface, but editing controls use the same unboxed rhythm as Settings.
+/* DN iPhone PDF Studio: keep one frame around Design and light rows within it.
    Do not alter selectable values, PDF page bytes or form disabled semantics. */
 @container (max-width:790px) {
   html[data-theme] .dn-pdf-studio-controls {
-    padding:0;border:0;border-radius:0;background:transparent;gap:15px;
+    padding:12px;border:1px solid var(--color-border);border-radius:17px;gap:15px;
   }
   html[data-theme] .dn-pdf-style-option {
     min-height:44px;padding:7px 4px 9px;border:0;

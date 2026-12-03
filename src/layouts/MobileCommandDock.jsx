@@ -29,7 +29,7 @@ const destinations = [
   ['Activities','/activities',ListChecks], ['Tasks','/tasks',ListTodo],
   ['Finance','/financials/transactions',Receipt],
 ];
-export default function MobileCommandDock({ controlsRef, menuRef, open, setOpen, onCreate, onAttachment, handingOff, isEntry, activePath }) {
+export default function MobileCommandDock({ controlsRef, menuRef, open, setOpen, onCreate, onAttachment, handingOff, headerDocked, isEntry, activePath }) {
   const location = useLocation();
   const navigate = useNavigate();
   const [position, savePosition, resetPosition] = usePersistentListState('mobile-command', defaults, rules);
@@ -176,8 +176,9 @@ export default function MobileCommandDock({ controlsRef, menuRef, open, setOpen,
   const clamp = (value, low, high) => Math.max(low, Math.min(value, Math.max(low, high)));
   // Insights uses right-aligned report controls and amounts in the scroll area.
   const dockInInsights = /^\/insights\/?$/.test(location.pathname);
-  const floating = position.floating && !dockInInsights && !searchFocused && !viewport.keyboardOpen;
-  const activeDrag = dockInInsights ? null : drag;
+  const mayDrag = !headerDocked && !dockInInsights;
+  const floating = position.floating && mayDrag && !searchFocused && !viewport.keyboardOpen;
+  const activeDrag = mayDrag ? drag : null;
   const x = drag?.x ?? (position.edge === 'left' ? EDGE_PADDING : viewport.width - CREATE_SIZE - EDGE_PADDING);
   const verticalTravel = Math.max(1, viewport.height - (CREATE_SIZE + 116));
   const y = drag?.y ?? (viewport.top + 76 + position.y * verticalTravel);
@@ -195,7 +196,7 @@ export default function MobileCommandDock({ controlsRef, menuRef, open, setOpen,
       setTapPending(false);
     }
     suppressClick.current = false;
-    if (dockInInsights) return;
+    if (!mayDrag) return;
     const rect = event.currentTarget.getBoundingClientRect();
     pointer.current = { id: event.pointerId, startX: event.clientX, startY: event.clientY, dx: event.clientX-rect.x, dy: event.clientY-rect.y, moved: false };
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -254,7 +255,7 @@ export default function MobileCommandDock({ controlsRef, menuRef, open, setOpen,
     }, DOUBLE_TAP_WINDOW_MS);
     pendingTap.current = { timer, at: event.timeStamp };
   };
-  return <div ref={menuRef} className={`dn-command-root${dockInInsights ? ' is-insights-docked' : ''}${floating || activeDrag ? ' is-floating' : ''}${viewport.keyboardOpen ? ' is-keyboard-open' : ''}`} style={{
+  return <div ref={menuRef} className={`dn-command-root${dockInInsights ? ' is-insights-docked' : ''}${headerDocked ? ' is-header-docked' : ''}${floating || activeDrag ? ' is-floating' : ''}${viewport.keyboardOpen ? ' is-keyboard-open' : ''}`} style={{
     '--dn-command-keyboard':`${viewport.inset}px`,
     '--dn-command-visual-bottom':`${viewport.visualBottom}px`
   }}>
@@ -264,7 +265,7 @@ export default function MobileCommandDock({ controlsRef, menuRef, open, setOpen,
         <button ref={trigger} type="button" className={`mobile-dock-create-trigger dn-command-trigger${open?' is-open':''}${activeDrag?' is-dragging':''}${tapPending?' is-tap-pending':''}`}
           style={floating || activeDrag ? {position:'fixed',left:x,top:y}:undefined}
           aria-label={open ? 'Close quick create menu' : 'Open quick create menu'}
-          aria-description={'Tap once for navigation and creation, double-tap to go back.' + (dockInInsights ? '' : ' Drag to move; return to dock from the menu.')}
+          aria-description={'Tap once for navigation and creation, double-tap to go back.' + (mayDrag ? ' Drag to move; return to dock from the menu.' : '')}
           title={open ? 'Close menu' : 'Navigate & create'}
           aria-haspopup="dialog" aria-expanded={open}
           onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={event=>pointerEnd(event)}
@@ -290,10 +291,10 @@ export default function MobileCommandDock({ controlsRef, menuRef, open, setOpen,
           {onAttachment ? <button type="button" onClick={onAttachment}><Upload size={19} aria-hidden="true" />Attachment</button>:null}
         </div>
       </section>
-      {!dockInInsights && position.floating ? <button type="button" className="dn-command-redock" onClick={()=>{resetPosition();closeMenu();}}><PanelBottom size={18} aria-hidden="true" />Return to dock</button> : null}
-      <p className="dn-command-hint">{dockInInsights
-        ? 'Double-tap + to go back.'
-        : 'Double-tap + to go back. Drag + to either edge.'}</p>
+      {mayDrag && position.floating ? <button type="button" className="dn-command-redock" onClick={()=>{resetPosition();closeMenu();}}><PanelBottom size={18} aria-hidden="true" />Return to dock</button> : null}
+      <p className="dn-command-hint">{mayDrag
+        ? 'Double-tap + to go back. Drag + to either edge.'
+        : 'Double-tap + to go back.'}</p>
     </ModalDialog> : null}</AnimatePresence>
   </div>;
 }

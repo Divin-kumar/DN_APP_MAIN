@@ -1,4 +1,44 @@
 .dn-command-root { display:none; }
+
+/* PDF Studio is a full-width work surface. Put Create in the header so its
+   saved floating position cannot cover the preview or any design choice. */
+html[data-theme] .dn-shell .dn-header:has(.is-header-docked) > div:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none !important;
+}
+html[data-theme] .dn-shell .dn-header:has(.is-header-docked) .header-user-controls {
+  flex: 0 0 auto;
+  position: static;
+  transform: none;
+  gap: 4px !important;
+}
+html[data-theme] .dn-shell:has(.dn-header .is-header-docked) > .dn-main { padding-bottom: 0 !important; }
+html[data-theme] .dn-shell:has(.dn-header .is-header-docked) > .dn-main > .dn-content {
+  padding-bottom: max(16px, env(safe-area-inset-bottom, 0px)) !important;
+}
+html[data-theme] .dn-header .dn-command-root.is-header-docked .dn-command-bar {
+  position: static;
+  width: auto !important;
+  min-height: 0 !important;
+}
+html[data-theme] .dn-header .is-header-docked .dn-command-button-slot {
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  height: 44px !important;
+}
+html[data-theme] .dn-header .dn-command-root.is-header-docked .dn-command-trigger {
+  width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  min-width: 44px !important;
+  touch-action: manipulation;
+}
+html[data-theme] .dn-header .dn-command-root.is-header-docked .dn-command-trigger svg {
+  width: 24px !important;
+  height: 24px !important;
+}
+
 @media (max-width:760px), (orientation:landscape) and (max-height:500px) and (pointer:coarse) {
   html[data-theme] .dn-command-root { display:block; }
   html[data-theme] .dn-command-bar {

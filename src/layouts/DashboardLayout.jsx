@@ -580,6 +580,13 @@ export default function DashboardLayout() {
     }
   };
 
+  const dockInPdfHeader = mobileShell && Boolean(workspaceKey) && getMomentWorkspaceSection(location.pathname) === 'pdf';
+  const mobileCommandDock = mobileShell ? <MobileCommandDock controlsRef={setMobileControlsTarget} menuRef={quickCreateMobileRef}
+    open={quickCreateOpen} setOpen={setQuickCreateOpen} onCreate={beginQuickCreate}
+    handingOff={Boolean(quickCreateType)} headerDocked={dockInPdfHeader}
+    onAttachment={(workspaceMoment || openedActivityContext?.moment) ? () => beginMomentCreate('attachment') : null}
+    isEntry={Boolean(activityDetailMatch)} activePath={activeNavigationPath} /> : null;
+
   // The layout wraps every protected page in a consistent shell:
   // top header, left navigation, content area, and floating quick-create panel.
   // This creates a single app frame so the experience feels consistent throughout the product.
@@ -662,6 +669,7 @@ export default function DashboardLayout() {
               </div>
             ) : null}
           </div>
+          {dockInPdfHeader ? mobileCommandDock : null}
         </div>
       </header>
 
@@ -711,11 +719,7 @@ export default function DashboardLayout() {
         </main>
       </div>
 
-      {mobileShell ? <MobileCommandDock controlsRef={setMobileControlsTarget} menuRef={quickCreateMobileRef}
-        open={quickCreateOpen} setOpen={setQuickCreateOpen} onCreate={beginQuickCreate}
-        handingOff={Boolean(quickCreateType)}
-        onAttachment={(workspaceMoment || openedActivityContext?.moment) ? () => beginMomentCreate('attachment') : null}
-        isEntry={Boolean(activityDetailMatch)} activePath={activeNavigationPath} /> : null}
+      {dockInPdfHeader ? null : mobileCommandDock}
 
       <div ref={quickCreateDesktopRef} className={`dn-quick-create${quickCreateOpen ? ' is-open' : ''}`}>
         {quickCreateOpen ? (
