@@ -23,6 +23,11 @@ export function AuthProvider({ children }) {
   const showToast = useAppStore((state) => state.showToast);
 
   useEffect(() => {
+    // Android prototype opens the existing personal local workspace without Google sign-in.
+    if (import.meta.env.MODE === 'android') {
+      setGuestMode(true);
+      return undefined;
+    }
     let authChangeRevision = 0;
 
     // Subscribe to auth changes so the app always knows the current login state.
