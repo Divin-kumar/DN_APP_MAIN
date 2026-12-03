@@ -1,0 +1,13 @@
+{
+  "appId": "com.dn.offline",
+  "appName": "DN",
+  "webDir": "dist",
+  "server": {
+    "hostname": "localhost",
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
