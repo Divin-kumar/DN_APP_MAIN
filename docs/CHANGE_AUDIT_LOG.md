@@ -1,5 +1,9 @@
 # DN — Change Log
 
+## CHG-20261203-637 | Verify private signing setup and prototype backup transfer
+
+The PowerShell enrollment script selects one GitHub CLI executable when several PATH entries resolve, and restricts its owner backup directory on Unix. A disposable key and a local GitHub CLI fixture verified all five exact inputs, including the keystore, its password and public fingerprint. A second invocation performed no secret writes. The fixture had no GitHub account access and its test key was destroyed. Browser tests against the archived prototype and updater-test APK web assets each exported a test task, restored it into a separate baseline workspace and confirmed both copies kept their original ID. These are test records, not a migration on a personal device. No application code or Guest fixture changes.
+
 ## CHG-20261203-636 | Android upgrade evidence and interrupted publication recovery
 
 On Android only, run [47145383559](https://github.com/Divin-kumar/DN_APP_MAIN/actions/runs/47145383559) built both release variants at commit `7883ec1`. The Android 35 emulator installed build 1034, changed a saved theme, installed build 1035 in place, and verified the same application UID, first-install time, theme and the My DN → DN profile transition. On the exact APK web assets, a separate offline browser test created a task in the baseline and verified its contents and stable ID after switching to the update. Isolated test certificates were used only for verification. The run found all five permanent signing settings absent. Production signing and channel publication remained pending.

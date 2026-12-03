@@ -2,7 +2,7 @@
 
 ## Android release setup
 
-Use `android-apk`. Run `scripts/setup-android-signing.ps1` on the owner's Windows machine with JDK keytool and GitHub CLI authenticated to this repository. Preserve the encrypted `~/.dn-android-signing/dn-release.p12` and its password separately before relying on the first release. If a key or previous release exists, recover the original. The script sets missing GitHub Actions secrets over standard input and keeps the private key outside the checkout.
+Use `android-apk`. Run `scripts/setup-android-signing.ps1` in PowerShell on an owner-controlled machine with JDK keytool and GitHub CLI authenticated to this repository. On a temporary cloud machine, save the encrypted keystore to your own private device before closing the session. Preserve the encrypted `~/.dn-android-signing/dn-release.p12` and its password separately before relying on the first release. If a key or previous release exists, recover the original. The script sets missing GitHub Actions secrets over standard input and keeps the private key outside the checkout.
 
 A push marked `[bootstrap-android]` publishes the first My DN baseline and DN test update after the release gates pass. Subsequent releases use `[publish-android]`. Ordinary Android pushes build debug artifacts. The stable manifest is `releases/download/dn-android-latest/update.json`. Each immutable `dn-android-<versionCode>` release contains its own `DN.apk` and manifest. For the two-build test, install the baseline APK, create a task, then use Settings → About → Software update and check the task and profile after updating. Both signed packages use `com.dn.offline.stable`.
 

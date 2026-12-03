@@ -29,6 +29,10 @@ if ($partial -and -not $hasHistory -and -not (Test-Path -LiteralPath $pinFile)) 
     throw 'Partial signing settings exist without a trusted fingerprint. Recover the original fingerprint before retrying.'
 }
 New-Item -ItemType Directory -Force -Path $directory | Out-Null
+if ([IO.Path]::DirectorySeparatorChar -eq '/') {
+    & chmod 700 -- $directory
+    if ($LASTEXITCODE -ne 0) { throw 'Could not restrict the signing backup directory to its owner.' }
+}
 
 $secure = Read-Host 'Enter a strong keystore password (keep it safely backed up)' -AsSecureString
 $ptr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
@@ -68,7 +72,7 @@ try {
     foreach ($name in $missing) {
         # Write the exact UTF-8 bytes without shell arguments, a BOM or an extra newline.
         $start = New-Object System.Diagnostics.ProcessStartInfo
-        $start.FileName = (Get-Command gh -CommandType Application).Source
+        $start.FileName = (Get-Command gh -CommandType Application | Select-Object -First 1).Source
         $start.Arguments = "secret set $name --repo $Repository"
         $start.UseShellExecute = $false
         $start.RedirectStandardInput = $true
