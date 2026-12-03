@@ -1,4 +1,6 @@
-# DN — OldVersion-only development rules
+# DN — Android edition development rules
+
+**OWNER UPDATE (3 December 2026):** This `android-apk` branch was explicitly authorized as a separate Android edition from `OldVersion` at `b31d49c323fc6566066a213a84730da0090d7776`. On this branch, all Android-only changes must explicitly target `android-apk`. The earlier OldVersion-only write instructions below apply to web development and are superseded for Android work only. No Android commit may publish to Firebase/Vercel, merge into the web branch, or touch `main`. APK distribution is independent; do not publish unverified or debug APKs as releases. Preserve the web branch unchanged.
 
 **PERMANENT PRODUCT NAME: DN.** Use DN in code, UI and documentation. Old identifiers are for data compatibility or history only.
 
