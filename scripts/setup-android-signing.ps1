@@ -11,6 +11,11 @@ if ($LASTEXITCODE -ne 0) { throw 'Run gh auth login first.' }
 $directory = Join-Path $HOME '.dn-android-signing'
 $keystore = Join-Path $directory 'dn-release.p12'
 $alias = 'dn-release'
+$existing = & gh secret list --repo $Repository --json name --jq '.[].name'
+if ($LASTEXITCODE -ne 0) { throw 'Could not verify existing repository secrets.' }
+if (($existing | Where-Object { $_ -like 'DN_ANDROID_*' }) -and -not (Test-Path -LiteralPath $keystore)) {
+    throw 'DN signing secrets already exist. Recover the original signing key; do not generate a replacement.'
+}
 New-Item -ItemType Directory -Force -Path $directory | Out-Null
 
 $secure = Read-Host 'Enter a strong keystore password (keep it safely backed up)' -AsSecureString
