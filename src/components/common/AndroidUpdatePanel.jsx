@@ -33,7 +33,8 @@ export default function AndroidUpdatePanel() {
     lock.current = true; setBusy('check'); setMessage(''); setUpdate(null);
     try {
       const result = await plugin.check();
-      if (result.available) { setUpdate(result); setMessage('A new DN update is available.'); }
+      setUpdate(result);
+      if (result.available) setMessage('A new DN update is available.');
       else setMessage(result.published ? 'DN is up to date.' : 'No signed Android release has been published yet.');
     } catch (e) { setMessage(e?.message || 'Could not check for updates.'); }
     finally { lock.current = false; setBusy(''); }
@@ -55,7 +56,7 @@ export default function AndroidUpdatePanel() {
     </div>
     <div className="about-summary-grid">
       <div className="about-summary-item"><span className="about-summary-label">Installed version</span><strong>{installed?.versionName || 'Unavailable'}</strong></div>
-      <div className="about-summary-item"><span className="about-summary-label">Available version</span><strong>{update?.versionName || 'Not checked'}</strong></div>
+      <div className="about-summary-item"><span className="about-summary-label">Available version</span><strong>{update?.versionName || (update ? 'Not published' : 'Not checked')}</strong></div>
     </div>
     <label className="about-refresh-row"><span>Automatically check for updates</span><input type="checkbox" checked={prefs.auto} onChange={e => changePref('auto', e.target.checked)} /></label>
     <label className="about-refresh-row"><span>Download on Wi-Fi only</span><input type="checkbox" checked={prefs.wifiOnly} onChange={e => changePref('wifiOnly', e.target.checked)} disabled={!!busy} /></label>
