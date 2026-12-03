@@ -1,5 +1,13 @@
 # DN — Change Log
 
+## CHG-20261203-631 | Restore deep PDF history positions after rendering
+
+- **Observed.** In a 390px mobile browser, returning to a deep PDF Design visit applied a 1,946px saved position to a temporary layout that could only scroll to 1,451px. The initial page added the missing height after the history scroll had finished.
+- **Scope.** Keep a saved PDF Studio reading position through the first preview render on browser Back and Forward. Restore it as soon as the preview layout is available. If the user resumes scrolling or using controls first, keep their new position. The tab rail, PDF pages and saved records use their existing paths.
+- **Guest tour.** Reviewed `src/dev/sampleData.js`. The tour already opens Story and PDF Studio with existing examples. Its records and edition still apply.
+- **Executed locally.** Forty-eight browser checks passed across Story and PDF acceptance. The added cases hold the initial page render to verify deep Back and Forward, and verify that manual scrolling takes priority. Six more mobile command checks passed for opening Create and double-tap Back. Build, lint, documentation and all 637 unit tests passed.
+- **Unverified at commit time.** OldVersion CI and development readback are pending. Physical iPhone Safari, VoiceOver and signed-in usage remain unverified. The existing dependency audit blocker is tracked separately.
+
 ## CHG-20261203-630 | Highlight a saved transaction in the ledger
 
 - **Scope.** Briefly outline the visible saved transaction after an edit or an add from the ledger. Match the saved row by transaction kind and record ID. Keep the current scroll position, filters, sort and confirmation message. Reduce Motion shows the outline without movement. Recurring plan receipts, saved data and calculations use the existing paths.

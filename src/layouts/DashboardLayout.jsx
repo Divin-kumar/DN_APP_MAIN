@@ -31,6 +31,7 @@ import usePersistentListState from '../hooks/usePersistentListState';
 import useEventStore from '../store/useEventStore';
 import useTransactionManager from '../hooks/useTransactionManager';
 import { showTransactionSaveCue } from '../utils/transactionSaveCue';
+import { finishPdfHistoryScroll } from '../utils/pdfHistoryScroll';
 import ConnectivityBanner from '../components/common/ConnectivityBanner';
 import { activityMomentTypes, filterActivityMoments } from '../utils/activityMomentPicker';
 import { getMomentWorkspaceKey, getMomentWorkspaceSection, getRouteTransitionKey, getShellPageTitle, isSameMomentWorkspace, primaryNavigationPath, shellSettingsBackPath } from '../utils/momentWorkspaceRoutes';
@@ -251,23 +252,37 @@ export default function DashboardLayout() {
       key: location.key || location.pathname,
       pathname: location.pathname,
       primaryRoute: primaryNavigationPath(location.pathname) || segment,
+      scrollTop: 0,
+      pendingScrollTop: null,
     };
     const previousLocation = previousLocationRef.current;
     const sameMoment = previousLocation && isSameMomentWorkspace(previousLocation.pathname, currentLocation.pathname);
-    const sectionChanged = sameMoment &&
-      getMomentWorkspaceSection(previousLocation.pathname) !== getMomentWorkspaceSection(currentLocation.pathname);
+    const currentSection = getMomentWorkspaceSection(currentLocation.pathname);
+    const sectionChanged = sameMoment && getMomentWorkspaceSection(previousLocation.pathname) !== currentSection;
 
     if (previousLocation) {
-      scrollPositionsRef.current.set(previousLocation.key, previousLocation.scrollTop);
+      scrollPositionsRef.current.set(previousLocation.key, previousLocation.pendingScrollTop ?? previousLocation.scrollTop);
       if (scrollPositionsRef.current.size > 80) {
         const oldestKey = scrollPositionsRef.current.keys().next().value;
         scrollPositionsRef.current.delete(oldestKey);
       }
     }
 
+    let cancelPdfRestore;
     if (previousLocation && navigationType === 'POP' && (!sameMoment || sectionChanged)) {
       const savedPosition = scrollPositionsRef.current.get(currentLocation.key) || 0;
       contentNode.scrollTo({ top: savedPosition, left: 0, behavior: 'instant' });
+      if (savedPosition > 0 && currentSection === 'pdf') {
+        const scope = records.capture();
+        currentLocation.pendingScrollTop = savedPosition;
+        cancelPdfRestore = finishPdfHistoryScroll(contentNode, (shouldRestore) => {
+          if (shouldRestore && records.isCurrent(scope)) {
+            contentNode.scrollTo({ top: savedPosition, left: 0, behavior: 'instant' });
+          }
+          currentLocation.pendingScrollTop = null;
+          currentLocation.scrollTop = contentNode.scrollTop;
+        });
+      }
     } else if (sectionChanged) {
       const workspace = contentNode.querySelector('.dn-moment-workspace');
       const rail = workspace?.querySelector('.dn-moment-nav');
@@ -286,7 +301,9 @@ export default function DashboardLayout() {
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     }
 
-    previousLocationRef.current = { ...currentLocation, scrollTop: contentNode.scrollTop };
+    currentLocation.scrollTop = contentNode.scrollTop;
+    previousLocationRef.current = currentLocation;
+    return cancelPdfRestore;
   }, [location.key, location.pathname, navigationType]);
 
   useEffect(() => {

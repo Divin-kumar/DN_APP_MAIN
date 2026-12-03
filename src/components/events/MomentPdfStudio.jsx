@@ -275,7 +275,8 @@ export default function MomentPdfStudio({ event }) {
     updatePreview();
   };
   const previewNeedsUpdate = dirty || busy;
-  return <section className="dn-pdf-studio-page" aria-label="PDF Studio">
+  return <section className="dn-pdf-studio-page" aria-label="PDF Studio"
+    data-pdf-preview-settled={preview || error ? '' : undefined}>
     <div className="dn-pdf-studio">
       <section ref={previewSectionRef} tabIndex={-1} className="dn-pdf-studio-preview" aria-label="PDF page preview">
         <div className="dn-pdf-studio-preview-head">

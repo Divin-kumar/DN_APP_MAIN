@@ -4,7 +4,7 @@
 
 **PDF Studio on phones (3 December 2026, development).** The Design form has a complete rounded frame, page controls are above the paper, and the + button sits in the header while you work on a PDF.
 
-**Moment reading and navigation (3 December 2026, development).** Moment tabs stay in place as you switch sections, and Back returns you to your reading position. PDF opens at its preview and shows the whole sheet at 100% on short screens. Journal titles stay inside the page, and writing lines up with photos.
+**Moment reading and navigation (3 December 2026, development).** Moment tabs stay in place as you switch sections. Back and Forward can return you to the part of PDF Design you were using after the preview rebuilds. If you start scrolling or using controls during loading, DN follows your new position. PDF opens at its preview and shows the whole sheet at 100% on short screens. Journal titles stay inside the page, and writing lines up with photos.
 
 **Screen layout repairs (3 December 2026, development).** Sign-in can scroll on short screens. Long Moment names and linked details wrap, Finance labels fit their panels, and Journal files stay in a compact row. Keyboard highlights remain visible in forms, Settings shortcuts and preview thumbnails.
 

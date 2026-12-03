@@ -3,6 +3,109 @@ import { addOriginal, calendarDate, fixtureMoments, seedGuest } from './fixtures
 
 test.use({ isMobile: true, hasTouch: true });
 
+async function tapPinnedTab(page, tab) {
+  // Tap the visible rail without Playwright scrolling the old section first.
+  await expect(tab).toBeInViewport({ ratio: 0.9 });
+  const { x, y, width, height } = await tab.boundingBox();
+  await page.touchscreen.tap(x + width / 2, y + height / 2);
+}
+
+async function openDeepPdfVisit(page) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const errors = await seedGuest(page, { theme: 'dark' });
+  await page.addInitScript(() => {
+    const toBlob = HTMLCanvasElement.prototype.toBlob;
+    let gate;
+    window.holdPdfPreview = () => {
+      window.pdfPreviewHeld = false;
+      gate = new Promise((resolve) => {
+        window.releasePdfPreview = () => {
+          gate = null;
+          resolve();
+        };
+      });
+    };
+    HTMLCanvasElement.prototype.toBlob = function (callback, type, quality) {
+      if (!gate || type !== 'image/jpeg') return toBlob.call(this, callback, type, quality);
+      window.pdfPreviewHeld = true;
+      void gate.then(() => toBlob.call(this, callback, type, quality));
+    };
+  });
+
+  await page.goto('/events/moment-one/story');
+  // Exercise the app's restoration without help from Chromium's scroll anchoring.
+  await page.addStyleTag({ content: 'main.dn-content { overflow-anchor: none; }' });
+  const rail = page.locator('.dn-moment-nav');
+  const story = rail.getByRole('link', { name: 'Story', exact: true });
+  const pdf = rail.getByRole('link', { name: 'PDF Studio', exact: true });
+  const scroller = page.locator('main.dn-content');
+  const download = page.getByRole('button', { name: 'Download customized PDF' });
+  const scrollTop = () => scroller.evaluate((element) => element.scrollTop);
+  await pdf.tap();
+  await expect(download).toBeEnabled({ timeout: 45000 });
+  const deepPosition = await scroller.evaluate((element) => {
+    element.scrollTop = element.scrollHeight - element.clientHeight - 20;
+    return element.scrollTop;
+  });
+  expect(deepPosition).toBeGreaterThan(800);
+  await expect.poll(scrollTop).toBe(deepPosition);
+  return { errors, story, pdf, download, scrollTop, deepPosition };
+}
+
+test('Back and Forward restore a deep PDF Design position after the first preview renders', async ({ page }) => {
+  const { errors, story, pdf, download, scrollTop, deepPosition } = await openDeepPdfVisit(page);
+  await tapPinnedTab(page, story);
+  await expect(story).toHaveAttribute('aria-current', 'page');
+  for (const direction of ['Back', 'Forward']) {
+    await page.evaluate(() => window.holdPdfPreview());
+    try {
+      if (direction === 'Back') await page.goBack();
+      else await page.goForward();
+      await expect(pdf).toHaveAttribute('aria-current', 'page');
+      await expect.poll(() => page.evaluate(() => window.pdfPreviewHeld)).toBe(true);
+      await expect(download).toBeDisabled();
+    } finally {
+      await page.evaluate(() => window.releasePdfPreview?.());
+    }
+    await expect(download).toBeEnabled({ timeout: 45000 });
+    await expect.poll(async () => Math.abs((await scrollTop()) - deepPosition),
+      { message: direction + ' restores the saved PDF Design scroll position' }).toBeLessThan(3);
+    if (direction === 'Back') {
+      await page.goBack();
+      await expect(story).toHaveAttribute('aria-current', 'page');
+    }
+  }
+  expect(errors).toEqual([]);
+});
+
+test('manual scrolling takes priority over pending PDF history restoration', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const { errors, story, pdf, download, scrollTop, deepPosition } = await openDeepPdfVisit(page);
+  await tapPinnedTab(page, story);
+  await expect(story).toHaveAttribute('aria-current', 'page');
+
+  await page.evaluate(() => window.holdPdfPreview());
+  let manualPosition;
+  try {
+    await page.goBack();
+    await expect(pdf).toHaveAttribute('aria-current', 'page');
+    await expect.poll(() => page.evaluate(() => window.pdfPreviewHeld)).toBe(true);
+    await expect(download).toBeDisabled();
+    const beforeInput = await scrollTop();
+    await page.mouse.move(140, 600);
+    await page.mouse.wheel(0, beforeInput > 700 ? -600 : 600);
+    await expect.poll(async () => Math.abs((await scrollTop()) - beforeInput)).toBeGreaterThan(200);
+    manualPosition = await scrollTop();
+    expect(Math.abs(manualPosition - deepPosition)).toBeGreaterThan(200);
+  } finally {
+    await page.evaluate(() => window.releasePdfPreview?.());
+  }
+
+  await expect(download).toBeEnabled({ timeout: 45000 });
+  await expect.poll(async () => Math.abs((await scrollTop()) - manualPosition)).toBeLessThan(3);
+  expect(errors).toEqual([]);
+});
+
 for (const { width, height, theme, reducedMotion } of [
   { width: 390, height: 844, theme: 'dark', reducedMotion: 'no-preference' },
   { width: 568, height: 320, theme: 'light', reducedMotion: 'reduce' },
