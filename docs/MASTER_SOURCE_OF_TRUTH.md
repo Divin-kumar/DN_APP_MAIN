@@ -1,5 +1,10 @@
 # DN — MASTER SOURCE OF TRUTH
 
+## Android prototype build and private distribution (3 December 2026)
+
+Executed: [Android build 47104814902](https://github.com/Divin-kumar/DN_APP_MAIN/actions/runs/47104814902) passed for source `9a9d1aad724c1704bd9016fb74214429cc2e4043`, including Gradle assembly, debug signature verification and absence of INTERNET permission. Artifact 15717468682 contains DN_Android_PROTOTYPE.apk (5,110,530 bytes), checksum and permission report. The extracted APK checksum was verified and a private Drive prototype upload was confirmed. It is not a production release. Current dependencies reported three advisories (one high, two critical) before Capacitor install and six (four high, two critical) afterward. Physical Android first-start, persistence, PDF and backup acceptance remain unverified; debug signing is not a stable update channel. Do not use important personal data until durable storage and release signing/migration checks pass. No web branch or Firebase changes.
+
+
 ## Android prototype follow-up (3 December 2026)
 
 Initial APK build run 47104347032 completed locked dependency installation, the Android-mode Vite build, pinned Capacitor installation and native project creation/sync, then failed with `sdkmanager: command not found` before Gradle assembly. Android SDK setup is now explicit via android-actions/setup-android@v4 with SDK 35 and build-tools verification. The Android shell shows My DN / Offline · On device, hides logout in the shell, and clarifies device-local backup and data clearing labels without changing stored records or destructive-action behavior. No automatic Guest tour changes. First run reported six dependency advisories after toolchain installation (four high, two critical); investigate before any release. Evidence: initial build steps executed; fix and updated UI committed, exact-source Android compilation and runtime still unverified. Debug artifact only, no signed release, Drive upload or web deployment.
