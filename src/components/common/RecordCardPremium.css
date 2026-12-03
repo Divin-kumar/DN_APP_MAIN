@@ -87,6 +87,25 @@ html[data-theme] .dn-transactions-page .dn-transaction-card.dn-v2-transaction-ca
   outline-offset: 2px;
 }
 
+html[data-theme] .dn-transactions-page [data-dn-transaction-save-cue] {
+  position: absolute;
+  inset: 1px;
+  z-index: 2;
+  border: 2px solid color-mix(in srgb, var(--color-primary) 85%, var(--color-card));
+  border-radius: 16px;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--color-primary) 13%, transparent), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+}
+html[data-theme] .dn-transactions-page [data-dn-transaction-save-cue][data-static] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .dn-transactions-page [data-dn-transaction-save-cue]:not([data-static]) {
+    visibility: hidden;
+  }
+}
+
 /* iOS keeps :hover alive after taps. The polished elevation is only for
    actual hovering pointers; touch cards stay visually settled on release. */
 @media (hover: hover) and (pointer: fine) {

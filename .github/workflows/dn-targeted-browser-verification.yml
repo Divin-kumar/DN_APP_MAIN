@@ -23,7 +23,10 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Verify DN mark, empty state and Finance motion
-        run: npx playwright test e2e/dn-immersive-motion-graphics.spec.js --workers=2
+        run: >-
+          npx playwright test
+          e2e/dn-immersive-motion-graphics.spec.js
+          e2e/transaction-save-cue.spec.js --workers=2
 
   release-action-regressions:
     if: >-

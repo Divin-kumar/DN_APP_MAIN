@@ -30,6 +30,7 @@ import TransactionForm from '../components/financials/TransactionForm';
 import usePersistentListState from '../hooks/usePersistentListState';
 import useEventStore from '../store/useEventStore';
 import useTransactionManager from '../hooks/useTransactionManager';
+import { showTransactionSaveCue } from '../utils/transactionSaveCue';
 import ConnectivityBanner from '../components/common/ConnectivityBanner';
 import { activityMomentTypes, filterActivityMoments } from '../utils/activityMomentPicker';
 import { getMomentWorkspaceKey, getMomentWorkspaceSection, getRouteTransitionKey, getShellPageTitle, isSameMomentWorkspace, primaryNavigationPath, shellSettingsBackPath } from '../utils/momentWorkspaceRoutes';
@@ -399,7 +400,11 @@ export default function DashboardLayout() {
     if (type === 'transaction') {
       const parent = activityDetailMatch ? activityMoments.find((moment) => momentId(moment) === activityDetailMatch.params.eventId) : workspaceMoment;
       const activity = parent?.activities?.find((item) => recordId(item.id) === activityDetailMatch?.params.activityId);
-      setQuickTransaction({ context: records.capture(), preset: { eventId: momentId(parent), activityId: recordId(activity?.id), date: financialDate(activity?.date) } });
+      setQuickTransaction({
+        context: records.capture(),
+        ledger: contentRef.current?.querySelector('.dn-financial-workspace'),
+        preset: { eventId: momentId(parent), activityId: recordId(activity?.id), date: financialDate(activity?.date) },
+      });
       setTransactionBusy(false);
     }
     setQuickCreateOpen(false);
@@ -484,8 +489,8 @@ export default function DashboardLayout() {
     try {
       const saved = await saveTransaction(formData);
       if (transactionMounted.current && records.isCurrent(context)) {
+        pendingTransactionNotice.current = { context, plan: Boolean(saved.plan), transaction: saved, ledger: quickTransaction.ledger };
         setQuickCreateType(null); setQuickTransaction(null);
-        pendingTransactionNotice.current = { context, plan: Boolean(saved.plan) };
       }
     } finally {
       transactionSaving.current = false;
@@ -497,6 +502,7 @@ export default function DashboardLayout() {
     const notice = pendingTransactionNotice.current;
     pendingTransactionNotice.current = null;
     if (notice && records.isCurrent(notice.context)) {
+      if (!notice.plan) showTransactionSaveCue(notice.ledger, notice.transaction);
       showToast(notice.plan ? 'Expense plan saved' : 'Transaction added', 'success', {
         label: 'View', to: notice.plan ? '/financials/transactions#expense-plans' : '/financials/transactions',
       });

@@ -1,3 +1,5 @@
+**Transaction saves (3 December 2026, development).** When you add or edit a transaction in the ledger, the saved row gets a brief outline if its title is in view. Your filters and place in the list stay put. With Reduce Motion on, the outline stays still.
+
 **Task completion (3 December 2026, development).** Tap a Task and choose Done. A short checkmark confirms completion, and the list keeps your place if the Task moves. If a filter hides the completed Task, a short confirmation appears. Reduce Motion makes the change instant.
 
 **PDF Studio on phones (3 December 2026, development).** The Design form has a complete rounded frame, page controls are above the paper, and the + button sits in the header while you work on a PDF.

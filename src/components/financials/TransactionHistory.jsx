@@ -10,6 +10,7 @@ import ConditionBuilder, { ConditionChips } from '../common/ConditionBuilder';
 import { Link } from 'react-router-dom';
 import { activityDetailPath } from '../../utils/activityDetail';
 import { paymentMethodLabel } from '../../utils/paymentMethod';
+import { transactionListKey } from '../../utils/transactionFilters';
 import './TransactionEmptyPremium.css';
 import '../common/RecordCardPremium.css';
 
@@ -25,7 +26,7 @@ const dateLabel = (date) => {
     : 'Date not set';
 };
 
-export function TransactionCard({ transaction, events = [], onEdit, onDelete, onOpen, showActivity = false, compact = false, readOnly = false }) {
+export function TransactionCard({ transaction, events = [], onEdit, onDelete, onOpen, showActivity = false, compact = false, readOnly = false, saveCueKey }) {
   const isIncome = transaction.transactionKind === 'income';
   const event = events.find((item) => (item.id || item.firestoreId) === transaction.eventId);
   const activity = event?.activities?.find((item) => item.id === transaction.activityId || (item.mergedActivityIds || []).includes(transaction.activityId));
@@ -98,6 +99,7 @@ export function TransactionCard({ transaction, events = [], onEdit, onDelete, on
           ) : null}
         </div>
       </div>
+      {saveCueKey ? <span aria-hidden="true" data-dn-transaction-save-cue={saveCueKey} /> : null}
     </Card>
   );
 }
@@ -136,7 +138,7 @@ export default function TransactionHistory({
       </ListControls>
       <div className="dn-transactions-results" role={transactions.length ? 'list' : 'region'} aria-label="Filtered transactions">
         {transactions.length ? transactions.map((item) => (
-          <TransactionCard key={item.stableTransactionKey} transaction={item}
+          <TransactionCard key={item.stableTransactionKey} transaction={item} saveCueKey={transactionListKey(item.transactionKind, item)}
             events={events} onEdit={onEdit} onDelete={onDelete} />
         )) : (
           <div className="transactions-empty dn-transactions-empty-premium" role="status">

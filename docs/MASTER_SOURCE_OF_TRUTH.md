@@ -1,5 +1,9 @@
 # DN — MASTER SOURCE OF TRUTH
 
+## Transaction save feedback (3 December 2026, development)
+
+After adding or editing a transaction from the ledger, DN briefly highlights the saved row if its title is in view. The confirmation message still appears after the form closes. When a transaction is outside the current view, the ledger stays at the same scroll position and keeps its current filters and sort. Reduce Motion shows a still outline. Upcoming expenses keep their separate payment receipt flow.
+
 ## Task completion feedback (3 December 2026, development)
 
 On the Tasks page, choosing Done briefly draws the completed checkmark. If the current sort moves the row, nearby rows settle while the list keeps a visible neighbor in place. When a completed result leaves the current view, the existing confirmation style still acknowledges the save and focus moves to a nearby result when needed. Reduce Motion shows the final state immediately. Repeating Tasks keep their existing next occurrence and View next action. Tasks that were already completed load with a still checkmark.

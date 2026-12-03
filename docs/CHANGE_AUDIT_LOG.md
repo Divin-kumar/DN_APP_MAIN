@@ -1,5 +1,12 @@
 # DN — Change Log
 
+## CHG-20261203-630 | Highlight a saved transaction in the ledger
+
+- **Scope.** Briefly outline the visible saved transaction after an edit or an add from the ledger. Match the saved row by transaction kind and record ID. Keep the current scroll position, filters, sort and confirmation message. Reduce Motion shows the outline without movement. Recurring plan receipts, saved data and calculations use the existing paths.
+- **Guest tour.** Reviewed `src/dev/sampleData.js`. Existing transaction examples and filter actions still exercise the ledger. The tour fixtures and edition still apply.
+- **Executed locally.** Twenty-four browser checks passed, including dark mobile creation, matching an edited expense when an income has the same ID, focus and scroll retention, offscreen saves, static Reduce Motion, the confirmation's View action and the recurring payment receipt. Inspected 390px light and dark captures. Build, lint, documentation and all 637 unit tests passed.
+- **Unverified at commit time.** OldVersion CI and automatic development readback are pending. Physical iPhone Safari, VoiceOver and signed-in account interaction remain unverified. The existing dependency audit blocker is tracked separately.
+
 ## CHG-20261203-629 | Smooth Task completion
 
 - **Owner direction.** Add a brief completion check and keep the Tasks list steady if the current sort changes the row's position.

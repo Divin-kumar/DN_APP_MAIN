@@ -12,12 +12,17 @@ export const transactionMonthKey = (date) => {
   return String(parsed.getFullYear()).padStart(4, '0') + '-' + String(parsed.getMonth() + 1).padStart(2, '0');
 };
 
+export const transactionListKey = (kind, record, fallback) => {
+  const id = record.id || record.firestoreId || fallback;
+  return id == null ? null : `${kind}:${id}`;
+};
+
 export const toTransactions = (incomes = [], expenses = []) => [
   ...incomes.map((record, index) => ({
-    ...record, transactionKind: 'income', stableTransactionKey: 'income:' + String(record.id || record.firestoreId || index),
+    ...record, transactionKind: 'income', stableTransactionKey: transactionListKey('income', record, index),
   })),
   ...expenses.map((record, index) => ({
-    ...record, transactionKind: 'expense', stableTransactionKey: 'expense:' + String(record.id || record.firestoreId || index),
+    ...record, transactionKind: 'expense', stableTransactionKey: transactionListKey('expense', record, index),
   })),
 ];
 

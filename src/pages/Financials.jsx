@@ -16,6 +16,7 @@ import { matchesListDefaults } from '../utils/listViewDefaults';
 import useConditionFilters from '../hooks/useConditionFilters';
 import { transactionConditions } from '../utils/listConditionMigration';
 import { filterTransactions, sortTransactions, summarizeTransactions, toTransactions } from '../utils/transactionFilters';
+import { showTransactionSaveCue } from '../utils/transactionSaveCue';
 import { transactionsToCsv } from '../utils/transactionCsv';
 import { downloadBlob } from '../utils/download';
 import { TRANSACTION_SORT_VALUES } from '../utils/userListSort';
@@ -63,6 +64,7 @@ function FinancialsContent() {
   const [planView, setPlanView] = useState(null);
   const [planNotice, setPlanNotice] = useState(null);
   const pendingSaveNotice = useRef(null);
+  const ledgerRef = useRef(null);
   const savingRef = useRef(false);
   const planEntryRef = useRef(null);
   const financeSummaryRef = useRef(null);
@@ -141,12 +143,17 @@ function FinancialsContent() {
   };
   const handleSave = async (form) => {
     if (savingRef.current || busy) return;
+    const context = records.capture();
     savingRef.current = true;
     setBusy(true); setSavingError('');
     try {
       const saved = await saveTransaction(form, editing);
+      pendingSaveNotice.current = {
+        context,
+        message: saved.plan ? 'Expense plan saved' : editing ? 'Transaction updated' : 'Transaction added',
+        transaction: saved.plan ? null : saved,
+      };
       setDialogOpen(false);
-      pendingSaveNotice.current = saved.plan ? 'Expense plan saved' : editing ? 'Transaction updated' : 'Transaction added';
       if (saved.plan) navigate('/financials/transactions#expense-plans', { replace: true });
     } finally { savingRef.current = false; setBusy(false); }
   };
@@ -217,7 +224,7 @@ function FinancialsContent() {
   };
 
   return (
-    <div className="financials-page feature-page dn-financial-workspace">
+    <div ref={ledgerRef} className="financials-page feature-page dn-financial-workspace">
       {hasLoadError ? <div role="alert" className="financial-load-error">
         Unable to load all transactions. <button type="button" onClick={() => { loadIncomes(uid, isGuest); loadExpenses(uid, isGuest); }}>Retry</button>
       </div> : null}
@@ -252,10 +259,11 @@ function FinancialsContent() {
         {dialogOpen ? (
           <ModalDialog key="transaction-editor" fallbackFocusRef={financeSummaryRef} title={editing ? 'Edit Transaction' : 'Add Transaction'} className="dn-transaction-dialog" formFooter closeDisabled={busy}
             onDismissed={() => {
-              if (pendingSaveNotice.current) {
-                showToast(pendingSaveNotice.current, 'success');
-                pendingSaveNotice.current = null;
-              }
+              const notice = pendingSaveNotice.current;
+              pendingSaveNotice.current = null;
+              if (!notice || !records.isCurrent(notice.context)) return;
+              showTransactionSaveCue(ledgerRef.current, notice.transaction);
+              showToast(notice.message, 'success');
             }}
             onClose={() => { if (!savingRef.current && !busy) { setDialogOpen(false); } }}>
             <TransactionForm initialTransaction={editing} defaultKind={defaultKind} presetLink={activityPreset} events={events}
