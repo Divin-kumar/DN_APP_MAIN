@@ -140,7 +140,8 @@ export default function Settings({ dataBackupOnly = false, appearanceOnly = fals
   const setPreferences = useAppStore((state) => state.setPreferences);
   const resetAllSettings = useAppStore((state) => state.resetAllSettings);
   const setGuestMode = useAppStore((state) => state.setGuestMode);
-  const profileName = user?.displayName || user?.email || 'Guest';
+  const isAndroidOffline = import.meta.env.MODE === 'android';
+  const profileName = user?.displayName || user?.email || (isAndroidOffline ? 'My DN' : 'Guest');
   const eventTypeOptions = getCodeListItems('eventTypes', adminValues.eventTypes);
   const incomeTypeOptions = getCodeListItems('incomeTypes', adminValues.incomeTypes);
   const expenseCategoryOptions = getCodeListItems('expenseCategories', adminValues.expenseCategories);
@@ -975,12 +976,12 @@ export default function Settings({ dataBackupOnly = false, appearanceOnly = fals
       <section id="data-management" tabIndex={-1} className="dn-data-backup-block dn-data-clear-block" aria-label="Clear DN data">
         <div className="dn-data-backup-head">
           <span className="dn-data-backup-icon"><HardDrive size={18} aria-hidden="true" /></span>
-          <div><strong>Manage stored data</strong><p>Choose exactly where to clear. Browser data and online Firebase records are separate.</p></div>
+          <div><strong>Manage stored data</strong><p>{isAndroidOffline ? 'Manage data stored on this device. Export a backup before clearing records.' : 'Choose exactly where to clear. Browser data and online Firebase records are separate.'}</p></div>
         </div>
         <div className="dn-data-clear-options">
           <div className="dn-data-clear-option">
-            <div><span className="dn-data-clear-label"><HardDrive size={15} aria-hidden="true" /> This browser</span>
-              <p>Clear local app data, including Guest Tasks, expense plans and preferences. Does not remove online records or stored original files.</p></div>
+            <div><span className="dn-data-clear-label"><HardDrive size={15} aria-hidden="true" /> {isAndroidOffline ? 'This device' : 'This browser'}</span>
+              <p>{isAndroidOffline ? 'Clear local records and preferences. Stored original files are not removed by this action.' : 'Clear local app data, including Guest Tasks, expense plans and preferences. Does not remove online records or stored original files.'}</p></div>
             <button type="button" className="dn-data-outlined-button" onClick={() => setConfirmClearData(true)}
               disabled={exportingBackup || importingBackup || readingBackup || deletingCloudRecords}>
               <Trash2 size={15} aria-hidden="true" /> Clear local
@@ -996,7 +997,7 @@ export default function Settings({ dataBackupOnly = false, appearanceOnly = fals
               </button>
             </div>
           ) : (
-            <p className="dn-data-guest-note">To clear Firebase records, sign in to the account that owns them. Guest records stay on this device.</p>
+            isAndroidOffline ? null : <p className="dn-data-guest-note">To clear Firebase records, sign in to the account that owns them. Guest records stay on this device.</p>
           )}
         </div>
         <div role="status" className="dn-data-operation-status">{dataManagementMessage}</div>
@@ -1104,7 +1105,7 @@ export default function Settings({ dataBackupOnly = false, appearanceOnly = fals
         <div className="dn-data-page-workspace">
           <span className="dn-data-account-chip">
             {signedIn ? <Cloud size={15} aria-hidden="true" /> : <HardDrive size={15} aria-hidden="true" />}
-            {signedIn ? 'Signed-in workspace' : 'Guest · this device'}
+            {isAndroidOffline ? 'Offline · this device' : signedIn ? 'Signed-in workspace' : 'Guest · this device'}
           </span>
         </div>
 
@@ -1179,7 +1180,7 @@ export default function Settings({ dataBackupOnly = false, appearanceOnly = fals
       <section className="dn-settings-account-summary" id="profile" aria-label="Current workspace">
         <UserCircle size={22} aria-hidden="true" />
         <span><strong>{profileName}</strong>
-          <small>{isGuest ? 'Guest workspace · stored on this device' : user?.uid ? 'Signed-in account' : 'Signed out'}</small>
+          <small>{isAndroidOffline ? 'Offline workspace · stored on this device' : isGuest ? 'Guest workspace · stored on this device' : user?.uid ? 'Signed-in account' : 'Signed out'}</small>
         </span>
       </section>
       <nav className="settings-navigation-hub settings-about-footer" aria-label="Settings destinations">
