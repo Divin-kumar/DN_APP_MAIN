@@ -1,5 +1,10 @@
 # DN — Change Log
 
+## CHG-20261203-634 | Android profile label update and signing setup
+
+Android-only shell and Settings profile fallback now reads `DN` instead of `My DN`; web Guest identity and signed-in account names remain unchanged. No data or Guest tour changes. User requested a visible test update via the native updater. Build 47141770647 is queued for the label change. Previous updater test APK uses temporary debug signing; a new independently signed APK cannot be assumed to update it in place. Added owner-run `scripts/setup-android-signing.ps1` for Windows with authenticated GitHub CLI and JDK keytool, guarded against creating a replacement key when signing secrets already exist. It stores the original keystore outside the repo and submits secrets only after local confirmation. Script has been reviewed but not executed; permanent signing, dependency audit and physical-device upgrade verification remain required. No release was published or signing secrets changed; no web changes. Do not bypass the existing release gates or uninstall without a verified backup.
+
+
 ## CHG-20261203-633 | Recover Android Gradle dependency throttling
 
 - Observed: Android updater run 47138834759 passed focused tests, Vite build, native project generation and SDK setup, then failed configuring Gradle because Maven Central returned HTTP 429 for multiple pinned dependencies. Native Java compilation was not reached on that attempt.
