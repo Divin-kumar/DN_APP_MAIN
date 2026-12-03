@@ -1,5 +1,11 @@
 # DN
 
+## Android release setup
+
+Use `android-apk`. Run `scripts/setup-android-signing.ps1` on the owner's Windows machine with JDK keytool and GitHub CLI authenticated to this repository. Preserve the encrypted `~/.dn-android-signing/dn-release.p12` and its password separately before relying on the first release. If a key or previous release exists, recover the original. The script sets missing GitHub Actions secrets over standard input and keeps the private key outside the checkout.
+
+A push marked `[bootstrap-android]` publishes the first My DN baseline and DN test update after the release gates pass. Subsequent releases use `[publish-android]`. Ordinary Android pushes build debug artifacts. The stable manifest is `releases/download/dn-android-latest/update.json`. Each immutable `dn-android-<versionCode>` release contains its own `DN.apk` and manifest. For the two-build test, install the baseline APK, create a task, then use Settings → About → Software update and check the task and profile after updating. Both signed packages use `com.dn.offline.stable`.
+
 ## CHG-20261203-632 | Android software updater foundation
 
 Android-only update channel: Settings → About → Software update shows installed native version, manual check, automatic foreground check (at most once every six hours after a successful check), Wi-Fi-only download toggle (default on), download progress and Android installer handoff. No background silent installation. The fixed GitHub release manifest and versioned asset URL are checked natively over HTTPS with restricted redirect hosts; size, SHA-256, installed package ID, increasing version code and matching signer are required before handoff through a private scoped FileProvider. Android still confirms the install. Android-only Vite packaging enables Internet/network state/install-source permissions, disables platform backup and adds a local-origin WebView CSP to limit cloud calls; physical testing of all existing offline flows remains necessary. No personal records are sent by the updater; no data storage migration in this change. The existing prototype uses transient debug signing and cannot be assumed upgrade-compatible; export a backup before replacing it.

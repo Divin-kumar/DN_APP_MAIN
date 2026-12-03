@@ -14,7 +14,7 @@ for (const permission of ['INTERNET', 'ACCESS_NETWORK_STATE', 'REQUEST_INSTALL_P
 }
 manifest = manifest.replace(/android:allowBackup="[^"]+"/, 'android:allowBackup="false"');
 if (!manifest.includes('android:allowBackup="false"')) throw new Error('Android backup setting could not be secured');
-manifest = manifest.replace('</application>', [
+if (!manifest.includes('android:name=".DnUpdateFileProvider"')) manifest = manifest.replace('</application>', [
   '    <provider android:name=".DnUpdateFileProvider" android:authorities="${applicationId}.dnupdates"',
   '        android:exported="false" android:grantUriPermissions="true">',
   '        <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/dn_update_paths" />',
@@ -41,6 +41,11 @@ let gradle = readFileSync(gradlePath, 'utf8');
 if (!/\bversionCode\s+\d+/.test(gradle) || !/\bversionName\s+["'][^"']+["']/.test(gradle)) throw new Error('Unexpected Gradle template');
 gradle = gradle.replace(/\bversionCode\s+\d+/, 'versionCode ' + code)
   .replace(/\bversionName\s+["'][^"']+["']/, 'versionName "' + base + '-android.' + code + '"');
+// A permanent build installs alongside every previously distributed debug prototype.
+if (!gradle.includes('applicationIdSuffix ".stable"')) {
+  if (!/\brelease\s*\{/.test(gradle)) throw new Error('Missing release build type');
+  gradle = gradle.replace(/\brelease\s*\{/, 'release {\n            applicationIdSuffix ".stable"');
+}
 writeFileSync(gradlePath, gradle);
 
 // The WebView only needs bundled assets and its local origin. Network requests

@@ -71,3 +71,13 @@ dist/
 
 # Local browser verification artifacts may contain account data.
 .verification/
+
+# Android build outputs and local signing material
+/android/
+/android-artifact/
+/unsigned-release/
+/signed-release/
+*.jks
+*.keystore
+*.p12
+*.pfx

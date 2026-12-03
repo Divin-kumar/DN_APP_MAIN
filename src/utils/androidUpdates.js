@@ -1,3 +1,5 @@
+export const androidProfileLabel = import.meta.env?.VITE_DN_ANDROID_BASELINE === '1' ? 'My DN' : 'DN';
+
 const KEY = 'dn_android_update_preferences';
 const LAST_CHECK = 'dn_android_update_last_check';
 const INTERVAL = 6 * 60 * 60 * 1000;

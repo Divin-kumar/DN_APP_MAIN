@@ -45,7 +45,7 @@ test('native staging adds restricted provider, version, permissions and local We
     writeFileSync(join(cwd, 'package.json'), '{"version":"2.3.14"}');
     writeFileSync(join(root, 'AndroidManifest.xml'), '<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application android:allowBackup="true"></application><uses-permission android:name="android.permission.INTERNET" /></manifest>');
     writeFileSync(join(root, 'assets/public/index.html'), '<html><head></head><body></body></html>');
-    writeFileSync(join(app, 'build.gradle'), 'versionCode 1\nversionName "1.0"\n');
+    writeFileSync(join(app, 'build.gradle'), 'versionCode 1\nversionName "1.0"\nbuildTypes { release { } }\n');
     const result = spawnSync(process.execPath, [resolve('scripts/prepare-android-prototype.mjs')], {
       cwd, env: { ...process.env, DN_ANDROID_VERSION_CODE: '1015' }, encoding: 'utf8',
     });
@@ -56,7 +56,9 @@ test('native staging adds restricted provider, version, permissions and local We
     assert.match(manifest, /android.permission.REQUEST_INSTALL_PACKAGES/);
     assert.equal((manifest.match(/android.permission.INTERNET/g) || []).length, 1);
     assert.match(manifest, /[$][{]applicationId[}]\.dnupdates/);
-    assert.match(readFileSync(join(app, 'build.gradle'), 'utf8'), /versionCode 1015/);
+    const gradle = readFileSync(join(app, 'build.gradle'), 'utf8');
+    assert.match(gradle, /versionCode 1015/);
+    assert.match(gradle, /release \{\s*applicationIdSuffix "\.stable"/);
     assert.match(readFileSync(join(root, 'assets/public/index.html'), 'utf8'), /connect-src 'self'/);
     assert.match(readFileSync(join(root, 'java/com/dn/offline/MainActivity.java'), 'utf8'), /registerPlugin\(DnUpdaterPlugin.class\)/);
     assert.match(readFileSync(join(root, 'res/xml/dn_update_paths.xml'), 'utf8'), /path="dn-updates\/"/);

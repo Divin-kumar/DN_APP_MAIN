@@ -1,3 +1,4 @@
+import { androidProfileLabel } from '../utils/androidUpdates.js';
 import { AnimatePresence } from 'framer-motion';
 import { listAccountTasks, mergeAccountTasks } from '../services/accountTaskService';
 import { clearDnLocalData } from '../utils/storageMigration';
@@ -141,7 +142,7 @@ export default function Settings({ dataBackupOnly = false, appearanceOnly = fals
   const resetAllSettings = useAppStore((state) => state.resetAllSettings);
   const setGuestMode = useAppStore((state) => state.setGuestMode);
   const isAndroidOffline = import.meta.env.MODE === 'android';
-  const profileName = user?.displayName || user?.email || (isAndroidOffline ? 'DN' : 'Guest');
+  const profileName = user?.displayName || user?.email || (isAndroidOffline ? androidProfileLabel : 'Guest');
   const eventTypeOptions = getCodeListItems('eventTypes', adminValues.eventTypes);
   const incomeTypeOptions = getCodeListItems('incomeTypes', adminValues.incomeTypes);
   const expenseCategoryOptions = getCodeListItems('expenseCategories', adminValues.expenseCategories);

@@ -1,5 +1,11 @@
 # DN — Change Log
 
+## CHG-20261203-635 | Permanent Android release preparation and upgrade verification
+
+Android branch only. The two archived prototype APKs have different debug certificate fingerprints, so the signed edition uses a separate package ID. Its baseline and update retain a single ID, signer and WebView origin. The bootstrap builds My DN then DN, gates signing on the emulator upgrade, and reads back each published asset and the public manifest. App dependencies and the Capacitor toolchain share a lockfile. Private signing material stays out of Git. Guest tour fixtures and versions are unaffected because the change covers packaging and the personal offline profile.
+
+Executed locally under Node 22: 640 tests passed, ESLint passed and the locked npm dependency audit reported zero vulnerabilities. Verified both earlier APK signatures and package IDs with Android Build Tools. Release job execution, the permanent certificate, published tags and any physical-phone result must be recorded from their respective runs; preparation alone does not establish publication.
+
 ## CHG-20261203-634 | Android profile label update and signing setup
 
 Android-only shell and Settings profile fallback now reads `DN` instead of `My DN`; web Guest identity and signed-in account names remain unchanged. No data or Guest tour changes. User requested a visible test update via the native updater. Build 47141770647 is queued for the label change. Previous updater test APK uses temporary debug signing; a new independently signed APK cannot be assumed to update it in place. Added owner-run `scripts/setup-android-signing.ps1` for Windows with authenticated GitHub CLI and JDK keytool, guarded against creating a replacement key when signing secrets already exist. It stores the original keystore outside the repo and submits secrets only after local confirmation. Script has been reviewed but not executed; permanent signing, dependency audit and physical-device upgrade verification remain required. No release was published or signing secrets changed; no web changes. Do not bypass the existing release gates or uninstall without a verified backup.

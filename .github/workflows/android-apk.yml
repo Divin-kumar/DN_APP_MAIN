@@ -11,6 +11,7 @@ on:
       - 'vite.config.js'
       - 'capacitor.config.json'
       - 'scripts/prepare-android-prototype.mjs'
+      - 'scripts/android/**'
       - '.github/workflows/android-apk.yml'
   workflow_dispatch:
 permissions:
@@ -19,183 +20,161 @@ concurrency:
   group: dn-android-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  build:
+  plan:
     if: github.ref == 'refs/heads/android-apk'
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
     outputs:
-      publish: ${{ steps.channel.outputs.publish }}
+      channel: ${{ steps.choose.outputs.channel }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: npm
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-      - name: Choose build channel and version
-        id: channel
+      - id: choose
+        name: Select Android build
         env:
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
-          code=$((1000 + GITHUB_RUN_NUMBER))
-          echo "DN_ANDROID_VERSION_CODE=$code" >> "$GITHUB_ENV"
-          echo "VITE_DEPLOY_ENV=Android offline" >> "$GITHUB_ENV"
-          if [[ "$COMMIT_MESSAGE" == *"[publish-android]"* && "$GITHUB_EVENT_NAME" == push ]]; then
-            echo "publish=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "publish=false" >> "$GITHUB_OUTPUT"
+          channel=debug
+          if [[ "$GITHUB_EVENT_NAME" == push && "$COMMIT_MESSAGE" == *"[bootstrap-android]"* ]]; then
+            channel=bootstrap
+          elif [[ "$GITHUB_EVENT_NAME" == push && "$COMMIT_MESSAGE" == *"[publish-android]"* ]]; then
+            channel=release
           fi
-      - name: Install existing locked web dependencies
-        run: npm ci
-      - name: Run focused updater tests
-        run: node --test tests/android-updates.test.mjs
-      - name: Release application checks
-        if: steps.channel.outputs.publish == 'true'
+          echo "channel=$channel" >> "$GITHUB_OUTPUT"
+      - name: Check signing configuration
+        if: steps.choose.outputs.channel != 'debug'
+        env:
+          KEYSTORE: ${{ secrets.DN_ANDROID_KEYSTORE_B64 != '' }}
+          STORE_PASSWORD: ${{ secrets.DN_ANDROID_KEYSTORE_PASSWORD != '' }}
+          ALIAS: ${{ secrets.DN_ANDROID_KEY_ALIAS != '' }}
+          KEY_PASSWORD: ${{ secrets.DN_ANDROID_KEY_PASSWORD != '' }}
+          FINGERPRINT: ${{ secrets.DN_ANDROID_CERT_SHA256 != '' }}
         run: |
+          for setting in KEYSTORE STORE_PASSWORD ALIAS KEY_PASSWORD FINGERPRINT; do
+            if [[ "${!setting}" != true ]]; then echo "::warning::Android signing setting $setting is missing"; fi
+          done
+  build:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install locked application and Capacitor build tools
+        run: npm ci --no-audit --no-fund
+      - name: Release application and dependency checks
+        if: needs.plan.outputs.channel != 'debug'
+        run: |
+          npm audit --audit-level=high
           npm test
           npm run lint
-          npm audit --audit-level=high
-      - name: Build bundled Android web assets
-        run: npm run build -- --mode android
-      - name: Install pinned Capacitor toolchain
-        run: npm install --no-save --package-lock=false @capacitor/core@7.4.4 @capacitor/cli@7.4.4 @capacitor/android@7.4.4
-      - name: Audit release toolchain
-        if: steps.channel.outputs.publish == 'true'
-        run: npm audit --audit-level=high
-      - name: Generate native project
-        run: |
-          npx --no-install cap add android
-          npx --no-install cap sync android
-          node scripts/prepare-android-prototype.mjs
-      - name: Set up Android SDK command-line tools
-        uses: android-actions/setup-android@v4
+          npm run check:docs
+      - name: Test updater on debug builds
+        if: needs.plan.outputs.channel == 'debug'
+        run: node --test tests/android-updates.test.mjs
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
-      - name: Validate SDK installation
-        run: |
-          sdkmanager --version
-          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
-          test -x "$ANDROID_HOME/build-tools/35.0.0/apksigner"
-      - name: Cache Gradle dependencies
-        uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
         with:
           cache-read-only: false
-      - name: Assemble debug test APK
-        working-directory: android
-        run: |
-          set -o pipefail
-          for attempt in 1 2 3; do
-            if bash gradlew --no-daemon assembleDebug 2>&1 | tee "$RUNNER_TEMP/dn-gradle-debug.log"; then
-              exit 0
-            fi
-            if ! grep -Eqi 'status code 429|429 Too Many Requests|Received status code (502|503|504)' "$RUNNER_TEMP/dn-gradle-debug.log" || [ "$attempt" = 3 ]; then
-              exit 1
-            fi
-            delay=$((attempt * 60))
-            echo "::warning::Temporary dependency repository throttling; retrying after ${delay}s."
-            sleep "$delay"
-          done
-      - name: Verify test APK
-        run: |
-          APK=android/app/build/outputs/apk/debug/app-debug.apk
-          TOOL="$ANDROID_HOME/build-tools/35.0.0"
-          "$TOOL/apksigner" verify "$APK"
-          "$TOOL/aapt" dump permissions "$APK" > apk-permissions.txt
-          for permission in INTERNET ACCESS_NETWORK_STATE REQUEST_INSTALL_PACKAGES; do
-            grep -q "android.permission.$permission" apk-permissions.txt
-          done
-          "$TOOL/aapt" dump badging "$APK" | sed -n '1p' > apk-package.txt
-          grep -q "name='com.dn.offline' versionCode='$DN_ANDROID_VERSION_CODE'" apk-package.txt
-          mkdir -p android-artifact
-          cp "$APK" android-artifact/DN_Android_UPDATER_TEST.apk
-          cp apk-permissions.txt apk-package.txt android-artifact/
-          (cd android-artifact && sha256sum DN_Android_UPDATER_TEST.apk > SHA256SUMS.txt)
-      - uses: actions/upload-artifact@v4
+      - name: Build Android APKs
+        env:
+          VITE_DEPLOY_ENV: Android offline
+          CHANNEL: ${{ needs.plan.outputs.channel }}
+        run: bash scripts/android/build.sh "$CHANNEL"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: needs.plan.outputs.channel == 'debug'
         with:
           name: DN-Android-UPDATER-TEST
           path: android-artifact/
           if-no-files-found: error
           retention-days: 14
-      - name: Assemble unsigned release
-        if: steps.channel.outputs.publish == 'true'
-        working-directory: android
-        run: bash gradlew --no-daemon assembleRelease
-      - name: Sign permanent release and create manifest
-        if: steps.channel.outputs.publish == 'true'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: needs.plan.outputs.channel != 'debug'
+        with:
+          name: DN-Android-unsigned
+          path: unsigned-release/
+          if-no-files-found: error
+          retention-days: 14
+  upgrade:
+    name: Verify Android in-place update
+    needs: [plan, build]
+    if: needs.plan.outputs.channel == 'bootstrap'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: DN-Android-unsigned
+          path: unsigned-release
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
+        with:
+          packages: 'platform-tools build-tools;35.0.0'
+      - name: Test baseline and update on a disposable device
+        run: |
+          sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          bash scripts/android/emulator-test.sh
+  sign:
+    needs: [plan, build, upgrade]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/android-apk' && needs.build.result == 'success' &&
+      (needs.plan.outputs.channel == 'release' || (needs.plan.outputs.channel == 'bootstrap' && needs.upgrade.result == 'success'))
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: DN-Android-unsigned
+          path: unsigned-release
+      - name: Locate Android signing tools
+        run: |
+          if [[ ! -x "$ANDROID_HOME/build-tools/35.0.0/apksigner" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0"
+          fi
+      - name: Sign and verify release APKs
         env:
+          CHANNEL: ${{ needs.plan.outputs.channel }}
           DN_KEYSTORE_B64: ${{ secrets.DN_ANDROID_KEYSTORE_B64 }}
           DN_KS_PASSWORD: ${{ secrets.DN_ANDROID_KEYSTORE_PASSWORD }}
           DN_KEY_ALIAS: ${{ secrets.DN_ANDROID_KEY_ALIAS }}
           DN_KEY_PASSWORD: ${{ secrets.DN_ANDROID_KEY_PASSWORD }}
           DN_CERT_SHA256: ${{ secrets.DN_ANDROID_CERT_SHA256 }}
-        run: |
-          set -euo pipefail
-          : "${DN_KEYSTORE_B64:?Signing keystore is not configured}"
-          : "${DN_KS_PASSWORD:?Signing password is not configured}"
-          : "${DN_KEY_ALIAS:?Signing alias is not configured}"
-          : "${DN_KEY_PASSWORD:?Key password is not configured}"
-          : "${DN_CERT_SHA256:?Expected certificate fingerprint is not configured}"
-          umask 077
-          KEY="$(mktemp "$RUNNER_TEMP/dn-signing.XXXXXX")"
-          trap 'rm -f "$KEY"' EXIT
-          printf '%s' "$DN_KEYSTORE_B64" | base64 --decode > "$KEY"
-          TOOL="$ANDROID_HOME/build-tools/35.0.0"
-          mkdir -p signed-release
-          "$TOOL/zipalign" -P 16 -f 4 android/app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/dn-aligned.apk"
-          "$TOOL/apksigner" sign --ks "$KEY" --ks-key-alias "$DN_KEY_ALIAS" --ks-pass env:DN_KS_PASSWORD --key-pass env:DN_KEY_PASSWORD --out signed-release/DN.apk "$RUNNER_TEMP/dn-aligned.apk"
-          "$TOOL/apksigner" verify --print-certs signed-release/DN.apk > "$RUNNER_TEMP/dn-cert.txt"
-          CERT="$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/dn-cert.txt")"
-          test "$CERT" = "$(printf '%s' "$DN_CERT_SHA256" | tr '[:upper:]' '[:lower:]' | tr -d ':')"
-          "$TOOL/aapt" dump badging signed-release/DN.apk | sed -n '1p' > "$RUNNER_TEMP/dn-package.txt"
-          grep -q "name='com.dn.offline' versionCode='$DN_ANDROID_VERSION_CODE'" "$RUNNER_TEMP/dn-package.txt"
-          VERSION="$(sed -n "s/.*versionName='\([^']*\)'.*/\1/p" "$RUNNER_TEMP/dn-package.txt")"
-          HASH="$(sha256sum signed-release/DN.apk | cut -d' ' -f1)"
-          SIZE="$(stat -c %s signed-release/DN.apk)"
-          jq -n --arg appId com.dn.offline --arg versionName "$VERSION" --argjson versionCode "$DN_ANDROID_VERSION_CODE" --arg sha256 "$HASH" --argjson size "$SIZE" --arg certSha256 "$CERT" --arg url "https://github.com/Divin-kumar/DN_APP_MAIN/releases/download/dn-android-$DN_ANDROID_VERSION_CODE/DN.apk" '{appId:$appId,versionName:$versionName,versionCode:$versionCode,sha256:$sha256,size:$size,certSha256:$certSha256,url:$url}' > signed-release/update.json
-      - uses: actions/upload-artifact@v4
-        if: steps.channel.outputs.publish == 'true'
+        run: bash scripts/android/sign.sh "$CHANNEL"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: DN-Android-SIGNED
           path: signed-release/
           if-no-files-found: error
           retention-days: 14
   publish:
-    needs: build
-    if: needs.build.outputs.publish == 'true' && github.ref == 'refs/heads/android-apk'
+    needs: [plan, sign]
+    if: "!cancelled() && needs.sign.result == 'success' && github.ref == 'refs/heads/android-apk'"
     permissions:
       contents: write
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: DN-Android-SIGNED
           path: signed-release
-      - name: Publish explicitly authorized verified release
+      - name: Publish versioned APKs and advance the public manifest
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-          cd signed-release
-          code="$(jq -er '.versionCode' update.json)"
-          cert="$(jq -er '.certSha256' update.json)"
-          version="$(jq -er '.versionName' update.json)"
-          echo "$(jq -er '.sha256' update.json)  DN.apk" | sha256sum -c -
-          test "$(stat -c %s DN.apk)" = "$(jq -er '.size' update.json)"
-          if gh release view dn-android-latest >/dev/null 2>&1; then
-            gh release download dn-android-latest --pattern update.json --output prior.json
-            test "$(jq -er '.certSha256' prior.json)" = "$cert"
-            test "$code" -gt "$(jq -er '.versionCode' prior.json)"
-            channel_exists=true
-          else
-            channel_exists=false
-          fi
-          gh release create "dn-android-$code" DN.apk update.json --target "$GITHUB_SHA" --title "DN Android $version" --notes "Verified Android build $GITHUB_SHA" --latest=false
-          if [ "$channel_exists" = true ]; then
-            gh release upload dn-android-latest update.json --clobber
-          else
-            gh release create dn-android-latest update.json --target "$GITHUB_SHA" --title "DN Android update channel" --notes "Stable Android update manifest." --latest=false
-          fi
+          CHANNEL: ${{ needs.plan.outputs.channel }}
+        run: bash scripts/android/publish.sh "$CHANNEL"

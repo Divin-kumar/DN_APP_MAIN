@@ -1,5 +1,11 @@
 # DN — MASTER SOURCE OF TRUTH
 
+## Android permanent release channel
+
+The first signed edition uses the application ID `com.dn.offline.stable` so a phone can keep its debug prototype (`com.dn.offline`) and records. There is no automatic cross-package migration. Export a backup from the old app, verify that the file exists, and review its records and originals in the signed edition before confirming import. Keep the prototype installed throughout. Later signed updates use the same app ID, signer and local WebView origin.
+
+On an explicitly marked bootstrap push, Android CI tests and builds two release variants from the same source. Their offline profile labels are My DN and DN respectively. An emulator exercises the upgrade with a temporary test-only signer, including a saved theme preference. A separate job signs the release APKs and verifies the pinned public certificate. The publisher verifies immutable versioned assets before advancing the stable GitHub release manifest in order. Builds that lack credentials or fail a release gate cannot publish. Release execution and device evidence belong in the audit log.
+
 ## CHG-20261203-634 | Android profile label update and signing setup
 
 Android-only shell and Settings profile fallback now reads `DN` instead of `My DN`; web Guest identity and signed-in account names remain unchanged. No data or Guest tour changes. User requested a visible test update via the native updater. Build 47141770647 is queued for the label change. Previous updater test APK uses temporary debug signing; a new independently signed APK cannot be assumed to update it in place. Added owner-run `scripts/setup-android-signing.ps1` for Windows with authenticated GitHub CLI and JDK keytool, guarded against creating a replacement key when signing secrets already exist. It stores the original keystore outside the repo and submits secrets only after local confirmation. Script has been reviewed but not executed; permanent signing, dependency audit and physical-device upgrade verification remain required. No release was published or signing secrets changed; no web changes. Do not bypass the existing release gates or uninstall without a verified backup.

@@ -31,6 +31,9 @@
     "zustand": "^5.0.0"
   },
   "devDependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/cli": "7.6.11",
+    "@capacitor/core": "7.6.11",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.56.1",
     "@vitejs/plugin-react": "^5.2.0",
@@ -46,6 +49,9 @@
       "@grpc/grpc-js": "1.14.6",
       "re2js": "2.8.7"
     },
-    "minimatch": "11.0.1"
+    "minimatch": "11.0.10",
+    "@capacitor/cli": {
+      "tar": "8.1.0"
+    }
   }
 }
