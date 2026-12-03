@@ -61,6 +61,7 @@ const ACTIVITY_PICKER_DEFAULTS = Object.freeze({ type: '' });
 const momentId = (moment) => recordId(moment?.id) || recordId(moment?.firestoreId);
 
 export default function DashboardLayout() {
+  const isAndroidOffline = import.meta.env.MODE === 'android';
   const quickEntryFormId = useId();
   const quickActivityFormId = useId();
   const user = useAppStore((state) => state.user);
@@ -354,7 +355,7 @@ export default function DashboardLayout() {
 
   // Build a readable profile label shown in the top bar.
   // If the user has a name, show it; otherwise show email or simply "Guest".
-  const profileName = user?.displayName || user?.email || 'Guest';
+  const profileName = user?.displayName || user?.email || (isAndroidOffline ? 'My DN' : 'Guest');
   const initials = profileName.split(/[\s@]+/).filter(Boolean).slice(0, 2).map((part) => part[0].toUpperCase()).join('') || 'G';
 
   const handleLogout = async () => {
@@ -642,12 +643,12 @@ export default function DashboardLayout() {
               <small
                 className={`dn-shell-scope${isGuest ? ' is-guest' : ' is-account'}`}
                 role="note"
-                aria-label={isGuest
+                aria-label={isAndroidOffline ? 'Offline workspace: personal records stay on this device.' : isGuest
                   ? 'Guest mode: your data is stored locally on this device. Signing in with Google starts transferring personal Guest records to the account you choose.'
                   : 'Signed-in mode: account records use Firebase storage. Cloud availability depends on your connection.'}
               >
                 {isGuest ? <HardDrive size={13} strokeWidth={1.9} aria-hidden="true" /> : <Cloud size={13} strokeWidth={1.9} aria-hidden="true" />}
-                <span>{desktopShell
+                <span>{isAndroidOffline ? 'Offline · On device' : desktopShell
                   ? (isGuest ? 'Guest · Local' : 'Account · Cloud')
                   : (isGuest ? 'Guest · On this device' : 'Account · Cloud storage')}</span>
               </small>
@@ -684,11 +685,11 @@ export default function DashboardLayout() {
             </button>
             {profileMenuOpen ? (
               <div id="dn-profile-menu" className="profile-menu" role="menu" aria-label="Profile and account">
-                <div className="profile-menu-account" role="presentation"><strong>{profileName}</strong><span>{isGuest ? 'Guest account' : user?.email || 'DN account'}</span></div>
+                <div className="profile-menu-account" role="presentation"><strong>{profileName}</strong><span>{isAndroidOffline ? 'Local workspace' : isGuest ? 'Guest account' : user?.email || 'DN account'}</span></div>
                 <NavLink to="/settings#profile" className="profile-menu-item" role="menuitem" onClick={() => setProfileMenuOpen(false)}><UserCircle size={16} /> Profile</NavLink>
                 <NavLink to="/insights" className="profile-menu-item" role="menuitem" onClick={() => setProfileMenuOpen(false)}><Activity size={16} /> Insights</NavLink>
                 <NavLink to="/settings" className="profile-menu-item" role="menuitem" onClick={() => setProfileMenuOpen(false)}><Settings size={16} /> Settings</NavLink>
-                <button type="button" className="profile-menu-item profile-menu-danger" role="menuitem" disabled={loggingOut} onClick={handleLogout}><LogOut size={16} /> {loggingOut ? 'Logging out…' : 'Logout'}</button>
+                {!isAndroidOffline && <button type="button" className="profile-menu-item profile-menu-danger" role="menuitem" disabled={loggingOut} onClick={handleLogout}><LogOut size={16} /> {loggingOut ? 'Logging out…' : 'Logout'}</button>}
               </div>
             ) : null}
           </div>
@@ -719,7 +720,7 @@ export default function DashboardLayout() {
             <NavLink to="/insights" aria-label="Insights" className="dn-nav-link"><span className="dn-nav-icon"><Activity size={18} /></span><span className="dn-nav-label">Insights</span></NavLink>
             <Link to="/settings#profile" className="dn-nav-link dn-desktop-account-start" aria-label="Profile"><span className="dn-nav-icon"><UserCircle size={18} /></span><span className="dn-nav-label">Profile</span></Link>
             <NavLink to="/settings" aria-label="Settings" end className="dn-nav-link"><span className="dn-nav-icon"><Settings size={18} /></span><span className="dn-nav-label">Settings</span></NavLink>
-            <button type="button" className="dn-nav-link dn-desktop-logout" aria-label={loggingOut ? 'Logging out…' : 'Logout'} disabled={loggingOut} onClick={handleLogout}><span className="dn-nav-icon"><LogOut size={18} /></span><span className="dn-nav-label">{loggingOut ? 'Logging out…' : 'Logout'}</span></button>
+            {!isAndroidOffline && <button type="button" className="dn-nav-link dn-desktop-logout" aria-label={loggingOut ? 'Logging out…' : 'Logout'} disabled={loggingOut} onClick={handleLogout}><span className="dn-nav-icon"><LogOut size={18} /></span><span className="dn-nav-label">{loggingOut ? 'Logging out…' : 'Logout'}</span></button>}
           </div>
         </nav>
 
