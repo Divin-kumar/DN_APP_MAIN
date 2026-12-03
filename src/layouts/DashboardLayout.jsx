@@ -355,7 +355,7 @@ export default function DashboardLayout() {
 
   // Build a readable profile label shown in the top bar.
   // If the user has a name, show it; otherwise show email or simply "Guest".
-  const profileName = user?.displayName || user?.email || (isAndroidOffline ? 'My DN' : 'Guest');
+  const profileName = user?.displayName || user?.email || (isAndroidOffline ? 'DN' : 'Guest');
   const initials = profileName.split(/[\s@]+/).filter(Boolean).slice(0, 2).map((part) => part[0].toUpperCase()).join('') || 'G';
 
   const handleLogout = async () => {
