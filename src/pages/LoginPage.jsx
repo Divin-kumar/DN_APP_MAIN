@@ -26,6 +26,7 @@ function returnDestination(from) {
 }
 
 export default function LoginPage() {
+  const isAndroid = import.meta.env.MODE === 'android';
   const location = useLocation();
   const { continueAsGuest } = useGuest();
   const user = useAppStore((state) => state.user);
@@ -49,7 +50,7 @@ export default function LoginPage() {
   }, []);
 
   const handleGoogleSignIn = async () => {
-    if (pending.current || offline || !authReady) return;
+    if (isAndroid || pending.current || offline || !authReady) return;
     const attempt = {};
     pending.current = attempt;
     setPhase('google');
@@ -80,7 +81,7 @@ export default function LoginPage() {
   const busy = phase !== 'idle' || !authReady;
   const status = phase === 'opening' || (phase === 'google' && !authReady) ? 'Opening your workspace…'
     : phase === 'google' ? 'Connecting to Google…' : !authReady ? 'Checking your session…'
-    : offline ? 'You’re offline. Continue as Guest or reconnect to sign in with Google.' : '';
+    : offline && !isAndroid ? 'You’re offline. Continue as Guest or reconnect to sign in with Google.' : '';
 
   return (
     <main className="dn-login">
@@ -101,13 +102,13 @@ export default function LoginPage() {
             <h2 id="dn-login-welcome">Your space starts here.</h2>
           </div>
           <div className="dn-login-actions">
-            <button type="button" className="dn-login-google" onClick={handleGoogleSignIn} disabled={busy || offline} aria-busy={phase !== 'idle'} aria-describedby="dn-login-privacy">
+            {!isAndroid && <button type="button" className="dn-login-google" onClick={handleGoogleSignIn} disabled={busy || offline} aria-busy={phase !== 'idle'} aria-describedby="dn-login-privacy">
               <span className="dn-login-google-mark" aria-hidden="true">G</span>
               <span>Continue with Google</span>
               <ArrowRight size={18} aria-hidden="true" />
-            </button>
+            </button>}
             <button type="button" className="dn-login-guest" onClick={handleGuestLogin} disabled={busy}>
-              <span>Continue as Guest</span>
+              <span>{isAndroid ? 'Open local workspace' : 'Continue as Guest'}</span>
               <ArrowRight size={18} aria-hidden="true" />
             </button>
           </div>
@@ -115,7 +116,7 @@ export default function LoginPage() {
           {errorMessage ? (
             <p className="dn-login-error" role="alert"><CircleAlert size={17} aria-hidden="true" />{errorMessage}</p>
           ) : null}
-          <p id="dn-login-privacy" className="dn-login-privacy">Personal Guest records stay in this browser while you use Guest. Signing in with Google starts transferring them to the account you choose. Demo records stay separate.</p>
+          <p id="dn-login-privacy" className="dn-login-privacy">{isAndroid ? 'Your personal workspace stays on this device. Make regular backups.' : 'Personal Guest records stay in this browser while you use Guest. Signing in with Google starts transferring them to the account you choose. Demo records stay separate.'}</p>
         </section>
       </div>
     </main>
