@@ -147,6 +147,7 @@ for (const { width, height, theme, originalWidth, originalHeight } of [
   { width: 390, height: 844, theme: 'light', originalWidth: 900, originalHeight: 600 },
 ]) {
   test(`Journal photo framing and original preview at ${width}px ${theme}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
     const errors = await seedGuest(page, { theme });
     await addOriginal(page, { width: originalWidth, height: originalHeight, count: 2 });
     await page.setViewportSize({ width, height });
@@ -180,6 +181,13 @@ for (const { width, height, theme, originalWidth, originalHeight } of [
     expect(dimensions.width).toBeLessThanOrEqual(dimensions.frameWidth + 1);
     expect(dimensions.frameWidth).toBeLessThanOrEqual(width);
     expect(dimensions.overflow).toBe(false);
+    await expect(photo).toHaveCSS('animation-name', 'dn-story-photo-develop');
+    const currentNav = page.locator('.dn-moment-nav .event-workspace-nav-item[aria-current="page"]');
+    await expect(currentNav).toHaveCount(1);
+    expect(await currentNav.evaluate((node) => getComputedStyle(node, '::after').animationName)).toBe('dn-moment-nav-trace');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(photo).toHaveCSS('animation-name', 'none');
+    expect(await currentNav.evaluate((node) => getComputedStyle(node, '::after').animationName)).toBe('none');
     await button.tap();
     const original = page.getByRole('dialog', { name: 'Activity photo 0.png' });
     await expect(original).toBeVisible();

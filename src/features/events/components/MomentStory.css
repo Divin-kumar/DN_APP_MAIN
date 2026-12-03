@@ -536,3 +536,53 @@ html[data-theme] .dn-missing-moment-back {
     gap: 6px; padding-left: 0; border-left: 0;
   }
 }
+
+
+/* DN Immersive Motion: cinematic Journal photos without changing the
+   original, its aspect ratio, the album grid or any PDF rendering. Lazy
+   attachment mounting naturally scopes the entrance to approaching photos. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-gallery .dn-attachment-open img {
+    transform-origin:50% 50%;
+    animation:dn-story-photo-develop 640ms cubic-bezier(.19,.8,.23,1) both;
+  }
+  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-gallery .dn-attachment-tile:nth-child(2) .dn-attachment-open img {
+    animation-delay:70ms;
+  }
+  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-gallery .dn-attachment-tile:nth-child(3) .dn-attachment-open img {
+    animation-delay:130ms;
+  }
+  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-gallery .dn-attachment-tile:nth-child(4) .dn-attachment-open img {
+    animation-delay:190ms;
+  }
+  /* A focused image preview must be immediately clear and steady. */
+  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-gallery .dn-attachment-open:focus-visible img {
+    animation:none;
+  }
+  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-v2-story-kicker > svg {
+    transform-origin:center;
+    animation:dn-story-emblem-arrive 560ms cubic-bezier(.18,.82,.24,1) both;
+  }
+  html[data-theme] .dn-v2-story[data-presentation="journey"] .dn-journal-page-date > span[aria-hidden="true"] {
+    animation:dn-story-star-ink 600ms cubic-bezier(.2,.8,.22,1) both;
+  }
+}
+@keyframes dn-story-photo-develop {
+  0% { opacity:.65; transform:scale(.965); filter:saturate(.76); }
+  65% { opacity:1; transform:scale(.997); filter:saturate(1); }
+  100% { opacity:1; transform:none; filter:none; }
+}
+@keyframes dn-story-emblem-arrive {
+  from { opacity:.6; transform:rotate(-13deg) scale(.78); }
+  65% { opacity:1; transform:rotate(3deg) scale(1.06); }
+  to { opacity:1; transform:none; }
+}
+@keyframes dn-story-star-ink {
+  from { opacity:.4; transform:scale(.65) rotate(-24deg); }
+  to { opacity:1; transform:none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .dn-v2-story[data-presentation="journey"] :is(.dn-attachment-open img,.dn-v2-story-kicker > svg,.dn-journal-page-date > span[aria-hidden="true"]) {
+    animation:none !important;
+  }
+}

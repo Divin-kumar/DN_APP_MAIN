@@ -1,5 +1,12 @@
 # DN — Change Log
 
+## CHG-20261203-620 | Extend Immersive Motion to Journal photos and Moment navigation
+
+- **Executed prior-phase evidence.** Development run 47058861278 published 3741c4121c44e534da3678462079e8e3147951c8 successfully; governance run 47058861265 passed 637 Node tests, lint, build and documentation, but failed the blocking dependency audit (cross-spawn, minimatch and websocket-driver advisories; one high and two critical). The production job skipped. Dependency remediation is a separate open release blocker; no audit gate is removed or weakened here.
+- **Scope.** Journal photo development entrance and short album stagger, emblem and existing date ornament animation, active Moment navigation light trace and icon spring. Screen-only and reduced-motion-aware. Original images, album geometry, existing photo previews/download, routing, data, PDF and app version remain unchanged. No new dependency or production marker.
+- **Guest tour.** Existing original viewing and Moment navigation remain identical; no sample fixture or edition changes needed.
+- **Verification.** Source-derived: reviewed original attachment loading, view transitions, Moment navigation and Story styles. Extend existing iPhone Journal original-photo cases to verify animated and reduced-motion computed styles while preserving original proportions, preview and persistence assertions. This commit's build, Node/browser execution and physical iPhone remain unverified at commit time.
+
 ## CHG-20261203-619 | Introduce DN Immersive Motion, first visual layer
 
 - **Scope.** Add a compact, time-aware celestial illustration to Home and a one-shot drawn check, ripple and vector spark effect to the Activity list completion indicator. Retain the original greeting text/date, status geometry, section visibility, gestures and accessibility; honor reduced motion. No additional dependencies, persistent animation loops, business logic, app version, backend or production publication changes.

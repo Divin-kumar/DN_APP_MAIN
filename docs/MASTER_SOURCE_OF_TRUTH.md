@@ -1,5 +1,9 @@
 # DN — MASTER SOURCE OF TRUTH
 
+## Immersive Motion, Journal and Moment navigation (3 December 2026, development)
+
+Journal photos receive a one-shot cinematic development effect when their existing lazy image node mounts: opacity, restrained scale and saturation settle to the original presentation, with a short stagger for the first few album photos. The Journal emblem and existing date ornaments briefly animate. The selected Moment navigation tab has an expanding light trace and icon spring. All effects are screen-only, respect system Reduce Motion, and do not alter the attachment layout, original bytes, aspect ratio, focus targets, navigation, saved Story content, PDF export or data. Keyboard-focused photos remain steady. Guest tour actions and examples are unchanged. Browser and physical iPhone verification are pending.
+
 ## Immersive Motion, first visual layer (3 December 2026, development)
 
 Home replaces the decorative greeting emoji with a compact layered sun, afternoon cloud or evening orb, selected from the existing local-clock greeting. It animates once on entry or a change of greeting period, not continuously; name, date, section order and navigation are unchanged. Activity list completion uses a short drawn check, expanding ring and vector sparks only when a mounted status changes to completed. Existing completed rows stay static. Both effects honor system Reduce Motion and require no external media or new dependencies. Guest tour fixtures and edition stay unchanged because the same sample records, completion and navigation actions remain in place. Browser and physical-device verification are pending.
