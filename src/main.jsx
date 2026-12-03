@@ -41,13 +41,13 @@ try {
 }
 
 const APP_VERSION = String(import.meta.env.VITE_APP_VERSION || 'dev');
-if (import.meta.env.PROD) {
+if (import.meta.env.PROD && import.meta.env.MODE !== 'android') {
   window.addEventListener('load', () => {
     void initializeFirebaseAnalytics();
   }, { once: true });
 }
 
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+if (import.meta.env.PROD && import.meta.env.MODE !== 'android' && 'serviceWorker' in navigator) {
   window.addEventListener('load', async () => {
     try {
       const hadController = Boolean(navigator.serviceWorker.controller);
