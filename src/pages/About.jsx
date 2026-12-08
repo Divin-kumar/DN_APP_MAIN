@@ -74,6 +74,21 @@ const guideItems = [
 // v2.0.1 had a public worker version but no independently verified per-patch feature log.
 const versionHistory = [
   {
+    version: '2.3.15',
+    title: 'Security and smoother mobile reading',
+    summary: 'Dependency security updates, refined motion and more reliable Story and PDF navigation.',
+    highlights: [
+      'Security maintenance updates the web dependencies without changing your saved records.',
+      'Journal, Tasks and transaction feedback use refined animations and respect Reduce Motion.',
+      'Moment sections and PDF Studio preserve reading positions more reliably on phones.',
+    ],
+    changes: [
+      'Responsive layout improvements keep mobile controls, forms and PDF preview clear of overlapping navigation.',
+      'Existing backup, offline recovery and original photo workflows remain available.',
+      'The development security audit and manual acceptance passed before preparing this release.',
+    ],
+  },
+  {
     version: '2.3.14',
     title: 'Saved shortcuts, draft protection and offline recovery',
     summary: 'Return to a bookmarked task after sign-in, keep edits when saving fails, and reopen Guest offline.',

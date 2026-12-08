@@ -1,5 +1,12 @@
 # DN — Change Log
 
+## CHG-20261208-633 | Prepare approved DN web production patch v2.3.15
+
+- **Owner direction.** Publish the validated OldVersion web security fix to production with the existing release gates; Android and main remain frozen.
+- **Scope.** Increment the patch version from 2.3.14 to 2.3.15 because the live-version guard prohibits duplicate versions. Update About release notes to cover the pending web enhancements and security maintenance. Preserve the validated dependency lock, application behavior and data model; only release metadata changes.
+- **Executed before release preparation.** Source 27b2ca6 passed 637/637 unit tests, lint, build, documentation, zero-vulnerability audit (run 48114039358) and exact development Hosting readback (run 48114048648). Owner reported 10/10 manual checks passed on 8 December.
+- **Release verification.** Existing fast patch production workflow must recheck the new exact source SHA and live version before publishing, then compare the live index to the built index. Full browser suite and physical production acceptance remain unverified at preparation time.
+
 ## CHG-20261208-632 | Remediate web dependency advisories
 
 - **Scope.** OldVersion only. Pin cross-spawn 7.1.2, minimatch 11.0.11 and websocket-driver 0.8.3; regenerate their lock entries and required child updates (@isaacs/nonrecursive-glob-match 1.1.0 and websocket-extensions 0.3.0). Preserve all other locked packages, direct dependency ranges, app version and application code. Keep the existing Firebase development/production boundary; no production publication or Android work.

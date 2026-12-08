@@ -1,5 +1,9 @@
 # DN — MASTER SOURCE OF TRUTH
 
+## Approved web patch preparation (8 December 2026)
+
+DN v2.3.15 is prepared for the owner's authorized production publication from OldVersion. The patch increment preserves the live-version guard and About lists the pending mobile reading, motion and dependency security changes. The validated pre-release development source 27b2ca6 passed 637 unit tests, lint, build, documentation, zero-vulnerability audit and exact development readback; the owner reported all ten manual acceptance checks passed. Production status requires the subsequent exact live readback; no Android, data or backend configuration changes. See CHG-20261208-633.
+
 ## Web dependency security (8 December 2026, development)
 
 The web dependency overrides pin cross-spawn 7.1.2, minimatch 11.0.11 and websocket-driver 0.8.3, with two required lockfile child updates. The registry-resolved lockfile passed the existing moderate-threshold npm audit with zero vulnerabilities in temporary CI run 48113766698. This is dependency maintenance only; the app version, product behavior, records, storage schema, Guest tour and production deployment configuration are unchanged. Final commit CI and physical-device validation are pending at commit time. See CHG-20261208-632.
