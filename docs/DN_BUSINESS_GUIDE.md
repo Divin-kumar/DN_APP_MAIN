@@ -1,5 +1,7 @@
 **Transaction saves (3 December 2026, development).** When you add or edit a transaction in the ledger, the saved row gets a brief outline if its title is in view. Your filters and place in the list stay put. With Reduce Motion on, the outline stays still.
 
+**Shared mobile card and form polish (9 December 2026, development).** Moments, Activities, Tasks, Finance and Code Lists use matching light glass edges and rounded corners, while the Dashboard keeps its separate section panels. Common form fields are at least 44px tall and confirmation buttons sit in a balanced pair. Original photos, records, swipe gestures and desktop layout stay as before. Device acceptance is pending.
+
 **Mobile navigation accessibility (9 December 2026, development).** Open the blue + menu to choose Go back or move the floating button to either side without dragging. Return to dock restores its normal location. The original gestures remain available; PDF Studio keeps its header button. Existing records and the production version are unchanged. Device verification is pending.
 
 **Task completion (3 December 2026, development).** Tap a Task and choose Done. A short checkmark confirms completion, and the list keeps your place if the Task moves. If a filter hides the completed Task, a short confirmation appears. Reduce Motion makes the change instant.

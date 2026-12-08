@@ -1,5 +1,13 @@
 # DN — Change Log
 
+## CHG-20261209-635 | Harmonize mobile record surfaces and form actions
+
+- **Owner direction.** Phase 2 shared cards, buttons and forms; preserve existing functionality, premium glass, mobile gestures and desktop layout. OldVersion and development only.
+- **Scope.** Extend existing ListAppearance and FormGlass rather than introduce a new global style layer. Give mobile record cards one panel material, inset edge and radius; preserve selected/focus states and existing hover feedback. Keep Dashboard panel hierarchy. Standardize ordinary mobile record fields and two-button confirmation action sizing; native date/time, editors, PDF, photos, record logic and desktop layout are unchanged.
+- **Guest tour.** Reviewed `src/dev/sampleData.js`; the existing records and workflows exercise these styles, so no fixture or edition change and no sample reset.
+- **Source-derived.** Extend the existing form-glass tests and add two 320/430px cross-module style regressions. Owner reported 11/11 Phase 1 manual checks passed, including VoiceOver; that is not automated Phase 2 verification.
+- **Unverified at commit time.** Full exact-SHA browser/CI checks requested independently of the automatic development build; live readback, visual inspection and real-device Phase 2 acceptance are pending. No production, Android, data or dependency changes.
+
 ## CHG-20261209-634 | Add accessible mobile command alternatives
 
 - **Scope.** OldVersion only. Provide single-activation Back and left/right positioning inside the existing mobile command sheet. Reuse the same safe history fallback and saved position preference; preserve the original tap, double-tap, drag, redock and create behavior. Keep the existing theme, version, data model, records and production release baseline.

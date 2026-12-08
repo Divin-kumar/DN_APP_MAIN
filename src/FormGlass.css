@@ -488,3 +488,39 @@ html[data-theme] body .activity-date-time-row > :is(.date-field, .activity-time-
 html[data-theme] body .activity-date-time-row > .date-field { grid-column: 1; grid-row: 1; }
 html[data-theme] body .activity-date-time-row > .activity-time-field { grid-column: 2; grid-row: 1; }
 html[data-theme] body .activity-date-time-row > .dn-date-field-readable { grid-column: 1; grid-row: 2; }
+
+/* Mobile control rhythm: one field and action scale for the four shared record
+   forms. Do not touch native date/time geometry, rich editors, filter chips,
+   PDF artwork, payment radios or the desktop form arrangement. */
+@media (max-width:760px), (orientation:landscape) and (max-height:500px) and (pointer:coarse) {
+  html[data-theme] {
+    --dn-record-field-radius: 12px;
+    --dn-record-control-min: var(--dn-interactive-min, 44px);
+    --dn-record-action-gap: 8px;
+  }
+  html[data-theme] body .dn-modal form:is(.event-form,.dn-task-editor,.dn-activity-create-form,.dn-transaction-form) :is(
+    input[type="text"],input[type="number"],input[type="email"],input[type="tel"],select,.dropdown-trigger
+  ):not([hidden]) {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    min-height: var(--dn-record-control-min) !important;
+    border-radius: var(--dn-record-field-radius) !important;
+  }
+  html[data-theme] body .dn-modal :is(.form-actions,.event-form-actions,.dialog-actions,.modal-confirm-actions)
+    > button:is(.primaryButton,.secondaryButton,.modal-danger-button) {
+    min-height: var(--dn-record-control-min) !important;
+    overflow-wrap: anywhere;
+  }
+  html[data-theme] body .dn-modal .modal-confirm-actions:has(> button:nth-child(2):last-child) {
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    align-items: stretch;
+    gap: var(--dn-record-action-gap) !important;
+    width: 100%;
+  }
+  html[data-theme] body .dn-modal .modal-confirm-actions:has(> button:nth-child(2):last-child) > button {
+    min-width: 0;
+    margin: 0;
+  }
+}

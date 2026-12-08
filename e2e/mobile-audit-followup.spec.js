@@ -153,3 +153,37 @@ test('mobile create actions stay tappable when forms expand or the viewport shri
   }
   expect(errors).toEqual([]);
 });
+
+for (const [width, theme] of [[320, 'light'], [430, 'dark']]) {
+  test(`record surfaces remain consistent across mobile modules at ${width} ${theme}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 320 ? 680 : 932 });
+    const errors = await seedGuest(page, { theme });
+    await page.addInitScript(() => localStorage.setItem('dn_guest_tasks', JSON.stringify([
+      { id: 'surface-task', title: 'Check shared card surface', status: 'in-progress', dueDate: '2026-12-20' },
+    ])));
+    let material;
+    for (const [route, selector] of [
+      ['/events', '.dn-v2-moment-card'],
+      ['/activities', '.event-activity-card.dn-v2-activity-card'],
+      ['/tasks', '.dn-independent-task-row'],
+      ['/financials/transactions', '.dn-transaction-card.dn-v2-transaction-card'],
+    ]) {
+      await page.goto(route);
+      const card = page.locator(selector).first();
+      await expect(card).toBeVisible();
+      const style = await card.evaluate(el => {
+        const css = getComputedStyle(el);
+        const bounds = el.getBoundingClientRect();
+        return { background: css.backgroundImage, radius: css.borderTopLeftRadius,
+          edge: css.boxShadow, fits: bounds.left >= -1 && bounds.right <= innerWidth + 1 };
+      });
+      expect(style.fits, route).toBe(true);
+      expect(style.radius, route).toBe('14px');
+      expect(style.background, route).toContain('linear-gradient');
+      expect(style.edge, route).toContain('inset');
+      if (material) expect(style, route).toEqual(material);
+      else material = style;
+    }
+    expect(errors).toEqual([]);
+  });
+}

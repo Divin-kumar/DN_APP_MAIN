@@ -1,5 +1,9 @@
 # DN — MASTER SOURCE OF TRUTH
 
+## Shared mobile record and form finish (9 December 2026, development)
+
+Mobile Moments, Activities (including linked visual cards), Tasks, Transactions and Code Lists share a restrained existing panel gradient, 14px rounded corners and a single inset edge. Selected Task and keyboard-focus styling retain priority. Dashboard keeps its distinct outer panel and matching inner-row radius. The four shared record forms use a 44px minimum for ordinary text/number/select controls and the existing 12px field corners. Two-button confirmations share the same equal-width mobile action rhythm as form Save/Cancel. Native dates and times, rich editors, radio choices, PDF, photo crops, records, gesture handlers and desktop layout are unchanged. Reduced transparency keeps a solid card surface. See CHG-20261209-635. Browser validation pending.
+
 ## Mobile command gesture alternatives (9 December 2026, development)
 
 The mobile Navigate & create menu offers Go back when an in-app history or safe parent destination exists. It uses the same safe navigation as double-tap +. On screens permitting a floating +, Move + left and Move + right set its saved edge without dragging; Return to dock remains available. Position controls are hidden on header-docked PDF Studio and Insights. The compact blue +, existing gestures, create actions, records and desktop layout are unchanged. The controls wrap and provide at least 44px targets and visible keyboard focus. See CHG-20261209-634; browser and native device verification remain pending.

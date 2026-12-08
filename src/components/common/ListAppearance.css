@@ -98,3 +98,43 @@ html[data-theme] body :is(.dashboard-upcoming-row,.settings-hub-card) {
 html[data-theme] body .life-timeline-page .dn-v2-moment-card .dn-v2-moment-activity {
   border:0 !important; border-radius:0; background:transparent !important; box-shadow:none !important; padding:4px 0 !important;
 }
+
+/* Mobile record surfaces share the existing quiet premium panel material.
+   Paint only: keep swipe layers, data-dependent selection, focus, photo crops,
+   and desktop geometry intact. The edge is inset, not an extra layout border. */
+@media (max-width:760px), (orientation:landscape) and (max-height:500px) and (pointer:coarse) {
+  html[data-theme] {
+    --dn-record-card-fill: var(--dn-panel-fill);
+    --dn-record-card-edge: inset 0 0 0 1px var(--dn-panel-edge);
+    --dn-record-card-radius: var(--dn-list-radius);
+  }
+  html[data-theme] body .dn-shell :is(
+    .dn-tasks-page .dn-task-list .dn-independent-task-row.dn-swipe-surface,
+    .life-timeline-page .dn-v2-moment-card,
+    :is(.activities-page,.workspace-activities) .event-activity-content .event-activity-card.dn-v2-activity-card,
+    .dn-transactions-page .dn-transaction-card.dn-v2-transaction-card,
+    .code-lists-page .code-list-rows .code-list-item
+  ):not(.is-dashboard-selected):not(:has(:focus-visible)):not(:focus-visible) {
+    border-color: transparent !important;
+    border-radius: var(--dn-record-card-radius) !important;
+    background: var(--dn-record-card-fill) !important;
+    box-shadow: var(--dn-record-card-edge) !important;
+  }
+  html[data-theme] body .dn-shell .dashboard-compact :is(.dashboard-moment-row,.dashboard-activity-card,.dn-dashboard-task-row) {
+    border-radius: var(--dn-record-card-radius);
+  }
+  @media (hover:hover) and (pointer:fine) {
+    html[data-theme] body .dn-shell :is(
+      .dn-tasks-page .dn-task-list .dn-independent-task-row.dn-swipe-surface,
+      .life-timeline-page .dn-v2-moment-card,
+      :is(.activities-page,.workspace-activities) .event-activity-content .event-activity-card.dn-v2-activity-card,
+      .dn-transactions-page .dn-transaction-card.dn-v2-transaction-card,
+      .code-lists-page .code-list-rows .code-list-item
+    ):not(.is-dashboard-selected):not(:has(:focus-visible)):not(:focus-visible):hover {
+      background: var(--dn-list-hover) !important;
+    }
+  }
+  @media (prefers-reduced-transparency:reduce) {
+    html[data-theme] { --dn-record-card-fill: var(--color-card); }
+  }
+}

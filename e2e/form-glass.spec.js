@@ -132,6 +132,12 @@ for (const width of [320, 430]) for (const theme of ['light', 'dark']) {
         await expectSameRow('#quick-activity-type', '#quick-activity-moment');
         await expect(dialog.locator('form details')).toHaveCount(1);
       }
+      // Shared mobile field shape and hit area, including fields revealed above.
+      const controls = await dialog.locator('form :is(input[type="text"],input[type="number"],select,.dropdown-trigger)').evaluateAll(elements =>
+        elements.filter(el => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden')
+          .map(el => ({ height: el.getBoundingClientRect().height, radius: getComputedStyle(el).borderTopLeftRadius })));
+      expect(controls.length).toBeGreaterThan(0);
+      expect(controls.every(({height,radius}) => height >= 43.5 && radius === '12px')).toBe(true);
       const actions = dialog.locator('button[type="submit"]').locator('..');
       const actionOrder = await actions.getByRole('button').allTextContents();
       expect(actionOrder[0]).toBe('Cancel');
