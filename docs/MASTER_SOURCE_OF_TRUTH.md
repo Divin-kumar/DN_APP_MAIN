@@ -1,5 +1,9 @@
 # DN — MASTER SOURCE OF TRUTH
 
+## Web dependency security (8 December 2026, development)
+
+The web dependency overrides pin cross-spawn 7.1.2, minimatch 11.0.11 and websocket-driver 0.8.3, with two required lockfile child updates. The registry-resolved lockfile passed the existing moderate-threshold npm audit with zero vulnerabilities in temporary CI run 48113766698. This is dependency maintenance only; the app version, product behavior, records, storage schema, Guest tour and production deployment configuration are unchanged. Final commit CI and physical-device validation are pending at commit time. See CHG-20261208-632.
+
 ## Transaction save feedback (3 December 2026, development)
 
 After adding or editing a transaction from the ledger, DN briefly highlights the saved row if its title is in view. The confirmation message still appears after the form closes. When a transaction is outside the current view, the ledger stays at the same scroll position and keeps its current filters and sort. Reduce Motion shows a still outline. Upcoming expenses keep their separate payment receipt flow.

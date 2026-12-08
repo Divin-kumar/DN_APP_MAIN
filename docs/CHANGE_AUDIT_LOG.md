@@ -1,5 +1,11 @@
 # DN — Change Log
 
+## CHG-20261208-632 | Remediate web dependency advisories
+
+- **Scope.** OldVersion only. Pin cross-spawn 7.1.2, minimatch 11.0.11 and websocket-driver 0.8.3; regenerate their lock entries and required child updates (@isaacs/nonrecursive-glob-match 1.1.0 and websocket-extensions 0.3.0). Preserve all other locked packages, direct dependency ranges, app version and application code. Keep the existing Firebase development/production boundary; no production publication or Android work.
+- **Executed.** Temporary GitHub CI run 48113766698 resolved the exact lockfile delta against the npm registry and reported zero vulnerabilities with the unchanged moderate audit threshold. The temporary read-only workflow is removed in this commit.
+- **Compatibility.** No change to user-facing behavior, Guest tour, records, routes, exports or storage schema. Exact final-SHA CI, development readback and physical-device acceptance are pending at commit time.
+
 ## CHG-20261203-631 | Restore deep PDF history positions after rendering
 
 - **Observed.** In a 390px mobile browser, returning to a deep PDF Design visit applied a 1,946px saved position to a temporary layout that could only scroll to 1,451px. The initial page added the missing height after the history scroll had finished.
