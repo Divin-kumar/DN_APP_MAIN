@@ -1,5 +1,7 @@
 **Transaction saves (3 December 2026, development).** When you add or edit a transaction in the ledger, the saved row gets a brief outline if its title is in view. Your filters and place in the list stay put. With Reduce Motion on, the outline stays still.
 
+**Mobile navigation accessibility (9 December 2026, development).** Open the blue + menu to choose Go back or move the floating button to either side without dragging. Return to dock restores its normal location. The original gestures remain available; PDF Studio keeps its header button. Existing records and the production version are unchanged. Device verification is pending.
+
 **Task completion (3 December 2026, development).** Tap a Task and choose Done. A short checkmark confirms completion, and the list keeps your place if the Task moves. If a filter hides the completed Task, a short confirmation appears. Reduce Motion makes the change instant.
 
 **PDF Studio on phones (3 December 2026, development).** The Design form has a complete rounded frame, page controls are above the paper, and the + button sits in the header while you work on a PDF.

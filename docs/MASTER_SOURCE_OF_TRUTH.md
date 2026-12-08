@@ -1,5 +1,9 @@
 # DN — MASTER SOURCE OF TRUTH
 
+## Mobile command gesture alternatives (9 December 2026, development)
+
+The mobile Navigate & create menu offers Go back when an in-app history or safe parent destination exists. It uses the same safe navigation as double-tap +. On screens permitting a floating +, Move + left and Move + right set its saved edge without dragging; Return to dock remains available. Position controls are hidden on header-docked PDF Studio and Insights. The compact blue +, existing gestures, create actions, records and desktop layout are unchanged. The controls wrap and provide at least 44px targets and visible keyboard focus. See CHG-20261209-634; browser and native device verification remain pending.
+
 ## Approved web patch preparation (8 December 2026)
 
 DN v2.3.15 is prepared for the owner's authorized production publication from OldVersion. The patch increment preserves the live-version guard and About lists the pending mobile reading, motion and dependency security changes. The validated pre-release development source 27b2ca6 passed 637 unit tests, lint, build, documentation, zero-vulnerability audit and exact development readback; the owner reported all ten manual acceptance checks passed. Production status requires the subsequent exact live readback; no Android, data or backend configuration changes. See CHG-20261208-633.

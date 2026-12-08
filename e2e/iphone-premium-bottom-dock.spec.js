@@ -40,3 +40,59 @@ test.describe('short touch landscape command bar',()=>{
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);expect(errors).toEqual([]);
  });
 });
+
+for (const [width, theme, reducedMotion] of [[320, 'light', 'reduce'], [430, 'dark', 'no-preference']]) {
+  test(`command alternatives support Back and positioning without gestures at ${width} ${theme}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 320 ? 680 : 932 });
+    await page.emulateMedia({ reducedMotion });
+    const errors = await seedGuest(page, { theme });
+    await page.goto('/events');
+    const plus = page.locator('.dn-command-trigger');
+    const menu = page.getByRole('dialog', { name: 'Navigate & create' });
+    const openMenu = async () => {
+      await plus.focus();
+      await plus.press('Enter');
+      await expect(menu).toBeVisible();
+    };
+    await openMenu();
+    const controls = menu.getByRole('group', { name: 'Navigation and button position' });
+    for (const name of ['Go back', 'Move + left', 'Move + right']) {
+      const button = controls.getByRole('button', { name, exact: true });
+      await expect(button).toBeVisible();
+      const bounds = await button.boundingBox();
+      expect(bounds.width).toBeGreaterThanOrEqual(44);
+      expect(bounds.height).toBeGreaterThanOrEqual(44);
+      expect(bounds.x).toBeGreaterThanOrEqual(0);
+      expect(bounds.x + bounds.width).toBeLessThanOrEqual(width + 1);
+    }
+    await controls.getByRole('button', { name: 'Move + left', exact: true }).press('Enter');
+    await expect(menu).toHaveCount(0);
+    await expect.poll(async () => (await plus.boundingBox()).x).toBeLessThan(20);
+    await openMenu();
+    await controls.getByRole('button', { name: 'Move + right', exact: true }).click();
+    await expect(menu).toHaveCount(0);
+    await expect.poll(async () => (await plus.boundingBox()).x).toBeGreaterThan(width - 75);
+    await openMenu();
+    await menu.getByRole('button', { name: 'Return to dock' }).click();
+    await expect(menu).toHaveCount(0);
+    await expect(page.locator('.dn-command-root.is-floating')).toHaveCount(0);
+    await openMenu();
+    await menu.getByRole('link', { name: 'Tasks', exact: true }).click();
+    await expect(page).toHaveURL(/\\/tasks$/);
+    await expect(menu).toHaveCount(0);
+    await openMenu();
+    await controls.getByRole('button', { name: 'Go back', exact: true }).press('Enter');
+    await expect(page).toHaveURL(/\\/events$/);
+    await expect(menu).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+}
+
+test('explicit Back uses the same safe fallback on a direct link', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await seedGuest(page);
+  await page.goto('/tasks');
+  await page.getByRole('button', { name: 'Open quick create menu' }).click();
+  await page.getByRole('dialog', { name: 'Navigate & create' }).getByRole('button', { name: 'Go back', exact: true }).click();
+  await expect(page).toHaveURL(/\\/dashboard$/);
+});

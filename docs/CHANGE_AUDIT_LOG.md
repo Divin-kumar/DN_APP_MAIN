@@ -1,5 +1,12 @@
 # DN — Change Log
 
+## CHG-20261209-634 | Add accessible mobile command alternatives
+
+- **Scope.** OldVersion only. Provide single-activation Back and left/right positioning inside the existing mobile command sheet. Reuse the same safe history fallback and saved position preference; preserve the original tap, double-tap, drag, redock and create behavior. Keep the existing theme, version, data model, records and production release baseline.
+- **Guest tour.** Reviewed `src/dev/sampleData.js`; existing demo records and edition still apply because the same navigation and creation journeys remain available. No sample reset is needed.
+- **Source-derived.** Added wrapping, 44px minimum targets and focus indicators, plus three focused browser regression cases in the existing release test file covering keyboard activation, both themes, normal and reduced motion, edge movement, redocking, in-app history and direct-link fallback.
+- **Unverified at commit time.** Browser execution, exact-SHA CI and development readback, real iPhone Safari and VoiceOver are pending. No production authorization or Android changes.
+
 ## CHG-20261208-633 | Prepare approved DN web production patch v2.3.15
 
 - **Owner direction.** Publish the validated OldVersion web security fix to production with the existing release gates; Android and main remain frozen.

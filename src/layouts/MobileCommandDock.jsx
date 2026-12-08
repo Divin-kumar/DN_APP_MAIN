@@ -70,6 +70,20 @@ export default function MobileCommandDock({ controlsRef, menuRef, open, setOpen,
     };
   }, [location.key]);
   const closeMenu = () => setOpen(false);
+  const navigateBack = () => {
+    closeMenu();
+    // Preserve the original safe in-app history and direct-link fallback.
+    if (Number.isInteger(window.history.state?.idx) && window.history.state.idx > 0) navigate(-1);
+    else {
+      const fallback = fallbackBackPath(location.pathname);
+      if (fallback) navigate(fallback, { replace: true });
+    }
+  };
+  const canNavigateBack = (Number.isInteger(window.history.state?.idx) && window.history.state.idx > 0) || Boolean(fallbackBackPath(location.pathname));
+  const moveToEdge = edge => {
+    savePosition({ floating: true, edge, y: position.y });
+    closeMenu();
+  };
   const createFromMenu = event => onCreate(event.currentTarget.dataset.create, event);
   useEffect(() => {
     // Safari can shrink BOTH window.innerHeight and visualViewport.height, or
@@ -237,12 +251,7 @@ export default function MobileCommandDock({ controlsRef, menuRef, open, setOpen,
     }
     if (goBack) {
       setTapPending(false);
-      // React Router history index prevents leaving DN for an external origin.
-      if (Number.isInteger(window.history.state?.idx) && window.history.state.idx > 0) navigate(-1);
-      else {
-        const fallback = fallbackBackPath(location.pathname);
-        if (fallback) navigate(fallback, { replace: true });
-      }
+      navigateBack();
       return;
     }
     // Show instant tactile acknowledgement without flashing a sheet before a double-tap Back.
@@ -265,7 +274,7 @@ export default function MobileCommandDock({ controlsRef, menuRef, open, setOpen,
         <button ref={trigger} type="button" className={`mobile-dock-create-trigger dn-command-trigger${open?' is-open':''}${activeDrag?' is-dragging':''}${tapPending?' is-tap-pending':''}`}
           style={floating || activeDrag ? {position:'fixed',left:x,top:y}:undefined}
           aria-label={open ? 'Close quick create menu' : 'Open quick create menu'}
-          aria-description={'Tap once for navigation and creation, double-tap to go back.' + (mayDrag ? ' Drag to move; return to dock from the menu.' : '')}
+          aria-description={'Open the menu for navigation, creation and Back. Double-tap to go back.' + (mayDrag ? ' Drag to move, or use the position controls in the menu.' : '')}
           title={open ? 'Close menu' : 'Navigate & create'}
           aria-haspopup="dialog" aria-expanded={open}
           onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={event=>pointerEnd(event)}
@@ -291,6 +300,13 @@ export default function MobileCommandDock({ controlsRef, menuRef, open, setOpen,
           {onAttachment ? <button type="button" onClick={onAttachment}><Upload size={19} aria-hidden="true" />Attachment</button>:null}
         </div>
       </section>
+      {canNavigateBack || mayDrag ? <div role="group" aria-label="Navigation and button position" className="dn-command-access-actions">
+        {canNavigateBack ? <button type="button" onClick={navigateBack}>Go back</button> : null}
+        {mayDrag ? <>
+          <button type="button" onClick={()=>moveToEdge('left')}>Move + left</button>
+          <button type="button" onClick={()=>moveToEdge('right')}>Move + right</button>
+        </> : null}
+      </div> : null}
       {mayDrag && position.floating ? <button type="button" className="dn-command-redock" onClick={()=>{resetPosition();closeMenu();}}><PanelBottom size={18} aria-hidden="true" />Return to dock</button> : null}
       <p className="dn-command-hint">{mayDrag
         ? 'Double-tap + to go back. Drag + to either edge.'

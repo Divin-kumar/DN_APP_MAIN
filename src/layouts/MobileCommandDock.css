@@ -512,3 +512,22 @@ html[data-theme] .dn-command-root .dn-command-trigger.is-tap-pending:not(.is-dra
   html[data-theme] .dn-modal-viewport .dn-command-dialog .dn-command-destination-icon,
   html[data-theme] .dn-modal-viewport .dn-command-dialog .dn-command-actions button > svg { animation:none !important; }
 }
+
+/* Single-activation alternatives keep Back and positioning accessible without
+   changing the existing dock, gesture geometry or quick-create layout. */
+html[data-theme] .dn-command-dialog .dn-command-access-actions {
+  display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;
+}
+html[data-theme] .dn-command-dialog .dn-command-access-actions button {
+  flex:1 1 76px; min-width:44px; min-height:44px; padding:6px 8px;
+  border:1px solid var(--color-border); border-radius:12px;
+  background:var(--color-surface); color:var(--color-text);
+  font-size:.8125rem; line-height:1.35; white-space:normal; overflow-wrap:anywhere;
+  box-shadow:none; text-align:center;
+}
+html[data-theme] .dn-command-dialog .dn-command-access-actions button:focus-visible {
+  outline:2px solid var(--color-primary); outline-offset:2px;
+}
+@media (prefers-reduced-motion:reduce) {
+  html[data-theme] .dn-command-dialog .dn-command-access-actions button { transition:none; animation:none; }
+}
