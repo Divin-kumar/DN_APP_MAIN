@@ -78,11 +78,11 @@ for (const [width, theme, reducedMotion] of [[320, 'light', 'reduce'], [430, 'da
     await expect(page.locator('.dn-command-root.is-floating')).toHaveCount(0);
     await openMenu();
     await menu.getByRole('link', { name: 'Tasks', exact: true }).click();
-    await expect(page).toHaveURL(/\\/tasks$/);
+    await expect(page).toHaveURL(new RegExp('/tasks$'));
     await expect(menu).toHaveCount(0);
     await openMenu();
     await controls.getByRole('button', { name: 'Go back', exact: true }).press('Enter');
-    await expect(page).toHaveURL(/\\/events$/);
+    await expect(page).toHaveURL(new RegExp('/events$'));
     await expect(menu).toHaveCount(0);
     expect(errors).toEqual([]);
   });
@@ -94,5 +94,5 @@ test('explicit Back uses the same safe fallback on a direct link', async ({ page
   await page.goto('/tasks');
   await page.getByRole('button', { name: 'Open quick create menu' }).click();
   await page.getByRole('dialog', { name: 'Navigate & create' }).getByRole('button', { name: 'Go back', exact: true }).click();
-  await expect(page).toHaveURL(/\\/dashboard$/);
+  await expect(page).toHaveURL(new RegExp('/dashboard$'));
 });

@@ -1,5 +1,11 @@
 # DN — Change Log
 
+## CHG-20261210-636 | Repair mobile command test parsing
+
+- **Scope.** OldVersion only. Correct three malformed URL regular expressions in the Phase 1 browser test; no application, stylesheet, version, fixture or deployment configuration changes.
+- **Executed.** Phase 2 development deployment run 48133793021 and documentation run 48133792742 succeeded. Full verification run 48133792946 passed all 637 Node tests but ESLint and all four browser shards stopped on the invalid test syntax. Owner subsequently reported all 18 Phase 2 manual checks passed, following all 11 Phase 1 checks.
+- **Source-derived.** Replace the malformed regex literals with explicit RegExp constructors retaining the intended route suffix assertions. Request fresh full verification; browser and lint success remain unverified until the new run completes. Production remains unchanged.
+
 ## CHG-20261209-635 | Harmonize mobile record surfaces and form actions
 
 - **Owner direction.** Phase 2 shared cards, buttons and forms; preserve existing functionality, premium glass, mobile gestures and desktop layout. OldVersion and development only.
