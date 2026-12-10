@@ -187,3 +187,40 @@ for (const [width, theme] of [[320, 'light'], [430, 'dark']]) {
     expect(errors).toEqual([]);
   });
 }
+
+for (const [width, theme] of [[320, 'light'], [430, 'dark']]) {
+  test(`mobile header targets and form label contrast at ${width} ${theme}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 320 ? 680 : 932 });
+    const errors = await seedGuest(page, { theme });
+    await page.goto('/dashboard');
+    for (const button of [page.getByRole('button', { name: 'Open profile and account menu' }),
+      page.getByRole('button', { name: theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode' })]) {
+      await expect(button).toBeVisible();
+      const b = await button.boundingBox();
+      expect(b.width).toBeGreaterThanOrEqual(43.5);
+      expect(b.height).toBeGreaterThanOrEqual(43.5);
+      expect(b.x).toBeGreaterThanOrEqual(0);
+      expect(b.x + b.width).toBeLessThanOrEqual(width + 1);
+    }
+    await page.getByRole('button', { name: 'Open quick create menu' }).tap();
+    await page.getByRole('button', { name: 'Task', exact: true }).tap();
+    const dialog = page.getByRole('dialog', { name: 'New Task', exact: true });
+    const title = dialog.getByRole('textbox', { name: 'Task title' });
+    await expect(title).toBeVisible();
+    // Compare the actual computed label ink against the opaque sheet base.
+    // This is a targeted check, not certification of every translucent surface.
+    const ratio = await title.evaluate(el => {
+      const rgb = s => s.match(/\d+(?:\.\d+)?/g).slice(0, 3).map(Number);
+      const luminance = c => c.map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
+        .reduce((sum, v, i) => sum + v * [.2126,.7152,.0722][i], 0);
+      const foreground = luminance(rgb(getComputedStyle(el.closest('label')).color));
+      const background = luminance(rgb(getComputedStyle(el.closest('[role="dialog"]')).backgroundColor));
+      return (Math.max(foreground, background) + .05) / (Math.min(foreground, background) + .05);
+    });
+    expect(ratio).toBeGreaterThanOrEqual(4.5);
+    expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+    await dialog.getByRole('button', { name: 'Cancel', exact: true }).tap();
+    await expect(dialog).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+}

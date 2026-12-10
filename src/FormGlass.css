@@ -524,3 +524,24 @@ html[data-theme] body .activity-date-time-row > .dn-date-field-readable { grid-c
     margin: 0;
   }
 }
+
+/* Improve supporting labels without changing native date/time sizes, paired
+   control widths or the desktop layout. Avoid reducing contrast by opacity. */
+@media (max-width:760px), (orientation:landscape) and (max-height:500px) and (pointer:coarse) {
+  html[data-theme] body .dn-modal form:is(.event-form,.dn-task-editor,.dn-activity-create-form,.dn-transaction-form) :is(
+    label:not(:has(input[type="radio"],input[type="checkbox"])),
+    .dn-transaction-field > span,.dn-payment-method-field > legend,.dn-repeat-field > legend,
+    .dn-document-label,.dn-rich-editor-label
+  ) {
+    color:var(--dn-readable-secondary);
+    font-weight:550;
+  }
+  html[data-theme] body .dn-modal form:is(.event-form,.dn-task-editor,.dn-activity-create-form,.dn-transaction-form) :is(input,textarea)::placeholder {
+    color:var(--dn-readable-secondary) !important; opacity:1;
+  }
+  html[data-theme] body .dn-modal form:is(.event-form,.dn-task-editor,.dn-activity-create-form,.dn-transaction-form) :is(
+    input:not([type="radio"]):not([type="checkbox"]):not([type="range"]),textarea,select,.dropdown-trigger
+  ):focus-visible {
+    outline-color:var(--dn-readable-focus) !important;
+  }
+}

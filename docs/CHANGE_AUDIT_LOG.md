@@ -1,5 +1,12 @@
 # DN — Change Log
 
+## CHG-20261210-637 | Improve mobile readability and repair release assertions
+
+- **Executed on prior source 68b2065.** Development run 48600479002 and documentation succeeded; full verification 48600479105 passed all 637 Node tests, lint, advisory check, build, offline/PDF and upgrade preservation. Browser shard logs reported 301 passed, 2 skipped and 2 failed. Both failures were v2.3.15 About assertions expecting obsolete More options wording at 390 and 1280px.
+- **Scope.** Fix release-phase9 expectations to match all three current highlights, preserving release history, refresh and record assertions. Add theme-specific readable secondary and focus ink, selected mobile metadata typography, form-label/placeholder clarity and minimum 44px header theme/profile targets. No changes to handlers, record logic, status meaning, native date/time geometry, PDF or desktop layout.
+- **Guest tour.** Reviewed src/dev/sampleData.js; no change to fixtures or edition is needed because the existing demo exercises the same controls and data. No sample reset.
+- **Source-derived.** Add two targeted mobile regression cases for header targets, Task label contrast against the sheet base, and horizontal fit. Existing suites retained. Exact-SHA full CI requested; native Safari, zoom/reflow and complete rendered contrast verification remain pending. Development only; production, main and Android unchanged.
+
 ## CHG-20261210-636 | Repair mobile command test parsing
 
 - **Scope.** OldVersion only. Correct three malformed URL regular expressions in the Phase 1 browser test; no application, stylesheet, version, fixture or deployment configuration changes.

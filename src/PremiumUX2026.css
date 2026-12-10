@@ -912,3 +912,32 @@ html[data-theme] body .dn-header :is(.theme-toggle, .profile-trigger) {
 html[data-theme] body .dn-header .profile-trigger .avatar {
   box-shadow: none !important; border-color: transparent !important;
 }
+
+/* Phase 3: readable secondary copy and touch targets on mobile only.
+   Keep status colors, fixed date tiles, chip geometry and PDF artwork intact. */
+@media (max-width:760px), (orientation:landscape) and (max-height:500px) and (pointer:coarse) {
+  html[data-theme="light"] { --dn-readable-secondary: #45566e; --dn-readable-focus: #2457a5; }
+  html[data-theme="dark"] { --dn-readable-secondary: #c2cfe2; --dn-readable-focus: #9cc2ff; }
+  html[data-theme] body .dn-shell :is(
+    .dn-tasks-page .dn-task-list .dn-independent-task-row .dn-task-context,
+    .life-timeline-page .dn-v2-moment-card .event-story-details span:not([class]),
+    .dn-transactions-page .dn-v2-transaction-card .dn-transaction-meta,
+    .dn-data-page .dn-data-location-item p,
+    .dn-premium-about .settings-section-heading p
+  ) {
+    font-size: max(13px, .8125rem) !important;
+    line-height: 1.45;
+    color: var(--dn-readable-secondary);
+    overflow-wrap: anywhere;
+  }
+  html[data-theme] body .dn-shell .dn-header :is(.theme-toggle,.profile-trigger) {
+    min-width:44px !important; min-height:44px !important;
+  }
+  html[data-theme] body .dn-shell .dn-header .theme-toggle {
+    width:44px !important; height:44px !important; flex-basis:44px;
+  }
+  html[data-theme] body :is(.dn-header,.dn-command-dialog) :is(button,a[href]):focus-visible {
+    outline:2px solid var(--dn-readable-focus) !important;
+    outline-offset:-2px;
+  }
+}

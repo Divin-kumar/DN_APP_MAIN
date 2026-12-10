@@ -1,5 +1,9 @@
 # DN — MASTER SOURCE OF TRUTH
 
+## Mobile readability and touch targets (10 December 2026, development)
+
+Phase 3 improves secondary copy in selected mobile lists and settings, common record form labels and placeholders, and keyboard focus colors. Header theme and profile controls target at least 44 by 44 CSS pixels. Existing semantic status colors, date/time geometry, compact filters, photo and PDF presentation, desktop layout and stored data are preserved. The release-information tests now explicitly check the actual v2.3.15 highlights instead of falling back to an earlier release phrase. See CHG-20261210-637. Browser and device validation of this change is pending; it is not an app-wide accessibility certification.
+
 ## UI acceptance and verification repair (10 December 2026, development)
 
 The owner reported all 11 Phase 1 and all 18 Phase 2 manual checks passed. Phase 2 development readback succeeded. Full verification passed 637 Node tests but a malformed regular expression in the Phase 1 test prevented lint and browser execution. CHG-20261210-636 corrects only that test syntax and requests fresh exact-SHA verification. No application behavior, data or production changes.
