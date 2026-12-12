@@ -87,7 +87,7 @@ try {
   const bytes = await readFile(await (await downloaded).path());
   expect(bytes.equals(original)).toBe(true);
   await page.keyboard.press('Escape');
-  await page.getByRole('link', { name:'PDF Studio', exact:true }).click();
+  await page.locator('.dn-moment-nav').getByRole('link', { name:'PDF', exact:true }).click();
   await expect(page.getByRole('button', { name:'Download PDF' })).toBeEnabled({ timeout:20000 });
   const pdfDownload = page.waitForEvent('download');
   await page.getByRole('button', { name:'Download PDF' }).click();

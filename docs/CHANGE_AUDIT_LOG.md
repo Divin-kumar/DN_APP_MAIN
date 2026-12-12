@@ -1,5 +1,11 @@
 # DN — Change Log
 
+## CHG-20261212-641 | Exercise the phone PDF link in the offline release check
+
+- **Observed.** Development Hosting returned cf7e641. At 430px a Guest browser opened Finance and PDF, toggled thumbnails, reset zoom and downloaded both a valid PDF and the single filtered CSV row. The offline release check still requested the earlier desktop link name on its 390px viewport.
+- **Scope and compatibility.** The offline check now opens the displayed PDF link inside the Moment section navigation. Its download, original-file, cached-route and Guest record assertions continue to run. This verification-only correction requires no product, storage, guide or Guest tour changes.
+- **Executed locally.** The corrected release shell check passed with the production-configured local build. All 14 reviewed routes fit the page at 320, 430 and 1280 CSS pixels in both themes. The 46 focused browser tests passed, including the development About cases. Physical iPhone and VoiceOver checks remain pending.
+
 ## CHG-20261212-640 | Match Moment, filter and PDF actions to their visible labels
 
 - **Observed.** A settled browser review of 14 screens at 320, 430 and 1280 CSS pixels in both themes found a phone link that displayed Finance and announced Transactions. The global ledger export, desktop Refine controls and PDF preview controls also had names that omitted their visible wording.
