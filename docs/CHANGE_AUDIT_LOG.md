@@ -1,5 +1,11 @@
 # DN — Change Log
 
+## CHG-20261212-642 | Verify visible Moment navigation names in the release journey
+
+- **Observed.** Full verification 48935551718 on c5beafa passed the independent release job and browser shards 2–4; shard 1 failed one Moment Transactions test (77 passed). Its raw textContent concatenated hidden desktop labels and visible phone labels. Development run 48935551772 succeeded and production was skipped.
+- **Scope.** At the release suite's 390px viewport, assert each of the five links is visible, has its exact accessible name and correct route, and that Finance is current. Preserve the single-row, totals, filters, in-place create, navigation and data assertions. No runtime, fixture, version, or production configuration changes.
+- **Verification.** Source-reviewed against the 390px Playwright configuration and the responsive navigation CSS. Fresh exact-commit full CI and development readback requested; not yet executed locally. Physical iPhone and VoiceOver acceptance remain pending.
+
 ## CHG-20261212-641 | Exercise the phone PDF link in the offline release check
 
 - **Observed.** Development Hosting returned cf7e641. At 430px a Guest browser opened Finance and PDF, toggled thumbnails, reset zoom and downloaded both a valid PDF and the single filtered CSV row. The offline release check still requested the earlier desktop link name on its 390px viewport.

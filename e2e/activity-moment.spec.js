@@ -143,9 +143,15 @@ test('Moment Transactions has five reachable tabs, matching totals, independent 
   await page.keyboard.press('Escape');
   const tabs = page.locator('.event-workspace-nav a');
   await expect(tabs).toHaveCount(5);
-  expect(await tabs.evaluateAll((links) => links.map((link) =>
-    link.getAttribute('aria-label') || link.textContent.trim())))
-    .toEqual(['Story', 'Activities', 'Transactions', 'Gallery', 'PDF Studio']);
+  // The release viewport is 390px: check visible, accessible labels, not hidden desktop text.
+  const sections = [['Story', 'story'], ['Activities', 'activities'], ['Finance', 'transactions'], ['Gallery', 'gallery'], ['PDF', 'pdf']];
+  for (const [index, [name, route]] of sections.entries()) {
+    const link = tabs.nth(index);
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAccessibleName(name);
+    await expect(link).toHaveAttribute('href', `/events/moment-one/${route}`);
+  }
+  await expect(tabs.nth(2)).toHaveAttribute('aria-current', 'page');
   const bounds = await tabs.evaluateAll((links) => links.map((link) => Math.round(link.getBoundingClientRect().top)));
   expect(new Set(bounds).size).toBe(1);
   const totals = page.getByRole('group', { name: 'Totals for this Moment' });
