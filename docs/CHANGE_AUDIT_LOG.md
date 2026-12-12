@@ -1,5 +1,11 @@
 # DN — Change Log
 
+## CHG-20261212-639 | Verify notification focus and hover with the browser clock
+
+- **Observed.** On d1a6b37, the signed-in Task test and both 320px layout cases passed in full verification run 48932005412. The notification timing test timed out before it could focus the View action. Development run 48932005460 verified the live build and the Tasks bookmark.
+- **Scope.** The test opens a notification through the normal app action after the Dashboard mounts. It advances the browser clock past the actual dismissal interval while the action has keyboard focus, while the pointer hovers, and while focus outlasts hover. It also checks dismissal after each interaction ends. The application, Guest tour and records use the same code as d1a6b37.
+- **Executed locally.** The revised timing test passed six consecutive cases across two workers. Both About ledger tests also passed in their development configuration. On the live preview, 320px Transaction selectors measured 44px high and aligned in both themes with a three-line label. Full CI and development readback for this test-only follow-up are pending at commit time.
+
 ## CHG-20261212-638 | Align mobile Transaction fields and verify signed-in Task retries
 
 - **Observed.** Development run 48606612159 verified Phase 3 commit 831f13e on Hosting. Full verification run 48606612196 reported 302 browser passes, two skips and three failures. Type and Category were 17.55 CSS pixels out of line at 320px in both themes. The signed-in Task test timed out with an empty title and a disabled Create Task button in the second New Task dialog.

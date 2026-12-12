@@ -131,48 +131,47 @@ test('Error feedback is announced as an alert and does not change saved records'
 
 test('Action feedback remains available during keyboard focus and hover', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.clock.install({ time: new Date('2026-01-01T12:00:00Z') });
   const errors = await seedGuest(page, { theme: 'dark' });
   await page.goto('/dashboard');
-  // Synthetic store writes must follow the initial auth/Guest restoration.
-  await page.waitForFunction(async () => {
-    const { default: store } = await import('/src/store/useAppStore.js');
-    const state = store.getState();
-    return state.authReady && state.isGuest;
-  });
-  const showShortAction = () => page.evaluate(async () => {
-    const { default: useAppStore } = await import('/src/store/useAppStore.js');
-    useAppStore.setState({ toast: {
-      message: 'Choose View to return to Moments',
-      type: 'success',
-      action: { label: 'View', to: '/events' },
-      // Allow CI to acquire focus before the synthetic toast expires.
-      duration: 2000,
-    } });
-  });
-  await showShortAction();
+  await expect(page.getByRole('button', { name: 'Open quick create menu' })).toBeVisible();
+  await page.clock.pauseAt(new Date('2026-01-01T12:01:00Z'));
   const toast = page.getByRole('status').filter({ hasText: 'Choose View to return to Moments' });
   const view = toast.getByRole('button', { name: 'View' });
+  const showAction = async () => {
+    const duration = await page.evaluate(async () => {
+      const { default: store } = await import('/src/store/useAppStore.js');
+      store.getState().showToast('Choose View to return to Moments', 'success', { label: 'View', to: '/events' });
+      return store.getState().toast.duration;
+    });
+    await expect(view).toBeVisible();
+    return duration;
+  };
+  const pastExpiry = (await showAction()) + 100;
   await view.focus();
-  await page.waitForTimeout(2200);
+  await page.clock.fastForward(pastExpiry);
   await expect(toast).toBeVisible();
   await view.evaluate((button) => button.blur());
-  await expect(toast).toHaveCount(0, { timeout: 3000 });
+  await page.clock.fastForward(pastExpiry);
+  await expect(toast).toHaveCount(0);
 
-  await showShortAction();
+  await showAction();
   await toast.hover();
-  await page.waitForTimeout(2200);
+  await page.clock.fastForward(pastExpiry);
   await expect(toast).toBeVisible();
   await page.mouse.move(0, 0);
-  await expect(toast).toHaveCount(0, { timeout: 3000 });
+  await page.clock.fastForward(pastExpiry);
+  await expect(toast).toHaveCount(0);
 
   // Pointer departure must not resume dismissal while the action retains focus.
-  await showShortAction();
+  await showAction();
   await toast.hover();
   await view.focus();
   await page.mouse.move(0, 0);
-  await page.waitForTimeout(2200);
+  await page.clock.fastForward(pastExpiry);
   await expect(toast).toBeVisible();
   await view.evaluate((button) => button.blur());
-  await expect(toast).toHaveCount(0, { timeout: 3000 });
+  await page.clock.fastForward(pastExpiry);
+  await expect(toast).toHaveCount(0);
   expect(errors).toEqual([]);
 });
