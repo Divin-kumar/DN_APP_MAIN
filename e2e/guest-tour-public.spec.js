@@ -16,7 +16,11 @@ test('new Guest automatically sees isolated DN demo with Journal, Diary, Tasks a
   const sample = await page.evaluate(() => JSON.parse(localStorage.getItem('dn_dev_fixture_data')));
   expect(sample.scenario).toBe('tour');
   expect(sample.events).toHaveLength(3);
-  expect(sample.incomes.map(x => x.paymentMethod)).toEqual(['Online','Cash']);
+  expect(sample.incomes.map(x => x.paymentMethod)).toEqual(['Online','Cash','Online','Online']);
+  expect(sample.demoVersion).toBe('2026.12.12.1');
+  expect(sample.expenses).toHaveLength(6);
+  expect(sample.incomes.map(x => x.name)).toContain('Freelance design');
+  expect(sample.expenses.map(x => x.name)).toContain('Village lunch');
   expect(sample.expenses.map(x => x.paymentMethod)).toContain('Cash');
   expect(sample.expensePlans.map(({ name }) => name)).toEqual(['Home internet', 'Electricity bill', 'Mobile plan']);
   const guestRecords = await page.evaluate(() => ({

@@ -1,5 +1,11 @@
 # DN — Change Log
 
+## CHG-20261212-643 | Refresh the isolated public Guest demo
+
+- **Owner request.** Refresh Guest sample data on OldVersion. Edition 2026.12.12.1 retains the three sample Moments, 14 Activities, 16 illustrative originals, five independent Tasks and three upcoming bills. Refresh diary writing and same-month dates, Journal descriptions, priorities, and current phone Finance/PDF guidance. Add two incomes and three linked expenses for richer date, category and payment-method filtering, including a prior-year income for Insights.
+- **Compatibility.** Stable existing IDs, original ownership, recurring bills, personal Guest and account persistence, and explicit Refresh demo behavior are unchanged. The default demo date is evaluated when generated, not at module load. Edited older demos are not silently reset.
+- **Source-derived.** Updated unit and public Guest browser assertions; existing explicit-refresh and personal-record isolation checks retained. No local execution available in this session. Exact-commit CI and development-only Hosting verification requested; physical iPhone acceptance pending.
+
 ## CHG-20261212-642 | Verify visible Moment navigation names in the release journey
 
 - **Observed.** Full verification 48935551718 on c5beafa passed the independent release job and browser shards 2–4; shard 1 failed one Moment Transactions test (77 passed). Its raw textContent concatenated hidden desktop labels and visible phone labels. Development run 48935551772 succeeded and production was skipped.

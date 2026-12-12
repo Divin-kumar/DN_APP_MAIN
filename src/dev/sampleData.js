@@ -4,14 +4,14 @@ import { DN_STORAGE_PREFIX, LEGACY_STORAGE_PREFIX, hasPersonalGuestRecords } fro
 // It lets the app behave like it has real events, incomes, expenses, memories, and attachments without needing live backend data.
 const ACTIVE_SCENARIO_KEY = 'dn_dev_fixture_scenario';
 export const GUEST_TOUR_SCENARIO = 'tour';
-export const GUEST_TOUR_VERSION = '2026.11.20.5';
+export const GUEST_TOUR_VERSION = '2026.12.12.1';
 const TOUR_DISMISSED_KEY = 'dn_guest_tour_declined';
 const FIXTURE_DATA_KEY = 'dn_dev_fixture_data';
 const ANCHOR_DATE = new Date();
 ANCHOR_DATE.setHours(12, 0, 0, 0);
 
 const scenarioDefinitions = {
-  tour: { events: 3, activities: 14, memories: 2, attachments: 16, incomes: 2, expenses: 3, label: 'Explore DN · guided demo' },
+  tour: { events: 3, activities: 14, memories: 2, attachments: 16, incomes: 4, expenses: 6, label: 'Explore DN · guided demo' },
   empty: { events: 0, activities: 0, memories: 0, attachments: 0, incomes: 0, expenses: 0, label: 'Empty state' },
   new: { events: 3, activities: 6, memories: 3, attachments: 2, incomes: 3, expenses: 8, label: 'New user' },
   regular: { events: 60, activities: 360, memories: 240, attachments: 180, incomes: 72, expenses: 600, label: 'Regular · 5 years' },
@@ -277,9 +277,10 @@ export const clearActiveSampleScenario = () => {
 export const getSampleScenarioLabel = (scenario) => scenarioDefinitions[scenario]?.label || scenario;
 
 
-export function buildGuestTourDataset(reference = ANCHOR_DATE) {
+export function buildGuestTourDataset(reference = new Date()) {
   const date = (n) => dateString(dayOffset(reference, n));
   const diaryDay = (day) => dateString(new Date(reference.getFullYear(), reference.getMonth(), day, 12));
+  const recentDiaryDay = Math.max(1, reference.getDate() - 2);
   const activity = (id, eventId, title, offset, description, status = 'completed') => ({
     id: 'dn-tour-activity-' + id, eventId, title, date: date(offset), description,
     status, completed: status === 'completed', cancelled: status === 'cancelled',
@@ -293,8 +294,8 @@ export function buildGuestTourDataset(reference = ANCHOR_DATE) {
       body: 'Pictures hold the scene. Our words hold the feeling.' }],
     activities: [
       activity('j1', j, 'The road to the hills', -24, 'We left early while the world was quiet. The first cup of tea and winding road became our favourite part of the trip.'),
-      activity('j2', j, 'A walk before sunset', -23, 'The light shifted over the hills. Every turn revealed another view worth remembering.'),
-      activity('j3', j, 'One last photograph', -22, 'A picture of the colours that made the weekend unforgettable.'),
+      activity('j2', j, 'A walk before sunset', -23, 'We followed a quiet trail past tea gardens. The clouds opened just before sunset, and the whole valley turned gold.'),
+      activity('j3', j, 'One last photograph', -22, 'We lingered at the viewpoint, watching the mist lift. A final photograph caught the soft green hills.'),
       activity('j4', j, 'The little village', -21, 'We walked between shops and discovered a calm street with small surprises.'),
       activity('j5', j, 'The last afternoon', -20, 'Five favourite views from the last afternoon together, collected in a single photo spread.'),
     ],
@@ -302,13 +303,13 @@ export function buildGuestTourDataset(reference = ANCHOR_DATE) {
     id: d, name: 'Explore DN · This month in words', type: 'Diary', date: diaryDay(1),
     notes: 'Diary Activities are independent even on the same date. Open Activity Detail and use create button → Add entry to keep writing under the same Activity. Older Diary day links remain unchanged.',
     attachments: [], memories: [], activities: [
-      activity('d1', d, 'A quiet Monday', -6, 'Today I noticed how much better my mornings feel with a slower start. Three things I am grateful for, and one idea I want to follow.'),
+      activity('d1', d, 'A quiet Monday', -6, 'A slow breakfast, a short walk and a few minutes away from my phone made the morning feel spacious. I want to keep that rhythm.'),
       activity('d2', d, 'What I learned', -3, 'Listening changed a difficult conversation. This is the sort of detail I would otherwise forget.'),
       activity('d3', d, 'A promise to myself', -1, 'Take a walk, call an old friend, and leave a little more room for the things that matter.'),
     ],
   }, {
     id: t, name: 'Explore DN · Home project', type: 'Project', date: date(-4),
-    notes: 'Tasks use the same dated content entries as Diary and Journal. From Activity Detail, create button → Add entry keeps the existing Task and adds one dated update. Creating a new Activity makes a separate Task. Completed and cancelled statuses still belong to each Activity. Transactions and PDF Studio remain linked to the original Activity. In Transactions, filter Cash or Online and use Export CSV for the current results (introduced in v2.1.3). Manage your payment methods in Settings → Code Lists.',
+    notes: 'Tasks use the same dated content entries as Diary and Journal. From Activity Detail, create button → Add entry keeps the existing Task and adds one dated update. Creating a new Activity makes a separate Task. Completed and cancelled statuses still belong to each Activity. Transactions and PDF Studio remain linked to the original Activity. In Transactions, filter Cash or Online and use Export CSV for the current results (introduced in v2.1.3). On phones the Moment tabs are Story, Activities, Finance, Gallery and PDF. In PDF Studio, use Pages to show thumbnails, tap the current zoom percentage to reset it, and use Download PDF to save the preview. Manage your payment methods in Settings → Code Lists.',
     attachments: [], memories: [{ id: 'dn-tour-memory-2', title: 'The original plan', body: 'Older notes remain readable reflections.' }],
     activities: [
       activity('t1', t, 'Choose a paint colour', -4, 'Compare two options.', 'completed'),
@@ -320,7 +321,7 @@ export function buildGuestTourDataset(reference = ANCHOR_DATE) {
     ],
   }];
   // Monthly Diary uses days of the same month, never relative-day spillover.
-  for (const [index, item] of events[1].activities.entries()) item.date = diaryDay([5, 5, 21][index]);
+  for (const [index, item] of events[1].activities.entries()) item.date = diaryDay([recentDiaryDay, recentDiaryDay, Math.max(1, reference.getDate() - 1)][index]);
   events[1].activities[0].time = '18:30';
   events[1].activities[1].time = '07:20';
   events[1].notes += ' Untimed historical entries remain untimed and display first for their day.';
@@ -342,17 +343,25 @@ export function buildGuestTourDataset(reference = ANCHOR_DATE) {
     id: 'dn-tour-entry-t2-update', date: date(3), time: '10:45',
     description: 'Called to confirm the appointment for tomorrow.',
   }];
+  events[0].activities[1].time = '17:30';
+  events[2].activities[1].priority = 'high';
+  events[2].activities[3].priority = 'low';
   events[0].time = '09:30';
   events[2].time = '14:00';
   events[2].notes += ' New Moments, Activities and Transactions start with the current local time when their form opens. Change it or use Clear time if the entry should be untimed; editing an existing untimed entry keeps it untimed. Date filters include the whole day, with saved times ordering same-day entries; choose a Time filter to narrow the results.';
   const incomes = [
     { id: 'dn-tour-income-1', name: 'Project fund', type: 'Other', amount: 12500, notes: 'In Insights → Finance, pick a year when several years are available, then tap a month. Use Compare months to see the year table, or Breakdown to filter the date-grouped transactions by category. Use CSV to save the rows.', time: '08:45', paymentMethod: 'Online', date: date(-5) },
     { id: 'dn-tour-income-2', name: 'Small refund', type: 'Other', amount: 450, time: '18:30', paymentMethod: 'Cash', date: date(-35) },
+    { id: 'dn-tour-income-3', name: 'Freelance design', type: 'Freelance', amount: 4800, time: '11:30', paymentMethod: 'Online', date: date(-65) },
+    { id: 'dn-tour-income-4', name: 'Savings interest', type: 'Interest', amount: 1250, paymentMethod: 'Online', date: date(-400) },
   ];
   const expenses = [
     { id: 'dn-tour-expense-1', name: 'Weekend stay', category: 'Travel', amount: 2600, time: '09:00', paymentMethod: 'Online', eventId: j, activityId: 'dn-tour-activity-j1', date: date(-24) },
     { id: 'dn-tour-expense-2', name: 'Coffee on the road', category: 'Food', amount: 190, time: '10:15', paymentMethod: 'Cash', eventId: j, activityId: 'dn-tour-activity-j1', date: date(-24) },
     { id: 'dn-tour-expense-3', name: 'Paint samples', category: 'Home', amount: 340, paymentMethod: 'Online', eventId: t, activityId: 'dn-tour-activity-t1', date: date(-4) },
+    { id: 'dn-tour-expense-4', name: 'Tea garden tickets', category: 'Travel', amount: 240, time: '10:30', paymentMethod: 'Cash', eventId: j, activityId: 'dn-tour-activity-j2', date: date(-23) },
+    { id: 'dn-tour-expense-5', name: 'Village lunch', category: 'Food', amount: 680, time: '13:15', paymentMethod: 'Online', eventId: j, activityId: 'dn-tour-activity-j4', date: date(-21) },
+    { id: 'dn-tour-expense-6', name: 'Window measuring tape', category: 'Home', amount: 180, paymentMethod: 'Cash', eventId: t, activityId: 'dn-tour-activity-t5', date: date(-2) },
   ];
   // Independent Tasks are not any of the historical Moment Activity styles.
   // They can be explored and edited only inside the versioned sample scope.

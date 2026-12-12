@@ -10,6 +10,12 @@ test('versioned Guest demo showcases every current DN phase without rewriting pe
   assert.equal(demo.expensePlans[0]?.repeat.frequency, 'monthly');
   assert.ok(!demo.expenses.some((expense) => expense.name === demo.expensePlans[0].name));
   assert.equal(demo.events.length, 3);
+  assert.equal(demo.incomes.length, 4);
+  assert.equal(demo.expenses.length, 6);
+  assert.equal(new Set(demo.incomes.map(item => item.date.slice(0, 4))).size >= 2, true);
+  assert.ok(demo.events[1].activities.every(item => item.date <= demo.anchorDate));
+  assert.match(demo.events[2].notes, /Finance, Gallery and PDF/);
+  assert.match(demo.events[2].notes, /Download PDF/);
   assert.deepEqual(demo.events.map((moment) => moment.type), ['Vacation', 'Diary', 'Project']);
   assert.deepEqual(demo.events.flatMap((moment) => moment.activities).length, 14);
   assert.deepEqual(new Set(demo.events.flatMap((m) => m.activities.map((a) => a.id))).size, 14);
@@ -45,4 +51,13 @@ test('Guest tour version includes standalone Tasks that never become Activity ro
   assert.ok(data.tasks.some(task => task.momentId && task.activityId));
   assert.ok(data.tasks.some(task => task.status === 'completed'));
   assert.equal(data.events.flatMap(event => event.activities).some(activity => data.tasks.some(task => task.id === activity.id)), false);
+});
+
+test('refreshed diary dates stay in the current month and never in the future', () => {
+  for (const day of [1, 2, 12, 31]) {
+    const data = buildGuestTourDataset(new Date(2026, 11, day, 12));
+    const diary = data.events[1];
+    assert.ok(diary.activities.every(item => item.date.slice(0, 7) === data.anchorDate.slice(0, 7) && item.date <= data.anchorDate));
+    assert.equal(diary.activities[0].date, diary.activities[1].date);
+  }
 });
