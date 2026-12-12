@@ -1,5 +1,11 @@
 # DN — Change Log
 
+## CHG-20261212-644 | Prevent overlapping Guest demo refresh actions
+
+- **Executed on prior source 3891484.** Full verification run 48951813601 passed 638 Node tests, lint, build, documentation, zero dependency advisories, offline/PDF/originals and upgrade checks; browser shards reported 309 passed, 2 skipped, 0 failed. Development run 48951813713 verified the exact build on Hosting; production skipped.
+- **Scope.** Settings now guards a pending demo start/refresh against repeated clicks, disables the personal-switch and development fixture actions while preparing images, announces progress and restores controls on completion or error. Both public actions have a minimum 44px height. Clarify that refreshing replaces demo edits only. The fixture data and edition 2026.12.12.1 are unchanged.
+- **Source-derived.** Extend the existing browser test with delayed photo generation, busy/disabled assertions, preserved personal Guest record and explicit exit. CI and development readback requested; native iPhone acceptance pending. The guard is scoped to the mounted Settings page; it does not claim cross-tab locking.
+
 ## CHG-20261212-643 | Refresh the isolated public Guest demo
 
 - **Owner request.** Refresh Guest sample data on OldVersion. Edition 2026.12.12.1 retains the three sample Moments, 14 Activities, 16 illustrative originals, five independent Tasks and three upcoming bills. Refresh diary writing and same-month dates, Journal descriptions, priorities, and current phone Finance/PDF guidance. Add two incomes and three linked expenses for richer date, category and payment-method filtering, including a prior-year income for Insights.

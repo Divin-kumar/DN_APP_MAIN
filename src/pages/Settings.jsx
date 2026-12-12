@@ -184,6 +184,8 @@ export default function Settings({ dataBackupOnly = false, appearanceOnly = fals
   }, [preferences.theme]);
   const [sampleScenario, setSampleScenario] = useState('regular');
   const [activeSampleScenario, setActiveSampleScenario] = useState(() => getActiveSampleScenario());
+  const tourRefreshInFlight = useRef(false);
+  const [refreshingTour, setRefreshingTour] = useState(false);
 
   useEffect(() => {
     setEventTypes(eventTypeOptions.join(', '));
@@ -787,8 +789,10 @@ export default function Settings({ dataBackupOnly = false, appearanceOnly = fals
   };
 
   const startOrRefreshGuestTour = async () => {
-    if (user?.uid || !isGuest) return;
+    if (user?.uid || !isGuest || tourRefreshInFlight.current) return;
     // Explicit opt-in/reset. Personal Guest data is a separate, untouched scope.
+    tourRefreshInFlight.current = true;
+    setRefreshingTour(true);
     try {
       clearGuestTourDeclined();
       const data = activateSampleScenario(GUEST_TOUR_SCENARIO);
@@ -811,10 +815,13 @@ export default function Settings({ dataBackupOnly = false, appearanceOnly = fals
       showToast('Explore DN demo is ready', 'success');
     } catch (error) {
       showToast(error?.message || 'Demo illustrations could not be prepared', 'danger');
+    } finally {
+      tourRefreshInFlight.current = false;
+      setRefreshingTour(false);
     }
   };
   const leaveGuestTour = async () => {
-    if (getActiveSampleScenario() !== GUEST_TOUR_SCENARIO) return;
+    if (tourRefreshInFlight.current || getActiveSampleScenario() !== GUEST_TOUR_SCENARIO) return;
     markGuestTourDeclined();
     clearActiveSampleScenario();
     setActiveSampleScenario(null);
@@ -1243,7 +1250,7 @@ export default function Settings({ dataBackupOnly = false, appearanceOnly = fals
           <div>
             <h3 className="settings-section-heading"><Database size={17} aria-hidden="true" /> Explore DN</h3>
             <p>{activeSampleScenario === GUEST_TOUR_SCENARIO
-              ? 'You’re viewing sample records. Your personal Guest records are stored separately.'
+              ? 'You’re viewing sample records. Refresh replaces demo edits only; your personal Guest records stay separate.'
               : 'Try sample Moments, Journal and Diary entries, Tasks and Transactions. Your Guest records stay separate.'}</p>
             <div className="dn-tour-resources">
               <small>Demo edition: {GUEST_TOUR_VERSION}{activeSampleScenario === GUEST_TOUR_SCENARIO && guestTourNeedsUpdate()
@@ -1252,13 +1259,15 @@ export default function Settings({ dataBackupOnly = false, appearanceOnly = fals
             </div>
           </div>
           <div className="dev-sample-actions dn-guest-tour-actions">
-            <button type="button" className="dn-tour-refresh-button" onClick={startOrRefreshGuestTour}>
+            <button type="button" className="dn-tour-refresh-button" onClick={startOrRefreshGuestTour}
+              disabled={refreshingTour} aria-busy={refreshingTour}>
               {activeSampleScenario === GUEST_TOUR_SCENARIO ? <RefreshCw size={15} aria-hidden="true" /> : <Database size={15} aria-hidden="true" />}
-              {activeSampleScenario === GUEST_TOUR_SCENARIO ? 'Refresh demo' : 'Explore demo'}
+              {refreshingTour ? 'Preparing demo…' : activeSampleScenario === GUEST_TOUR_SCENARIO ? 'Refresh demo' : 'Explore demo'}
             </button>
             {activeSampleScenario === GUEST_TOUR_SCENARIO ? <button type="button" className="dn-tour-personal-switch"
-              onClick={leaveGuestTour}>Use my Guest data <ArrowRight size={15} aria-hidden="true" /></button> : null}
+              onClick={leaveGuestTour} disabled={refreshingTour}>Use my Guest data <ArrowRight size={15} aria-hidden="true" /></button> : null}
           </div>
+          {refreshingTour ? <small role="status">Preparing sample records and images…</small> : null}
         </section>
       ) : null}
       {import.meta.env.DEV && !user ? (
@@ -1268,10 +1277,10 @@ export default function Settings({ dataBackupOnly = false, appearanceOnly = fals
             <DropdownSelect value={sampleScenario} onChange={(event) => setSampleScenario(event.target.value)} aria-label="Sample data scenario">
               {Object.entries(getSampleScenarioDefinitions()).filter(([key]) => key !== GUEST_TOUR_SCENARIO).map(([key, scenario]) => <option key={key} value={key}>{scenario.label} · {scenario.events} events</option>)}
             </DropdownSelect>
-            <button type="button" className="settings-primary-button dev-sample-icon-action" onClick={loadSampleData} disabled={Boolean(user)} aria-label="Load sample data" title="Load sample data">
+            <button type="button" className="settings-primary-button dev-sample-icon-action" onClick={loadSampleData} disabled={Boolean(user) || refreshingTour} aria-label="Load sample data" title="Load sample data">
               <Database size={16} aria-hidden="true" /><span className="dev-sample-action-label">Load sample</span>
             </button>
-            {activeSampleScenario ? <button type="button" className="settings-secondary-button dev-sample-icon-action" onClick={clearSampleData} aria-label="Clear sample data" title="Clear sample data">
+            {activeSampleScenario ? <button type="button" className="settings-secondary-button dev-sample-icon-action" onClick={clearSampleData} disabled={refreshingTour} aria-label="Clear sample data" title="Clear sample data">
               <Trash2 size={16} aria-hidden="true" /><span className="dev-sample-action-label">Clear sample</span>
             </button> : null}
           </div>

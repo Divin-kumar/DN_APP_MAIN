@@ -73,4 +73,5 @@ html[data-theme] .dn-restore-tour-note {
   html[data-theme] .dn-guest-tour-actions button {transition:none;}
 }
 
-html[data-theme] .dn-guest-tour-actions .dn-tour-refresh-button { min-height:44px; }
+html[data-theme] .dn-guest-tour-actions button { min-height:44px; }
+html[data-theme] .dn-guest-tour-actions button:disabled { opacity:.65;cursor:wait; }

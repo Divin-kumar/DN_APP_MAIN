@@ -118,6 +118,7 @@ test('new Guest backup guidance is versioned and older edited tours wait for exp
     const data = JSON.parse(localStorage.getItem('dn_dev_fixture_data'));
     data.demoVersion = 'an-earlier-edition';
     data.events[0].notes = 'My own edited demonstration';
+    localStorage.setItem('dn_guest_eventGroups', JSON.stringify([{ id: 'private-refresh-moment', name: 'Private Guest memory', type: 'Personal', date: '2026-10-28', activities: [], memories: [], attachments: [] }]));
     localStorage.setItem('dn_dev_fixture_data', JSON.stringify(data));
     return data.events[0].notes;
   });
@@ -125,12 +126,32 @@ test('new Guest backup guidance is versioned and older edited tours wait for exp
   const panel = page.getByRole('region', { name: 'Explore DN guest demo' });
   await expect(panel).toContainText('Updated examples available');
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('dn_dev_fixture_data')).events[0].notes)).toBe(existing);
+  const personal = await page.evaluate(() => localStorage.getItem('dn_guest_eventGroups'));
+  // Hold photo generation so the busy state is deterministic on fast CI runners.
+  await page.evaluate(() => {
+    const original = HTMLCanvasElement.prototype.toBlob;
+    HTMLCanvasElement.prototype.toBlob = function (callback, ...args) {
+      HTMLCanvasElement.prototype.toBlob = original;
+      window.__releaseDemoImage = () => original.call(this, callback, ...args);
+    };
+  });
   await panel.getByRole('button', { name: 'Refresh demo' }).click();
+  await expect(panel.getByRole('button', { name: 'Preparing demo…' })).toBeDisabled();
+  await expect(panel.getByRole('button', { name: 'Use my Guest data' })).toBeDisabled();
+  await expect(panel.getByRole('status')).toContainText('Preparing sample records and images');
+  await expect.poll(() => page.evaluate(() => typeof window.__releaseDemoImage)).toBe('function');
+  await page.evaluate(() => window.__releaseDemoImage());
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('dn_dev_fixture_data')).imagesReady), { timeout: 20000 }).toBe(true);
   const current = await page.evaluate(() => JSON.parse(localStorage.getItem('dn_dev_fixture_data')));
   expect(current.events[0].notes).toContain('We took the road into the hills before sunrise');
   expect(current.demoVersion).toBe(await page.evaluate(async () => (await import('/src/dev/sampleData.js')).GUEST_TOUR_VERSION));
   expect(current.events[2].notes).toMatch(/payment methods/i);
   expect(current.events[0].notes).not.toContain('Data & Backup');
-  expect(await page.evaluate(() => localStorage.getItem('dn_guest_eventGroups') || '[]')).toBe('[]');
+  await expect(panel.getByRole('button', { name: 'Refresh demo' })).toBeEnabled();
+  await expect(panel).not.toContainText('Updated examples available');
+  expect(await page.evaluate(() => localStorage.getItem('dn_guest_eventGroups'))).toBe(personal);
+  await panel.getByRole('button', { name: 'Use my Guest data' }).click();
+  await page.goto('/events');
+  await expect(page.getByText('Private Guest memory')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Explore DN sample data' })).toHaveCount(0);
 });
