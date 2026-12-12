@@ -1,6 +1,6 @@
 **Transaction saves (3 December 2026, development).** When you add or edit a transaction in the ledger, the saved row gets a brief outline if its title is in view. Your filters and place in the list stay put. With Reduce Motion on, the outline stays still.
 
-**Mobile readability (10 December 2026, development).** Supporting text and common form labels use clearer theme-aware colors; theme and profile buttons have larger touch targets. Existing premium appearance, swipe gestures, date fields and desktop layout are preserved. Device testing remains pending.
+**Mobile readability (12 December 2026, development).** Supporting text and form labels use clearer colors in both themes. The theme and profile buttons are easier to tap. On narrow phones, Transaction Type and Category stay lined up even when a label takes two lines. Device testing remains pending.
 
 **Shared mobile card and form polish (9 December 2026, development).** Moments, Activities, Tasks, Finance and Code Lists use matching light glass edges and rounded corners, while the Dashboard keeps its separate section panels. Common form fields are at least 44px tall and confirmation buttons sit in a balanced pair. Original photos, records, swipe gestures and desktop layout stay as before. Device acceptance is pending.
 

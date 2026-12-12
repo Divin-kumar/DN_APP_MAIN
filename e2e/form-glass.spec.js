@@ -68,6 +68,13 @@ for (const width of [320, 430]) for (const theme of ['light', 'dark']) {
         const [title, amount] = await expectSameRow('input[type="text"]', 'input[type="number"]');
         expect(Math.abs(title.width - amount.width)).toBeLessThan(1);
         await expectSameRow('[aria-label="Transaction Type"]', '[aria-label="Category"]');
+        if (width === 320) {
+          // Exercise a wrapped label even on systems with a narrower default font.
+          const form = dialog.locator('form');
+          await form.evaluate(el => el.style.setProperty('--dn-form-label-size', '18px'));
+          await expectSameRow('[aria-label="Transaction Type"]', '[aria-label="Category"]');
+          await form.evaluate(el => el.style.removeProperty('--dn-form-label-size'));
+        }
       }
       if (kind === 'Task' || kind === 'Transaction') {
         const time = dialog.locator('input[type="time"]');

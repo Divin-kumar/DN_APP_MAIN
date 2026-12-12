@@ -1,5 +1,12 @@
 # DN — Change Log
 
+## CHG-20261212-638 | Align mobile Transaction fields and verify signed-in Task retries
+
+- **Observed.** Development run 48606612159 verified Phase 3 commit 831f13e on Hosting. Full verification run 48606612196 reported 302 browser passes, two skips and three failures. Type and Category were 17.55 CSS pixels out of line at 320px in both themes. The signed-in Task test timed out with an empty title and a disabled Create Task button in the second New Task dialog.
+- **Scope.** The mobile Transaction form now shares label and control rows across its Title/Amount and Type/Category pairs. Labels can wrap at their existing size. The Task test waits for the Dashboard dialog to close and the Tasks-page editor to receive focus before entering a title. It still checks a failed write, retained draft, successful retry, listener update and account switch.
+- **Executed locally.** Enlarged labels reproduced a 24.30px offset before the CSS change. After the fix, all ten focused Chromium runs passed (the signed-in Task journey and 320/430px forms in both themes, each run twice). All 637 Node tests, lint, build and dependency audit passed. The 320px regression also checks the controls with enlarged labels.
+- **Compatibility.** Reviewed the Guest tour in src/dev/sampleData.js. Its existing Task and Transaction examples exercise these controls, so the fixtures and tour edition still apply. Exact-commit CI, development readback and native iPhone acceptance are pending at commit time.
+
 ## CHG-20261210-637 | Improve mobile readability and repair release assertions
 
 - **Executed on prior source 68b2065.** Development run 48600479002 and documentation succeeded; full verification 48600479105 passed all 637 Node tests, lint, advisory check, build, offline/PDF and upgrade preservation. Browser shard logs reported 301 passed, 2 skipped and 2 failed. Both failures were v2.3.15 About assertions expecting obsolete More options wording at 390 and 1280px.

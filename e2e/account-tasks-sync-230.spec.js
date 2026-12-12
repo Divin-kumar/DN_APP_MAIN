@@ -48,17 +48,23 @@ test('signed-in Tasks await saves, retain failures, receive updates and clear on
   await expect(quickTask.getByRole('button', { name: 'Create Task', exact: true })).toBeEnabled();
   await expect(quickTask.getByLabel('Task title', { exact: true })).toHaveValue('Draft during sync');
   await quickTask.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await expect(quickTask).toHaveCount(0);
   await page.evaluate(() => { history.pushState({}, '', '/tasks'); dispatchEvent(new PopStateEvent('popstate')); });
   await expect(page.getByText('A clear start')).toBeVisible();
   // Drive the existing route via history without losing the injected session.
   await page.evaluate(() => { history.pushState({}, '', '/tasks?create=1'); dispatchEvent(new PopStateEvent('popstate')); });
-  await page.getByLabel('Task title', { exact: true }).fill('Synced Task');
+  const taskDialog = page.getByRole('dialog', { name: 'New Task', exact: true });
+  const title = taskDialog.getByLabel('Task title', { exact: true });
+  const create = taskDialog.getByRole('button', { name: 'Create Task', exact: true });
+  await expect(taskDialog.getByRole('button', { name: 'Close dialog' })).toBeFocused();
+  await title.fill('Synced Task');
+  await expect(create).toBeEnabled();
   await page.evaluate(() => { window.taskTransport.fail = true; });
-  await page.getByRole('button', { name: 'Create Task', exact: true }).click();
-  await expect(page.getByRole('alert').filter({ hasText: 'Save failed' })).toBeVisible();
-  await expect(page.getByLabel('Task title', { exact: true })).toHaveValue('Synced Task');
+  await create.click();
+  await expect(taskDialog.getByRole('alert')).toContainText('Save failed');
+  await expect(title).toHaveValue('Synced Task');
   await page.evaluate(() => { window.taskTransport.fail = false; });
-  await page.getByRole('button', { name: 'Create Task', exact: true }).click();
+  await create.click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page.locator('.dn-independent-task-row')).toContainText('Synced Task');
   await page.evaluate(() => window.taskTransport.push([{ id: 'remote', title: 'Changed on another device', status: 'completed', priority: 'medium' }]));

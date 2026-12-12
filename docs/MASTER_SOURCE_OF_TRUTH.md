@@ -2,7 +2,7 @@
 
 ## Mobile readability and touch targets (10 December 2026, development)
 
-Phase 3 improves secondary copy in selected mobile lists and settings, common record form labels and placeholders, and keyboard focus colors. Header theme and profile controls target at least 44 by 44 CSS pixels. Existing semantic status colors, date/time geometry, compact filters, photo and PDF presentation, desktop layout and stored data are preserved. The release-information tests now explicitly check the actual v2.3.15 highlights instead of falling back to an earlier release phrase. See CHG-20261210-637. Browser and device validation of this change is pending; it is not an app-wide accessibility certification.
+Phase 3 improves secondary copy in selected mobile lists and settings, common record form labels and placeholders, and keyboard focus colors. Header theme and profile controls target at least 44 by 44 CSS pixels. Existing semantic status colors, date/time geometry, compact filters, photo and PDF presentation, desktop layout and stored data are preserved. The release-information tests check the three v2.3.15 highlights. On mobile Transaction forms, paired controls start below the taller label, so Type and Category stay aligned when a label wraps. See CHG-20261210-637 and CHG-20261212-638 for browser coverage. Native-device acceptance is pending.
 
 ## UI acceptance and verification repair (10 December 2026, development)
 

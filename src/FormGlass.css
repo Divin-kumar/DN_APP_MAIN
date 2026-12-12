@@ -528,6 +528,11 @@ html[data-theme] body .activity-date-time-row > .dn-date-field-readable { grid-c
 /* Improve supporting labels without changing native date/time sizes, paired
    control widths or the desktop layout. Avoid reducing contrast by opacity. */
 @media (max-width:760px), (orientation:landscape) and (max-height:500px) and (pointer:coarse) {
+  /* Let paired Transaction controls share a start line when a label wraps. */
+  html[data-theme] body .dn-transaction-form > .dn-form-pair > .dn-transaction-field {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
   html[data-theme] body .dn-modal form:is(.event-form,.dn-task-editor,.dn-activity-create-form,.dn-transaction-form) :is(
     label:not(:has(input[type="radio"],input[type="checkbox"])),
     .dn-transaction-field > span,.dn-payment-method-field > legend,.dn-repeat-field > legend,
