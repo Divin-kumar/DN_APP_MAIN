@@ -167,7 +167,7 @@ for (const [width, height] of [[320, 640], [390, 844], [430, 932]]) for (const t
     const before = await page.evaluate(() => [
       'dn_guest_eventGroups', 'dn_guest_incomes', 'dn_guest_expenses',
     ].map((key) => localStorage.getItem(key)));
-    await page.getByRole('button', { name: /^Filters/ }).click();
+    await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
     const sheet = page.getByRole('dialog', { name: 'Moment filters' });
     await expect(sheet.getByRole('group', { name: 'Sort moments' }).getByRole('button', { name: /^Sort by Event date/ })).toBeVisible();
     await page.keyboard.press('Escape');

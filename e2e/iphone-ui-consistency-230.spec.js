@@ -34,7 +34,7 @@ for (const [width, height, theme] of [
 
     await page.goto('/events/moment-one/pdf');
     const studio = page.locator('.dn-pdf-studio-page');
-    await expect(studio.getByRole('button', { name: 'Download customized PDF' }))
+    await expect(studio.getByRole('button', { name: 'Download PDF' }))
       .toBeEnabled({ timeout: 30000 });
     const panel = await studio.locator('.dn-pdf-studio-controls').evaluate((el) => ({
       border: getComputedStyle(el).borderTopWidth,
@@ -62,7 +62,7 @@ for (const [width, height, theme] of [
     expect(await toggle.evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe('0px');
     await expect(studio.getByText('Preview needs updating')).toBeVisible();
     await studio.getByRole('button', { name: 'Update preview' }).tap();
-    await expect(studio.getByRole('button', { name: 'Download customized PDF' }))
+    await expect(studio.getByRole('button', { name: 'Download PDF' }))
       .toBeEnabled({ timeout: 30000 });
     await expect(studio.getByText('Saved default: Editorial')).toBeVisible();
     const currentRail = await studio.locator('.dn-pdf-update-rail').evaluate((el) => ({

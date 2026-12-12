@@ -70,7 +70,7 @@ for (const { path, label, field, value } of pages) {
         const before = await page.evaluate(() =>
           ['dn_guest_eventGroups', 'dn_guest_incomes', 'dn_guest_expenses']
             .map(key => localStorage.getItem(key)));
-        await page.getByRole('button', { name: /^Filters and sort/ }).first().click();
+        await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).first().click();
         await exerciseRule(page, field, value, width);
         expect(await page.evaluate(() =>
           ['dn_guest_eventGroups', 'dn_guest_incomes', 'dn_guest_expenses']

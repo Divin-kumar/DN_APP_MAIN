@@ -42,7 +42,7 @@ for(const width of [320,390,1280]) test(`Moment and transaction clocks save, cle
   const names=await page.locator('.event-story-copy > strong').allTextContents();
   expect(names.indexOf('A separate Moment')).toBeLessThan(names.indexOf('A timed Moment'));
   expect(names.indexOf('A timed Moment')).toBeLessThan(names.indexOf(moments[0].name));
-  await page.getByRole('button',{name:/^Filters and sort/}).click();
+  await page.getByRole('button',{name:/^Refine(?: \d|$)/}).click();
   await page.getByRole('button',{name:'Clear all',exact:true}).click();
   await page.getByRole('button',{name:'Add filter',exact:true}).click();
   await choose(page,'Filter by','Event date');

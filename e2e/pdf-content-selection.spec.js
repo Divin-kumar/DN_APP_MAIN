@@ -35,7 +35,7 @@ for (const width of [320, 430]) test(`PDF content selection remembers activities
   await activity.click();
   await sheet.getByRole('button', { name: 'Apply selection' }).click();
   await expect(launch).toContainText('1 activities · 1 attachments');
-  await expect(page.getByRole('button', { name: 'Download customized PDF' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Download PDF' })).toBeEnabled();
   await page.reload();
   await expect(launch).toContainText('1 activities · 1 attachments');
   await launch.click();
@@ -83,6 +83,6 @@ test('PDF content keeps unavailable photos selectable with a quiet fallback', as
   await file.click();
   await expect(file).toHaveAttribute('aria-pressed', 'false');
   await sheet.getByRole('button', { name: 'Apply selection' }).click();
-  await expect(page.getByRole('button', { name: 'Download customized PDF' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Download PDF' })).toBeEnabled();
   expect(errors).toEqual([]);
 });

@@ -21,7 +21,7 @@ test('Moments default to recorded Event Date, including across past and future y
   await expect(cards.nth(0)).toContainText('08 Jan 2025');
   await page.reload();
   await expect(cards.nth(0)).toContainText('A separate Moment');
-  await page.getByRole('button', { name: /^Filters/ }).click();
+  await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
   await expect(page.getByRole('dialog', { name: 'Moment filters' }).getByRole('group', { name: 'Sort moments' })
     .getByRole('button', { name: /^Sort by Event date/ })).toBeVisible();
 });
@@ -54,7 +54,7 @@ test('Dashboard sections remember separate visibility choices across reloads', a
 
 test('the compact Activity Filters panel remembers its last filter and offers no preset or group controls', async ({ page }) => {
   await seedGuest(page); await page.goto('/activities');
-  await page.getByRole('button', { name: /^Filters/ }).click();
+  await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
   await expect(page.getByRole('button', { name: 'Advanced filters', exact: true })).toHaveCount(0);
   await page.getByRole('button', { name: 'Clear all', exact: true }).click();
   await page.getByRole('button', { name: 'Add filter', exact: true }).click();
@@ -80,7 +80,7 @@ test('Product filter choices stay limited while large named Moment choices remai
     metadata: index === 0 ? { future: Object.fromEntries(Array.from({ length: 100 }, (_, field) => [`field${field}`, `value${field}`])) } : undefined,
     activities: [{ id: `private-activity-${index}`, title: `Task ${String(index).padStart(3, '0')}`, completed: false }] }));
   await seedGuest(page, { moments }); await page.goto('/activities');
-  await page.getByRole('button', { name: /^Filters/ }).click();
+  await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
   await page.getByRole('button', { name: 'Clear all', exact: true }).click();
   await page.getByRole('button', { name: 'Add filter', exact: true }).click();
   await page.getByRole('combobox', { name: 'Filter by', exact: true }).click();
@@ -111,7 +111,7 @@ test('numeric ranges keep both boundaries and existing nested OR rules retain th
     localStorage.setItem('dn_list_state_guest_conditions%3Atransactions', JSON.stringify({ group, migrationVersion: 1, saved: [], recent: [], history: [] }));
   });
   await page.goto('/financials');
-  await page.getByRole('button', { name: /^Filters/ }).click();
+  await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
   await page.getByRole('spinbutton', { name: 'From Amount', exact: true }).fill('99');
   await page.getByRole('spinbutton', { name: 'To Amount', exact: true }).fill('101');
   await expect(page.getByRole('spinbutton', { name: 'To Amount', exact: true })).toHaveValue('101');
@@ -120,7 +120,7 @@ test('numeric ranges keep both boundaries and existing nested OR rules retain th
   await page.getByRole('spinbutton', { name: 'Value for Amount', exact: true }).fill('50');
   await page.getByRole('button', { name: 'Show results', exact: true }).click();
   await expect(page.getByRole('button', { name: /Remove filter Amount Between 99 – 101/ })).toBeVisible();
-  await page.getByRole('button', { name: 'Show 1 more active filter', exact: true }).click();
+  await page.getByRole('button', { name: '+1, show 1 more active filter', exact: true }).click();
   await expect(page.getByRole('button', { name: /Remove filter AND › OR · Amount Greater than 50/ })).toBeVisible();
 });
 
@@ -135,7 +135,7 @@ test('An uncommitted filter draft cannot cross a Guest to synthetic Account scop
   });
   await page.goto('/events');
   await page.evaluate(async () => { await Promise.all([import('/src/store/useAppStore.js'), import('/src/store/useEventStore.js'), import('/src/store/useIncomeStore.js'), import('/src/store/useExpenseStore.js')]); });
-  await page.getByRole('button', { name: /^Filters/ }).click();
+  await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
   await page.getByRole('textbox', { name: 'Value for Moment name', exact: true }).fill('Weekend');
   await accountScope(page, 'filter-owner', moments);
   await expect(page.getByRole('dialog', { name: 'Moment filters' })).toHaveCount(0);

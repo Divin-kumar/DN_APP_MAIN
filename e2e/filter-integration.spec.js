@@ -8,7 +8,7 @@ const conditionState = (condition, migrationVersion = 0) => ({ group: group([con
   saved: [{ id: 'existing-preset', label: 'Existing preset', group: group([condition]), favorite: true }], recent: [], history: [] });
 
 async function openFilters(page) {
-  const trigger = page.getByRole('button', { name: /^Filters(?: and sort)?(?:,|$)/ });
+  const trigger = page.getByRole('button', { name: /^Refine(?: \d|$)/ });
   await expect(trigger).toHaveCount(1);
   await expect(page.getByRole('button', { name: /Advanced filters/i })).toHaveCount(0);
   if (await trigger.getAttribute('aria-expanded') !== 'true') await trigger.click();
@@ -63,7 +63,7 @@ test('all five lists migrate legacy choices once and keep the active conditions 
   for (const item of cases) {
     await test.step(item.route, async () => {
       await page.goto(item.route);
-      await expect(page.getByRole('button', { name: /^Filters(?: and sort)?(?:,|$)/ })).toHaveAttribute('aria-label', new RegExp(`${item.active} active$`));
+      await expect(page.getByRole('button', { name: /^Refine(?: \d|$)/ })).toHaveAttribute('aria-label', `Refine ${item.active} active ${item.active === 1 ? 'filter' : 'filters'}`);
       await openFilters(page);
       await expect(page.locator('.dn-condition-chip')).toHaveCount(1);
       if (item.active > 1) await expect(page.getByRole('button', {

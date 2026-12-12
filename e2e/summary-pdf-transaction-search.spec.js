@@ -28,7 +28,7 @@ test('Moments actions export a real multi-page PDF with original photos', async 
   const studio = page.locator('.dn-pdf-studio-page');
   await expect(studio).toBeVisible();
   await expect(studio.getByRole('img', { name: 'Rendered PDF page 1' })).toBeVisible();
-  const downloadButton = studio.getByRole('button', { name: 'Download customized PDF' });
+  const downloadButton = studio.getByRole('button', { name: 'Download PDF' });
   await expect(downloadButton).toBeEnabled();
   const promise = page.waitForEvent('download');
   await downloadButton.click();

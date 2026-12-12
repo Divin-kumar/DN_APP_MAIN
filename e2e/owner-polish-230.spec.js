@@ -38,7 +38,7 @@ test('PDF dark page theme reaches rendered pages and downloadable files for all 
   const errors=await seedGuest(page);
   await page.goto('/events/moment-one/pdf');
   const studio=page.locator('.dn-pdf-studio-page');
-  const download=studio.getByRole('button',{name:'Download customized PDF'});
+  const download=studio.getByRole('button',{name:'Download PDF'});
   await expect(download).toBeEnabled({timeout:20000});
   const records=await page.evaluate(()=>localStorage.getItem('dn_guest_eventGroups'));
   const pixel=()=>page.locator('.dn-pdf-preview-page img').first().evaluate(async img=>{

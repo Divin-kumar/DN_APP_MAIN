@@ -173,8 +173,8 @@ html[data-theme] .dn-moment-hero-swipe .event-moment-stat-line > .dn-moment-metr
 }
 
 /* DN 2.3 phone audit: all five destinations should be discoverable without
-   swiping through a clipped tab strip. Full names remain in the link's
-   accessible label and desktop text; shorter labels fit the small screen. */
+   swiping through a clipped tab strip. The visible text names each link
+   at both sizes, including the compact Finance and PDF labels. */
 html[data-theme] .dn-moment-nav .dn-moment-nav-short {display:none;}
 @media(max-width:580px) {
   html[data-theme] .event-workspace-nav.dn-moment-nav {

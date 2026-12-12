@@ -10,17 +10,24 @@ for (const [width, height] of [[320, 640], [390, 844], [430, 932]]) {
     test(`About keeps release controls visible and its guide calm at ${width}px ${theme}`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       const errors = await seedGuest(page, { theme });
+      const development = process.env.VITE_DEPLOY_ENV === 'Firebase development';
+      if (development) {
+        await page.route('**/dn-pending-release.json', route => route.fulfill({
+          json: { status: 'ready', production: { version }, commits: [] },
+        }));
+      }
       await page.goto('/settings/about');
       await expect(page.getByRole('heading', { name: 'About DN', exact: true })).toBeVisible();
       const root = page.locator('.dn-premium-about');
-      if (process.env.VITE_DEPLOY_ENV !== 'Firebase development') {
+      if (development) {
+        await expect(root.getByRole('region', { name: 'Pending production' })).toBeVisible();
+      } else {
         await expect(root.getByRole('region', { name: 'Pending production' })).toHaveCount(0);
       }
       await expect(root.locator('.about-summary-item')).toHaveCount(4);
       await expect(root.getByText('Build date', { exact: true })).toBeVisible();
       await expect(root.getByText('Environment', { exact: true })).toBeVisible();
       await expect(root.getByRole('button', { name: 'Refresh app' })).toBeVisible();
-      await expect(root.getByRole('heading', { name: 'What\'s New', exact: false })).toBeVisible();
       await expect(root.getByRole('heading', { name: 'Your Data', exact: true })).toBeVisible();
       await expect(root.locator('.about-guide-grid details')).toHaveCount(12);
       const history = root.locator('.dn-about-release-entry');
@@ -39,7 +46,9 @@ for (const [width, height] of [[320, 640], [390, 844], [430, 932]]) {
       await expect(installedEntry).toHaveCount(1);
       await expect(installedEntry.locator('.dn-about-release-status')).toHaveText('Installed');
       await expect(root.locator('.dn-about-release-status').filter({ hasText: /^Installed$/ })).toHaveCount(1);
-      await expect(root.getByRole('heading', { name: `What's New in ${installedVersion}` })).toBeVisible();
+      await expect(root.getByRole('heading', {
+        name: development ? 'Last production highlights' : `What's New in ${installedVersion}`, exact: true,
+      })).toBeVisible();
       // Release history must start with the installed build, not a stale fixed version.
       await expect(history.first()).toHaveAttribute('data-version', installedVersion.slice(1));
       await expect(history.last()).toHaveAttribute('data-version', '2.0.0');

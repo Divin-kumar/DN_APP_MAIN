@@ -1,5 +1,12 @@
 # DN — Change Log
 
+## CHG-20261212-640 | Match Moment, filter and PDF actions to their visible labels
+
+- **Observed.** A settled browser review of 14 screens at 320, 430 and 1280 CSS pixels in both themes found a phone link that displayed Finance and announced Transactions. The global ledger export, desktop Refine controls and PDF preview controls also had names that omitted their visible wording.
+- **Scope.** Moment links use the visible label at each width and include the Activity count when shown. Shared Refine and applied-filter controls start with their displayed labels. Export CSV describes the matching row count. The Pages disclosure reports its state and identifies its thumbnail panel. Zoom announces the current percentage and shows a reset icon when enlarged. Download PDF takes its name from the button text.
+- **Executed locally.** Browser tests at 320px and 1280px used the section links, toggled thumbnails by keyboard, reset the zoom and downloaded a PDF. Ledger tests verified the CSV bytes for one search result and the disabled export for zero results. The pre-change screen review found no page overflow at the six width and theme combinations.
+- **Compatibility and remaining checks.** The routes, filters, export generators and record formats are preserved. The Guest tour already demonstrates the same Moment sections and filtered CSV workflow, so its edition and records remain current. The historical-upgrade test uses the names from each version. The About tests exercise development release highlights with a local ledger fixture and check the published heading in the release configuration. Physical iPhone and VoiceOver acceptance is pending. The commit requests full verification and development Hosting readback.
+
 ## CHG-20261212-639 | Verify notification focus and hover with the browser clock
 
 - **Observed.** On d1a6b37, the signed-in Task test and both 320px layout cases passed in full verification run 48932005412. The notification timing test timed out before it could focus the View action. Development run 48932005460 verified the live build and the Tasks bookmark.

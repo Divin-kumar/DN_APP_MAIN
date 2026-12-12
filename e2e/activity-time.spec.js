@@ -60,7 +60,7 @@ for (const width of [320,390,1280]) {
     const titles=await page.locator('.event-activity-title-row strong').allTextContents();
     expect(titles.indexOf('Midnight chapter')).toBeLessThan(titles.indexOf('Evening chapter'));
     await page.screenshot({path:`.verification/activity-time-list-${width}.png`});
-    await page.getByRole('button',{name:/Filters and sort/}).click();
+    await page.getByRole('button',{name:/^Refine(?: \d|$)/}).click();
     await page.getByRole('button',{name:'Clear all',exact:true}).click();
     await page.getByRole('button',{name:'Add filter',exact:true}).click();
     await page.getByRole('combobox',{name:'Filter by',exact:true}).click();

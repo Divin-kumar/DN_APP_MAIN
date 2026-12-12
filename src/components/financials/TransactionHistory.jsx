@@ -128,7 +128,8 @@ export default function TransactionHistory({
           onToggleDirection={() => onFilters({ sort: `${sortField}-${sortDirection === 'asc' ? 'desc' : 'asc'}` })} />}
         canReset={canResetDefaults} onReset={resetAllFilters}
         trailingAction={totalCount > 0 ? <button className="dn-transactions-export" type="button" onClick={onExport}
-          disabled={!transactions.length || !onExport} aria-label={`Export ${transactions.length} filtered transactions as CSV`}
+          disabled={!transactions.length || !onExport}
+          aria-description={`${transactions.length} matching ${transactions.length === 1 ? 'transaction' : 'transactions'} in the current order.`}
           title="Export only matching transactions in their current order">
           <Download size={14} aria-hidden="true" /><span>Export CSV</span>
         </button> : null}

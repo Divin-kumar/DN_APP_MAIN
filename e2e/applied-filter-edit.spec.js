@@ -16,7 +16,7 @@ async function choice(page,name,value) {
   await page.getByRole('option',{name:value,exact:true}).click();
 }
 async function add(page,field,value) {
-  await page.getByRole('button',{name:/^Filters(?: and sort)?(?:,|$)/}).click();
+  await page.getByRole('button',{name:/^Refine(?: \d|$)/}).click();
   const clear=page.getByRole('button',{name:'Clear all',exact:true});if(await clear.count())await clear.click();
   await page.getByRole('button',{name:'Add filter',exact:true}).click();
   await choice(page,'Filter by',field);
@@ -94,7 +94,7 @@ test('side-by-side applied filters retain OR logic, share Code Lists changes and
     localStorage.setItem('dn_list_state_guest_conditions%3Aactivities',JSON.stringify({group,migrationVersion:1}));localStorage.setItem('dn_applied_or_seed','true');
   });
   await page.goto('/activities');const original=await records(page);const before=await saved(page,'activities');
-  await page.getByRole('button', { name: 'Show 1 more active filter', exact: true }).click();
+  await page.getByRole('button', { name: '+1, show 1 more active filter', exact: true }).click();
   const chips=page.locator('.dn-condition-chip');await expect(chips).toHaveCount(2);
   const boxes=await chips.evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height};}));
   // The rail centers chips of different heights on the same horizontal row.

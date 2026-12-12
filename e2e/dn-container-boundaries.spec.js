@@ -115,9 +115,9 @@ for (const theme of ['light', 'dark']) {
       element.getBoundingClientRect().height < 140)).toBe(true);
 
     await page.goto('/events/moment-one/pdf');
-    const toggle = page.getByRole('button', { name: 'Toggle PDF page thumbnails' });
+    const toggle = page.getByRole('button', { name: 'Pages', exact: true });
     await expect(toggle).toBeVisible({ timeout: 35000 });
-    if (await toggle.getAttribute('aria-pressed') !== 'true') await toggle.click();
+    if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click();
     const thumbnail = page.locator('.dn-pdf-page-thumbnails button').first();
     await expect(thumbnail).toBeVisible();
     await page.keyboard.press('Tab');

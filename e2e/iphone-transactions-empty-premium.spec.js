@@ -13,7 +13,7 @@ for (const [width, height] of [[320, 640], [390, 844], [430, 932]]) {
       const rows = page.locator('.dn-financial-workspace .dn-transactions-results .dn-transaction-card');
       await expect(rows).toHaveCount(4);
       const input = page.getByRole('searchbox', { name: 'Search transactions' });
-      const refine = page.getByRole('button', { name: /^Filters and sort/ });
+      const refine = page.getByRole('button', { name: /^Refine(?: \d|$)/ });
       await refine.click();
       const dialog = page.getByRole('dialog');
       await dialog.getByRole('button', { name: 'Sort by Amount', exact: true }).click();

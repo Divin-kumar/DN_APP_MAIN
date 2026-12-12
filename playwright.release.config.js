@@ -49,6 +49,7 @@ export default defineConfig({
     '**/form-glass.spec.js',
     '**/iphone-toast-feedback.spec.js',
     '**/mobile-audit-followup.spec.js',
+    '**/screen-action-labels.spec.js',
     '**/iphone-premium-bottom-dock.spec.js',
     '**/iphone-quick-create-touch-state.spec.js',
     '**/universal-create-desktop-keyboard-230.spec.js',

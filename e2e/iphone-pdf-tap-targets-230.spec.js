@@ -9,7 +9,7 @@ for (const [width, height, theme] of [[320, 640, 'dark'], [390, 844, 'light'], [
     const errors = await seedGuest(page, { theme });
     await page.goto('/events/moment-one/pdf');
     const studio = page.locator('.dn-pdf-studio-page');
-    await expect(studio.getByRole('button', { name: 'Download customized PDF' }))
+    await expect(studio.getByRole('button', { name: 'Download PDF' }))
       .toBeEnabled({ timeout: 30000 });
     const before = await page.evaluate(() => [
       localStorage.getItem('dn_guest_eventGroups'), localStorage.getItem('dn_guest_tasks'),
@@ -134,7 +134,7 @@ for (const [width, height, theme] of [[320, 740, 'dark'], [390, 844, 'light']]) 
     const errors = await seedGuest(page, { moments, incomes: [], expenses: [], theme });
     await page.goto('/events/moment-one/pdf');
     const studio = page.locator('.dn-pdf-studio-page');
-    const download = studio.getByRole('button', { name: 'Download customized PDF' });
+    const download = studio.getByRole('button', { name: 'Download PDF' });
     await expect(download).toBeEnabled({ timeout: 30000 });
     const original = await page.evaluate(() => localStorage.getItem('dn_guest_eventGroups'));
 
@@ -176,7 +176,7 @@ for (const [width, height, theme] of [[320, 740, 'dark'], [390, 844, 'light']]) 
     await expect(studio.getByRole('button', { name: 'Reset PDF preview zoom' }))
       .toHaveText('200%');
 
-    await studio.getByRole('button', { name: 'Toggle PDF page thumbnails' }).click();
+    await studio.getByRole('button', { name: 'Pages', exact: true }).click();
     await studio.getByRole('navigation', { name: 'PDF page thumbnails' })
       .getByRole('button', { name: 'Go to PDF page 3' }).click();
     await expect(studio.getByRole('img', { name: 'Rendered PDF page 3' })).toBeVisible();

@@ -151,7 +151,7 @@ test('Moment Transactions has five reachable tabs, matching totals, independent 
   const totals = page.getByRole('group', { name: 'Totals for this Moment' });
   await expect(totals).toContainText('₹1,000'); await expect(totals).toContainText('₹120'); await expect(totals).toContainText('₹880');
   await expect(page.getByRole('list', { name: 'Linked transactions' })).not.toContainText('Unrelated expense');
-  await page.getByRole('button', { name: /^Filters(?: and sort)?$/ }).click();
+  await page.getByRole('button', { name: /^Refine$/ }).click();
   await page.getByRole('button', { name: 'Add filter', exact: true }).click();
   await page.getByRole('combobox', { name: 'Filter by', exact: true }).click();
   await page.getByRole('option', { name: 'Type', exact: true }).click();
@@ -178,7 +178,7 @@ test('Moment Transactions has five reachable tabs, matching totals, independent 
   await expect(dialog).toHaveCount(0); await expect(page).toHaveURL(/\/events\/moment-one\/transactions$/);
   await expect(totals.locator('dd')).toHaveText(['₹0', '₹20', '-₹20']);
   await page.reload(); await expect(totals.locator('dd')).toHaveText(['₹0', '₹20', '-₹20']);
-  await page.getByRole('button', { name: /^Filters and sort/ }).click();
+  await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
   await page.getByRole('button', { name: 'Reset', exact: true }).click();
   // Reset changes the Refine draft; Show results commits it and clears search.
   await page.getByRole('button', { name: 'Show results', exact: true }).click();

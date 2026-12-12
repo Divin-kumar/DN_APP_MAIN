@@ -8,7 +8,7 @@ for (const [width, height, theme] of [[320, 740, 'dark'], [390, 844, 'light'], [
     const errors = await seedGuest(page, { theme });
     await page.goto('/events/moment-one/pdf');
     const studio = page.locator('.dn-pdf-studio-page');
-    const download = studio.getByRole('button', { name: 'Download customized PDF' });
+    const download = studio.getByRole('button', { name: 'Download PDF' });
     const rail = studio.locator('.dn-pdf-update-rail');
     const header = studio.locator('.dn-pdf-studio-preview-head small');
     await expect(download).toBeEnabled({ timeout: 30000 });

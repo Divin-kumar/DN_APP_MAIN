@@ -34,8 +34,8 @@ for (const { width, height, theme, edge } of [
     await page.goto(`/events/${encodeURIComponent(momentId)}/story`);
     const plus = page.getByRole('button', { name: 'Open quick create menu' });
     await expect(plus).toHaveCSS('position', 'fixed');
-    await page.locator('.dn-moment-nav').getByRole('link', { name: 'PDF Studio' }).tap();
-    await expect(page.getByRole('button', { name: 'Download customized PDF' })).toBeEnabled({ timeout: 35000 });
+    await page.locator('.dn-moment-nav').getByRole('link', { name: /^PDF(?: Studio)?$/ }).tap();
+    await expect(page.getByRole('button', { name: 'Download PDF' })).toBeEnabled({ timeout: 35000 });
     await expect(page.getByRole('banner').getByRole('button', { name: 'Open quick create menu' })).toBeVisible();
     const main = page.locator('main.dn-content');
     const createBounds = await plus.boundingBox();

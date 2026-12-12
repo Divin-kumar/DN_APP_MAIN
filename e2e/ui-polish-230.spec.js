@@ -105,7 +105,7 @@ for (const route of ['/events', '/activities', '/financials/transactions']) {
     const errors = await seedGuest(page);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(route);
-    const trigger = page.getByRole('button', { name: /^Filters and sort/ });
+    const trigger = page.getByRole('button', { name: /^Refine(?: \d|$)/ });
     await expect(trigger).toBeVisible();
     await trigger.click();
     const sheet = page.getByRole('dialog');

@@ -107,7 +107,7 @@ test('dedicated List defaults controls sorting and filter baselines without alte
   await page.getByRole('option', { name: 'Completed', exact: true }).click();
 
   await page.goto('/activities');
-  await page.getByRole('button', { name: /^Filters/ }).click();
+  await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
   await page.locator('.dn-refine-sheet').getByRole('button', { name: 'Reset', exact: true }).click();
   await expect(page.locator('.dn-refine-sheet').getByRole('button', { name: /Sort by Title/ })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Show results', exact: true }).click();
@@ -132,7 +132,7 @@ test('dedicated List defaults controls sorting and filter baselines without alte
   // Reset in Refine explicitly restores the newly cleared baseline.
   await page.goto('/activities');
   await expect(page.getByRole('group', { name: 'Open Book a lakeside stay', exact: true })).toHaveCount(0);
-  await page.getByRole('button', { name: /^Filters/ }).click();
+  await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
   await page.locator('.dn-refine-sheet').getByRole('button', { name: 'Reset', exact: true }).click();
   await page.locator('.dn-refine-sheet').getByRole('button', { name: 'Show results', exact: true }).click();
   await expect(page.getByRole('group', { name: 'Open Book a lakeside stay', exact: true })).toBeVisible();

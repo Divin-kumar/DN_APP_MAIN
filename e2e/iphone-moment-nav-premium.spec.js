@@ -15,8 +15,8 @@ for (const [width, height] of [[320, 640], [390, 844], [430, 932]]) {
       expect(await nav.locator('.dn-moment-nav-label').allTextContents())
         .toEqual(['Story', 'Activities', 'Transactions', 'Gallery', 'PDF Studio']);
       await expect(nav.locator('.dn-moment-nav-short:visible')).toHaveText(['Story', 'Activities', 'Finance', 'Gallery', 'PDF']);
-      for (const [index, label] of ['Story', 'Activities', 'Transactions', 'Gallery', 'PDF Studio'].entries()) {
-        await expect(items.nth(index)).toHaveAttribute('aria-label', label);
+      for (const [index, label] of ['Story', 'Activities', 'Finance', 'Gallery', 'PDF'].entries()) {
+        await expect(items.nth(index)).toHaveAccessibleName(label);
       }
       await expect(nav.locator('a[aria-current="page"]')).toHaveAttribute('href', '/events/moment-one/story');
       await expect(page.locator('.dn-moment-panel #dn-moment-panel-title')).toHaveText('Your Moment Story');

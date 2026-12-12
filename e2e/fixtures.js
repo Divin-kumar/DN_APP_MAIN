@@ -124,7 +124,7 @@ export async function accountScope(page, uid, moments) {
 
 // Exercise the replacement builder through the same existing Filters button.
 export async function setActivityStatusCondition(page, status) {
-  await page.getByRole('button', { name: /Filters and sort/ }).click();
+  await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
   await page.getByRole('button', { name: 'Clear all', exact: true }).click();
   await page.getByRole('button', { name: 'Add filter', exact: true }).click();
   await page.getByRole('combobox', { name: 'Filter by', exact: true }).click();

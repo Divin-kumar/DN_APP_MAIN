@@ -4,9 +4,9 @@ import { seedGuest } from './fixtures.js';
 // Synthetic touch Chromium only; native iPhone Safari is a separate QA gate.
 test.use({ hasTouch: true, isMobile: true });
 const routes = [
-  { route: '/events', trigger: /^Filters and sort/ },
-  { route: '/activities', trigger: /^Filters and sort/ },
-  { route: '/financials', trigger: /^Filters and sort/ },
+  { route: '/events', trigger: /^Refine(?: \d|$)/ },
+  { route: '/activities', trigger: /^Refine(?: \d|$)/ },
+  { route: '/financials', trigger: /^Refine(?: \d|$)/ },
   { route: '/tasks', trigger: /^Refine$/ },
 ];
 for (const width of [320, 390, 430]) {

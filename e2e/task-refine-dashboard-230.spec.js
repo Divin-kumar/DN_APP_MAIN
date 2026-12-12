@@ -191,7 +191,7 @@ for(const route of ['/events','/activities','/financials/transactions','/setting
         border:getComputedStyle(node).borderTopWidth}));
       expect(styles.border).toBe('0px');
     }else{
-      await page.getByRole('button',{name:/^Filters and sort/}).first().click();
+      await page.getByRole('button',{name:/^Refine(?: \d|$)/}).first().click();
       const dialog=page.getByRole('dialog');
       const styles=await dialog.locator('.dn-refine-sort-chips > button').first().evaluate(node=>({
         border:getComputedStyle(node).borderTopWidth,radius:getComputedStyle(node).borderTopLeftRadius,
@@ -240,7 +240,7 @@ test('filter long press visibly lifts and moves a rule without changing records'
   const errors = await seedGuest(page, { theme: 'dark' });
   await page.goto('/activities');
   const original = await page.evaluate(() => localStorage.getItem('dn_guest_eventGroups'));
-  await page.getByRole('button', { name: /^Filters and sort/ }).first().click();
+  await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).first().click();
   const sheet = page.getByRole('dialog', { name: 'Activity filters' });
   // Guest's current saved default conditions are not a fixed empty baseline.
   // Clear only the Refine draft, then create two deterministic sibling rules.

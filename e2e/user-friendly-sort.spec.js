@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { accountScope, fixtureMoments, seedGuest } from './fixtures.js';
 
 async function openSort(page, label) {
-  const trigger = page.getByRole('button', { name: /^Filters and sort(?:,|$)/ });
+  const trigger = page.getByRole('button', { name: /^Refine(?: \d|$)/ });
   if (await trigger.getAttribute('aria-expanded') !== 'true') await trigger.click();
   const sheet = page.getByRole('dialog');
   await expect(sheet.getByRole('group', { name: label })).toBeVisible();

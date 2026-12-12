@@ -47,7 +47,7 @@ for (const [route, label] of routes) {
       await page.setViewportSize({ width, height });
       const errors = await seedGuest(page);
       await page.goto(route);
-      const refine = page.getByRole('button', { name: /^Filters and sort/ }).first();
+      const refine = page.getByRole('button', { name: /^Refine(?: \d|$)/ }).first();
       await expect(refine).toBeVisible();
       await refine.click();
       const add = page.getByRole('button', { name: 'Add filter', exact: true }).first();
@@ -68,7 +68,7 @@ test('numeric range stays within a readable phone rule without horizontal page o
   await page.setViewportSize({ width: 320, height: 640 });
   const errors = await seedGuest(page);
   await page.goto('/financials/transactions');
-  await page.getByRole('button', { name: /^Filters and sort/ }).click();
+  await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
   await page.getByRole('button', { name: 'Add filter', exact: true }).click();
   const rule = page.locator('.dn-refine-sheet .dn-condition-rule').first();
   await rule.getByRole('combobox', { name: 'Filter by' }).click();
@@ -84,7 +84,7 @@ test('a narrow Refine rule shows both words and exposes the selection to assisti
   await page.setViewportSize({ width: 320, height: 640 });
   await seedGuest(page, { theme: 'dark' });
   await page.goto('/activities');
-  await page.getByRole('button', { name: /^Filters and sort/ }).click();
+  await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
   await page.getByRole('button', { name: 'Add filter', exact: true }).first().click();
   const rule = page.locator('.dn-refine-sheet .dn-condition-rule').last();
   const field = rule.getByRole('combobox', { name: 'Filter by' });

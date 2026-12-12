@@ -77,7 +77,7 @@ test('Filter release settles actual sibling order and removes the raised ghost',
   await page.setViewportSize({ width: 390, height: 844 });
   const errors = await seedGuest(page);
   await page.goto('/activities');
-  await page.getByRole('button', { name: /^Filters and sort/ }).first().click();
+  await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).first().click();
   const modal = page.getByRole('dialog', { name: 'Activity filters' });
   await modal.getByRole('button', { name: 'Clear all', exact: true }).click();
   await modal.getByRole('button', { name: 'Add filter', exact: true }).click();

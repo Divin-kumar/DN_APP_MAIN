@@ -149,10 +149,11 @@ test('shared Refine actions lead in one row before filters without moving search
   assert.equal(harness.find('dn-list-controls-action-line').children[1].props.className, 'dn-list-controls-reset-row');
   assert.equal(panel.contains(harness.get('search')), false);
   assert.equal(harness.find('dn-list-controls-trigger').props['aria-expanded'], true);
-  assert.equal(harness.find('dn-list-controls-trigger').props['aria-label'], 'Filters and sort, 1 active');
+  assert.equal(harness.find('dn-list-controls-trigger').props['aria-label'], 'Refine 1 active filter');
+  assert.equal(harness.find('dn-list-controls-trigger').props['aria-description'], 'Filters and sort');
   const triggerContent = harness.find('dn-list-controls-trigger').children;
   assert.equal(triggerContent.some((child) => child.props.children === 'Refine'), true,
-    'visual label says Refine while Filters and sort remains the accessible name');
+    'the accessible name starts with the visible Refine label');
   assert.equal(harness.find('dn-list-controls-context').props['aria-live'], 'polite');
 });
 

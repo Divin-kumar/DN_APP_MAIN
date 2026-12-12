@@ -114,7 +114,7 @@ for (const [width, height, theme] of [
 test('Per-list restore updates its summary and leaves other defaults and working choices intact', async ({ page }) => {
   const errors = await seedGuest(page);
   await page.goto('/activities');
-  await page.getByRole('button', { name: /^Filters and sort/ }).click();
+  await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
   const sheet = page.getByRole('dialog', { name: 'Activity filters' });
   await sheet.getByRole('group', { name: 'Sort activities' }).getByRole('button', { name: 'Sort by Priority', exact: true }).click();
   await sheet.getByRole('button', { name: 'Apply sort' }).click();
@@ -139,7 +139,7 @@ test('Per-list restore updates its summary and leaves other defaults and working
   await activity.getByRole('button', { name: 'Activities filters', exact: true }).click();
   await expect(editor.locator('.dn-condition-rule')).toHaveCount(2);
   await page.goto('/activities');
-  await page.getByRole('button', { name: /^Filters and sort/ }).click();
+  await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
   await expect(sheet.getByRole('group', { name: 'Sort activities' }).getByRole('button', { name: 'Sort by Priority, ascending' })).toHaveAttribute('aria-pressed', 'true');
   expect(await page.evaluate(() => ['dn_guest_eventGroups', 'dn_guest_incomes', 'dn_guest_expenses'].map(key => localStorage.getItem(key)))).toEqual(before);
   expect(errors).toEqual([]);

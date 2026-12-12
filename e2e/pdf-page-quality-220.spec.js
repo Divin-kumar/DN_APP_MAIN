@@ -8,7 +8,7 @@ test('experimental enhanced PDF uses larger real page JPEGs and preserves record
   await page.goto('/events/moment-one/pdf');
   const studio = page.locator('.dn-pdf-studio-page');
   const control = studio.getByRole('combobox', { name: 'PDF page image quality' });
-  const download = studio.getByRole('button', { name: 'Download customized PDF' });
+  const download = studio.getByRole('button', { name: 'Download PDF' });
   await expect(studio.getByRole('img', { name: 'Rendered PDF page 1' })).toBeVisible();
   await expect(control).toContainText('Standard');
   const unchanged = await page.evaluate(() => localStorage.getItem('dn_guest_eventGroups'));

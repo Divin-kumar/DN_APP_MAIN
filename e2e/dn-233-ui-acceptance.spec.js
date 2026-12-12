@@ -91,7 +91,7 @@ test('Dragging a filter creates a pointer-transparent visual outside its clipped
   await page.setViewportSize({ width: 390, height: 844 });
   const errors = await seedGuest(page);
   await page.goto('/activities');
-  await page.getByRole('button', { name: /^Filters and sort/ }).first().click();
+  await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).first().click();
   const dialog = page.getByRole('dialog', { name: 'Activity filters' });
   await dialog.getByRole('button', { name: 'Clear all', exact: true }).click();
   await dialog.getByRole('button', { name: 'Add filter' }).click();

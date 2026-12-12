@@ -75,7 +75,7 @@ for (const viewport of [{ width:390, height:844 }, { width:820, height:900 }, { 
     const columns = await page.locator('.event-activity-list').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length);
     expect(columns).toBe(viewport.width < 768 ? 1 : viewport.width < 1440 ? 2 : 3);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await page.getByRole('button', { name:/^Filters and sort/ }).click();
+    await page.getByRole('button', { name:/^Refine(?: \d|$)/ }).click();
     await page.getByRole('button', { name:'Clear all', exact:true }).click();
     await page.getByRole('button', { name:'Show results', exact:true }).click();
     await expect(page.getByRole('group', { name:'Open A cancelled plan', exact:true })).toBeAttached();

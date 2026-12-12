@@ -5,7 +5,7 @@ for(const width of [320,430]){
   await page.setViewportSize({width,height:900}); await seedGuest(page);
   for(const route of ['/events','/activities','/financials/transactions','/tasks']){
    await page.goto(route);
-   await page.getByRole('button',{name:route==='/tasks'?'Refine':/Filters and sort/,exact:route==='/tasks'}).click();
+   await page.getByRole('button',{name:route==='/tasks'?'Refine':/^Refine(?: \d|$)/,exact:route==='/tasks'}).click();
    const group=page.locator('.dn-refine-sort-chips');
    expect(await group.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(2);
    expect(await group.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);

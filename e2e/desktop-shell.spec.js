@@ -118,7 +118,7 @@ for (const theme of ['light','dark']) test(`desktop PDF scroll and transaction h
   await expect(card.locator('details')).toHaveAttribute('open','');
   await page.setViewportSize({width:1920,height:1080});
   await page.goto('/events/moment-one/pdf');
-  await expect(page.getByRole('button',{name:'Download customized PDF'})).toBeEnabled({timeout:30000});
+  await expect(page.getByRole('button',{name:'Download PDF'})).toBeEnabled({timeout:30000});
   const workspace = await page.locator('.dn-moment-workspace').boundingBox();
   expect(workspace.x).toBeLessThan(320);
   expect(workspace.width).toBeGreaterThan(1120);

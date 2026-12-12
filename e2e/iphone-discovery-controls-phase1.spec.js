@@ -15,7 +15,7 @@ for (const [width, height] of [[320,640],[390,844],[430,932]]) for (const theme 
     await page.goto(item.path);
     const root = page.locator('.dn-command-controls');
     const field = root.getByRole('searchbox', { name:item.search });
-    const filter = root.getByRole('button', { name:/Filters and sort/ });
+    const filter = root.getByRole('button', { name:/^Refine(?: \d|$)/ });
     await expect(field).toBeVisible();
     await expect(filter).toBeVisible();
     const measures = await root.evaluate((node) => {
@@ -81,7 +81,7 @@ for (const [width, height] of [[320,640],[390,844],[430,932]]) for (const theme 
     await expect(page.locator('.dn-header').getByRole('heading', { name: 'Transactions' })).toBeVisible();
     await expect(page.locator('.dn-transactions-page .transactions-heading')).toHaveCount(0);
     await expect(page.locator('.dn-transactions-page .dn-transaction-add, .dn-transactions-heading-description')).toHaveCount(0);
-    const refine = page.locator('.dn-command-controls').getByRole('button', { name:/Filters and sort/ });
+    const refine = page.locator('.dn-command-controls').getByRole('button', { name:/^Refine(?: \d|$)/ });
     await refine.click();
     await page.getByRole('button', { name:'Add filter', exact:true }).click();
     const rule = page.locator('.dn-refine-sheet .dn-condition-rule').last();
@@ -164,7 +164,7 @@ test('multiple applied filters can be cleared without resetting sort or touching
   const records = await page.evaluate(() => localStorage.getItem('dn_guest_eventGroups'));
   const trigger = page.locator('.dn-command-controls .dn-list-controls-trigger');
   await expect(trigger.locator('.dn-list-controls-badge')).toHaveText('2');
-  const clear = page.getByRole('button', { name: 'Clear all active filters' });
+  const clear = page.getByRole('button', { name: 'Clear filters', exact: true });
   await expect(clear).toBeVisible();
   const before = await page.locator('.dn-list-controls-summary').textContent();
   await clear.click();

@@ -40,8 +40,8 @@ for (const theme of ['light', 'dark']) {
     await expect(page.getByRole('dialog')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toHaveCount(0);
-    await page.locator('.dn-moment-nav').getByRole('link', { name: 'PDF Studio' }).click();
-    const download = page.getByRole('button', { name: 'Download customized PDF' });
+    await page.locator('.dn-moment-nav').getByRole('link', { name: /^PDF(?: Studio)?$/ }).click();
+    const download = page.getByRole('button', { name: 'Download PDF' });
     await expect(download).toHaveCount(1);
     await expect(download).toBeEnabled({ timeout: 25000 });
     await expect(download).toBeInViewport({ ratio: 1 });
@@ -72,7 +72,7 @@ for (const theme of ['light', 'dark']) {
     }
 
     await page.goto('/events/moment-one/pdf');
-    const tab = page.locator('.dn-moment-nav').getByRole('link', { name: 'PDF Studio' });
+    const tab = page.locator('.dn-moment-nav').getByRole('link', { name: /^PDF(?: Studio)?$/ });
     await expect(tab).toHaveAttribute('aria-current', 'page');
     await expectClear(tab);
 
@@ -113,7 +113,7 @@ test('PDF cover renders its edition once and keeps the running header on reading
     };
   });
   await page.goto('/events/moment-one/pdf');
-  const download = page.getByRole('button', { name: 'Download customized PDF' });
+  const download = page.getByRole('button', { name: 'Download PDF' });
   await expect(download).toBeEnabled({ timeout: 25000 });
   const pages = await page.evaluate(() => window.__dnPdfLabels);
   expect(pages).toContainEqual([23]);

@@ -14,7 +14,7 @@ const expenses = [
 ];
 const snapshot = (page) => page.evaluate(() => ['dn_guest_eventGroups', 'dn_guest_incomes', 'dn_guest_expenses'].map((key) => localStorage.getItem(key)));
 async function openFilters(page) {
-  const button = page.getByRole('button', { name: /^Filters and sort/ });
+  const button = page.getByRole('button', { name: /^Refine(?: \d|$)/ });
   if (await button.getAttribute('aria-expanded') !== 'true') await button.click();
 }
 async function select(page, name, value) {

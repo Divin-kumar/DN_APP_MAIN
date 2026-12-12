@@ -37,9 +37,9 @@ async function openDeepPdfVisit(page) {
   await page.addStyleTag({ content: 'main.dn-content { overflow-anchor: none; }' });
   const rail = page.locator('.dn-moment-nav');
   const story = rail.getByRole('link', { name: 'Story', exact: true });
-  const pdf = rail.getByRole('link', { name: 'PDF Studio', exact: true });
+  const pdf = rail.getByRole('link', { name: /^PDF(?: Studio)?$/, exact: true });
   const scroller = page.locator('main.dn-content');
-  const download = page.getByRole('button', { name: 'Download customized PDF' });
+  const download = page.getByRole('button', { name: 'Download PDF' });
   const scrollTop = () => scroller.evaluate((element) => element.scrollTop);
   await pdf.tap();
   await expect(download).toBeEnabled({ timeout: 45000 });
@@ -152,8 +152,8 @@ for (const { width, height, theme, reducedMotion } of [
       expect(storyPosition).toBeGreaterThan(1000);
       const pinnedRail = await railTop();
 
-      await active('PDF Studio').tap();
-      await expect(active('PDF Studio')).toHaveAttribute('aria-current', 'page');
+      await active('PDF').tap();
+      await expect(active('PDF')).toHaveAttribute('aria-current', 'page');
       await expect(page.getByRole('status', { name: 'Loading PDF Studio' })).toBeVisible();
       await expect.poll(async () => Math.abs(await railTop() - pinnedRail)).toBeLessThan(3);
       expect(await scroller.evaluate((element) => element.scrollTop)).toBeLessThan(350);
@@ -161,8 +161,8 @@ for (const { width, height, theme, reducedMotion } of [
 
       const preview = page.getByRole('region', { name: 'PDF page preview' });
       await expect(preview.getByText('Your memory book')).toBeInViewport();
-      await expect(page.getByRole('button', { name: 'Download customized PDF' })).toBeEnabled({ timeout: 45000 });
-      await expect(active('PDF Studio').locator('.dn-moment-nav-motion-underline')).toHaveCount(1);
+      await expect(page.getByRole('button', { name: 'Download PDF' })).toBeEnabled({ timeout: 45000 });
+      await expect(active('PDF').locator('.dn-moment-nav-motion-underline')).toHaveCount(1);
       await expect(workspace.locator('.dn-moment-panel')).toHaveCSS('animation-name',
         reducedMotion === 'reduce' ? 'none' : 'dn-motion-content-ready');
       const pdfPosition = await scroller.evaluate((element) => element.scrollTop);
@@ -172,7 +172,7 @@ for (const { width, height, theme, reducedMotion } of [
       await expect.poll(async () => Math.abs(await scroller.evaluate((element) => element.scrollTop) - storyPosition))
         .toBeLessThan(3);
       await page.goForward();
-      await expect(active('PDF Studio')).toHaveAttribute('aria-current', 'page');
+      await expect(active('PDF')).toHaveAttribute('aria-current', 'page');
       await expect(preview.getByText('Your memory book')).toBeInViewport();
       await expect.poll(async () => Math.abs(await scroller.evaluate((element) => element.scrollTop) - pdfPosition))
         .toBeLessThan(3);

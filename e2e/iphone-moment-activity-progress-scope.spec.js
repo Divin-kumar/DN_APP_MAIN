@@ -44,7 +44,7 @@ for (const [width, height] of [[320, 640], [390, 844], [430, 932]]) {
       await expect(bar).toHaveAttribute('aria-valuenow', '50');
 
       // Return to an unfiltered working list. Search is discovery-only.
-      await page.getByRole('button', { name: /Filters and sort/ }).click();
+      await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
       await page.getByRole('button', { name: 'Clear all', exact: true }).click();
       await page.getByRole('button', { name: 'Show results', exact: true }).click();
       await expect(cards).toHaveCount(3);

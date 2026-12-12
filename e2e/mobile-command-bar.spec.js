@@ -434,7 +434,7 @@ for (const [width, theme] of [[320,'light'],[390,'dark'],[430,'light']]) {
   expect(glass.right).toBeLessThanOrEqual(width+1);
   await dialog.getByRole('button',{name:'Close dialog'}).click();
   await expect(dialog).toHaveCount(0);
-  const refine=page.getByRole('button',{name:/^Filters and sort/}).first();
+  const refine=page.getByRole('button',{name:/^Refine(?: \d|$)/}).first();
   await refine.click();
   const filter=page.getByRole('dialog',{name:'Activity filters'});
   await expect(filter).toBeVisible();

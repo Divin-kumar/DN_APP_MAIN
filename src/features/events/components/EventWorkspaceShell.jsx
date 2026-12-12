@@ -557,15 +557,14 @@ export function EventWorkspaceContent() {
             key={section.label}
             to={section.path}
             className={`event-workspace-nav-item${activeSection.label === section.label ? ' is-active' : ''}`}
-            aria-label={section.label}
             aria-current={activeSection.label === section.label ? 'page' : undefined}
           >
             <section.icon size={16} aria-hidden="true" />
             <span className="dn-moment-nav-label">{section.label}</span>
-            <span className="dn-moment-nav-short" aria-hidden="true">
+            <span className="dn-moment-nav-short">
               {section.key === 'transactions' ? 'Finance' : section.key === 'pdf' ? 'PDF' : section.label}
             </span>
-            {section.label === 'Activities' && activities.length ? <small>{activities.length}</small> : null}
+            {section.key === 'activities' && activities.length ? <small> {activities.length}</small> : null}
             {activeSection.key === section.key ? <motion.span aria-hidden="true"
               className="dn-moment-nav-motion-underline" layoutId={`dn-moment-underline-${eventId}`}
               transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 460, damping: 37, mass: .75 }} /> : null}

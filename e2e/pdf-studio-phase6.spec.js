@@ -35,14 +35,14 @@ test('PDF Studio presents actual pages, requires refresh after customization and
   await expect(studio.getByRole('combobox', { name: 'PDF story format' })).toContainText('Journal');
   const pageImage = studio.getByRole('img', { name: 'Rendered PDF page 1' });
   await expect(pageImage).toBeVisible();
-  await expect(studio.getByRole('button', { name: 'Download customized PDF' })).toBeEnabled();
+  await expect(studio.getByRole('button', { name: 'Download PDF' })).toBeEnabled();
   const journalHash = await fingerprint(page);
 
   await choosePdfSetting(page, studio, 'PDF story format', 'Diary');
   await expect(studio.getByText('Settings changed. Update the preview to download.')).toBeVisible();
-  await expect(studio.getByRole('button', { name: 'Download customized PDF' })).toBeDisabled();
+  await expect(studio.getByRole('button', { name: 'Download PDF' })).toBeDisabled();
   await studio.getByRole('button', { name: 'Update preview' }).click();
-  await expect(studio.getByRole('button', { name: 'Download customized PDF' })).toBeEnabled({ timeout: 20000 });
+  await expect(studio.getByRole('button', { name: 'Download PDF' })).toBeEnabled({ timeout: 20000 });
   const diaryHash = await fingerprint(page);
   expect(diaryHash).not.toBe(journalHash);
 
@@ -52,13 +52,13 @@ test('PDF Studio presents actual pages, requires refresh after customization and
   await expect(studio.getByText('Completed tasks')).toBeVisible();
   await expect(studio.getByLabel('Cancelled tasks')).toHaveCount(0);
   await studio.getByRole('button', { name: 'Update preview' }).click();
-  await expect(studio.getByRole('button', { name: 'Download customized PDF' })).toBeEnabled({ timeout: 20000 });
+  await expect(studio.getByRole('button', { name: 'Download PDF' })).toBeEnabled({ timeout: 20000 });
   const taskHash = await fingerprint(page);
   expect(taskHash).not.toBe(diaryHash);
   expect(taskHash).not.toBe(journalHash);
 
   const promise = page.waitForEvent('download');
-  await studio.getByRole('button', { name: 'Download customized PDF' }).click();
+  await studio.getByRole('button', { name: 'Download PDF' }).click();
   const file = await readFile(await (await promise).path());
   const pdf = file.toString('latin1');
   expect(pdf.startsWith('%PDF-1.4')).toBe(true);
@@ -79,9 +79,9 @@ test('PDF Studio stays contained at 320px and page navigation remains keyboard a
   await expect(studio.getByRole('button', { name: 'Previous PDF page' })).toBeDisabled();
   await expect(studio.getByRole('combobox', { name: 'PDF page spacing' })).toBeVisible();
   await choosePdfSetting(page, studio, 'PDF page spacing', 'Compact');
-  await expect(studio.getByRole('button', { name: 'Download customized PDF' })).toBeDisabled();
+  await expect(studio.getByRole('button', { name: 'Download PDF' })).toBeDisabled();
   await studio.getByRole('button', { name: 'Update preview' }).click();
-  await expect(studio.getByRole('button', { name: 'Download customized PDF' })).toBeEnabled({ timeout: 20000 });
+  await expect(studio.getByRole('button', { name: 'Download PDF' })).toBeEnabled({ timeout: 20000 });
   expect(errors).toEqual([]);
 });
 
@@ -158,14 +158,14 @@ test('Journal keeps 1–5 photos together after the writing, with a cover photo 
 test('a Code List refresh preserves customized controls and the actual PDF preview', async ({ page }) => {
   const errors = await seedGuest(page);
   const studio = await openStudio(page);
-  await expect(studio.getByRole('button', { name: 'Download customized PDF' })).toBeEnabled();
+  await expect(studio.getByRole('button', { name: 'Download PDF' })).toBeEnabled();
   await choosePdfSetting(page, studio, 'PDF story format', 'Diary');
   await choosePdfSetting(page, studio, 'PDF page spacing', 'Compact');
   await studio.locator('.dn-pdf-content-options > summary').click();
   await studio.getByRole('checkbox', { name: /^Cover page/ }).uncheck();
   await studio.getByRole('checkbox', { name: /^Earlier reflections/ }).check();
   await studio.getByRole('button', { name: 'Update preview' }).click();
-  await expect(studio.getByRole('button', { name: 'Download customized PDF' })).toBeEnabled();
+  await expect(studio.getByRole('button', { name: 'Download PDF' })).toBeEnabled();
   const before = await fingerprint(page);
   const image = studio.getByRole('img', { name: 'Rendered PDF page 1' });
   const oldUrl = await image.getAttribute('src');
@@ -175,7 +175,7 @@ test('a Code List refresh preserves customized controls and the actual PDF previ
     app.setState({ adminValues: { ...values, eventTypes: [...values.eventTypes] } });
   });
   await expect(image).not.toHaveAttribute('src', oldUrl);
-  await expect(studio.getByRole('button', { name: 'Download customized PDF' })).toBeEnabled();
+  await expect(studio.getByRole('button', { name: 'Download PDF' })).toBeEnabled();
   await expect(studio.getByRole('combobox', { name: 'PDF story format' })).toContainText('Diary');
   await expect(studio.getByRole('combobox', { name: 'PDF page spacing' })).toContainText('Compact');
   await expect(studio.getByRole('checkbox', { name: /^Cover page/ })).not.toBeChecked();
@@ -186,7 +186,7 @@ test('a Code List refresh preserves customized controls and the actual PDF previ
   const previewBytes = await image.evaluate(async (element) =>
     Array.from(new Uint8Array(await (await fetch(element.src)).arrayBuffer())));
   const download = page.waitForEvent('download');
-  await studio.getByRole('button', { name: 'Download customized PDF' }).click();
+  await studio.getByRole('button', { name: 'Download PDF' }).click();
   const pdf = await readFile(await (await download).path());
   expect(pdf.includes(Buffer.from(previewBytes))).toBe(true);
   expect(errors).toEqual([]);

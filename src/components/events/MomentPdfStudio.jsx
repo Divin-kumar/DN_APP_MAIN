@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronLeft, ChevronRight, Download, RefreshCw, SlidersHorizontal,
   Maximize2, Images, ZoomIn, ZoomOut, X, RotateCcw, CheckCircle2,
@@ -57,6 +57,7 @@ export default function MomentPdfStudio({ event }) {
   const [pageIndex, setPageIndex] = useState(0);
   const [pageJump, setPageJump] = useState('1');
   const [thumbsOpen, setThumbsOpen] = useState(false);
+  const thumbnailBrowserId = useId();
   const [zoomIndex, setZoomIndex] = useState(0);
   const requestRef = useRef(0);
   const urlsRef = useRef([]);
@@ -191,6 +192,7 @@ export default function MomentPdfStudio({ event }) {
   };
 
   const zoom = zoomSteps[zoomIndex];
+  const zoomPercent = Math.round(zoom * 100);
   const goToPage = (index) => {
     const next = Math.max(0, Math.min((preview?.pageUrls.length || 1) - 1, index));
     setPageIndex(next);
@@ -296,7 +298,7 @@ export default function MomentPdfStudio({ event }) {
               onClick={() => jumpToSection(designSectionRef.current)}>Design</button>
           </div>
           <button type="button" className="primaryButton dn-pdf-download" disabled={!preview || dirty || busy}
-            onClick={download} aria-label="Download customized PDF">
+            onClick={download}>
             <Download size={16} aria-hidden="true" /> Download PDF
           </button>
         </div>
@@ -315,13 +317,14 @@ export default function MomentPdfStudio({ event }) {
         {preview ? <>
           <div className="dn-pdf-preview-tools">
             <button type="button" onClick={() => setThumbsOpen((current) => !current)}
-              aria-pressed={thumbsOpen} aria-label="Toggle PDF page thumbnails"
+              aria-expanded={thumbsOpen} aria-controls={thumbsOpen ? thumbnailBrowserId : undefined}
               title="Page thumbnails"><Images size={17} aria-hidden="true" /> Pages</button>
             <div className="dn-pdf-preview-zoom-controls" aria-label="PDF preview zoom">
               <button type="button" disabled={zoomIndex === 0} onClick={() => changeZoom(-1)} aria-label="Zoom out PDF preview">
                 <ZoomOut size={17} aria-hidden="true" /></button>
-              <button type="button" onClick={() => setZoomIndex(0)} aria-label="Reset PDF preview zoom">
-                {Math.round(zoom * 100)}%</button>
+              <button type="button" onClick={() => setZoomIndex(0)}
+                aria-label={`${zoomPercent}%, reset PDF preview zoom`} title="Reset zoom to 100%">
+                {zoomIndex > 0 ? <RotateCcw size={12} aria-hidden="true" /> : null}{zoomPercent}%</button>
               <button type="button" disabled={zoomIndex === zoomSteps.length - 1}
                 onClick={() => changeZoom(1)} aria-label="Zoom in PDF preview">
                 <ZoomIn size={17} aria-hidden="true" /></button>
@@ -336,7 +339,7 @@ export default function MomentPdfStudio({ event }) {
               <img src={preview.pageUrls[pageIndex]} alt={'Rendered PDF page ' + (pageIndex + 1)} />
             </div>
           </div>
-          {thumbsOpen ? <div className="dn-pdf-thumbnail-browser">
+          {thumbsOpen ? <div id={thumbnailBrowserId} className="dn-pdf-thumbnail-browser">
             <div className="dn-pdf-thumbnail-tools">
               <button type="button" onClick={() => goToPage(0)} disabled={pageIndex === 0}
                 aria-label="Go to first PDF page">First</button>

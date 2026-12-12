@@ -45,7 +45,7 @@ for(const [width,theme] of [[320,'dark'],[430,'dark'],[390,'light']]){
   const sections=page.getByRole('navigation',{name:'Code List sections'});
   await expect(sections.getByRole('link',{name:'Reminder Presets'})).toBeInViewport({ratio:1});
   await page.goto('/activities');
-  await page.getByRole('button',{name:/Filters and sort/}).click();
+  await page.getByRole('button',{name:/^Refine(?: \d|$)/}).click();
   const sort=page.locator('.dn-refine-sort-chips');
   await sort.getByRole('button',{name:'Sort by Status',exact:true}).click();
   const selected=sort.locator('button[aria-pressed="true"]');

@@ -9,7 +9,7 @@ test('Moments Refine draft discards sort/filter on Cancel and Escape', async ({ 
   const errors = await seedGuest(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/events');
-  const refine = page.getByRole('button', { name: /^Filters and sort/ });
+  const refine = page.getByRole('button', { name: /^Refine(?: \d|$)/ });
   await refine.click();
   const sheet = page.getByRole('dialog', { name: 'Moment filters' });
   await expect(sheet).toBeVisible();
@@ -41,7 +41,7 @@ test('Moments Refine applies draft sort only when Apply sort is pressed', async 
   await page.setViewportSize({ width: 320, height: 740 });
   await page.goto('/events');
   const priorRecords = await page.evaluate(() => localStorage.getItem('dn_guest_eventGroups'));
-  const refine = page.getByRole('button', { name: /^Filters and sort/ });
+  const refine = page.getByRole('button', { name: /^Refine(?: \d|$)/ });
   await refine.click();
   const sheet = page.getByRole('dialog', { name: 'Moment filters' });
   const chips = sheet.getByRole('group', { name: 'Sort moments' });
@@ -71,7 +71,7 @@ for (const list of sharedLists) {
     await page.goto(list.route);
     const recordSnapshot = await page.evaluate(() => ['dn_guest_eventGroups', 'dn_guest_incomes', 'dn_guest_expenses']
       .map((key) => localStorage.getItem(key)));
-    const trigger = page.getByRole('button', { name: /^Filters and sort/ });
+    const trigger = page.getByRole('button', { name: /^Refine(?: \d|$)/ });
     await expect(trigger).toBeVisible();
     await trigger.click();
     const sheet = page.getByRole('dialog', { name: list.title });

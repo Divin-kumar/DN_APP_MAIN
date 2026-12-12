@@ -71,7 +71,7 @@ try {
     if (route.endsWith('/pdf')) expect(openedStudioAssets).toHaveLength(0);
     await page.goto(route); await expect(page.locator('h1:visible,h2:visible').first()).toBeVisible();
     if (route.endsWith('/pdf')) {
-      await expect(page.getByRole('button', { name:'Download customized PDF' })).toBeEnabled({ timeout:20000 });
+      await expect(page.getByRole('button', { name:'Download PDF' })).toBeEnabled({ timeout:20000 });
       expect(openedStudioAssets.length).toBeGreaterThan(0);
     }
   }
@@ -88,9 +88,9 @@ try {
   expect(bytes.equals(original)).toBe(true);
   await page.keyboard.press('Escape');
   await page.getByRole('link', { name:'PDF Studio', exact:true }).click();
-  await expect(page.getByRole('button', { name:'Download customized PDF' })).toBeEnabled({ timeout:20000 });
+  await expect(page.getByRole('button', { name:'Download PDF' })).toBeEnabled({ timeout:20000 });
   const pdfDownload = page.waitForEvent('download');
-  await page.getByRole('button', { name:'Download customized PDF' }).click();
+  await page.getByRole('button', { name:'Download PDF' }).click();
   const pdf = await readFile(await (await pdfDownload).path());
   expect(pdf.subarray(0,8).toString()).toBe('%PDF-1.4');
   await page.screenshot({ path:resolve(output, 'offline-pdf-390.png') });

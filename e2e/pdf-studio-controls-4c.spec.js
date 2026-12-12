@@ -9,7 +9,7 @@ for (const [width, height, theme] of [[320, 740, 'light'], [390, 844, 'dark']]) 
     const errors = await seedGuest(page, { theme });
     await page.goto('/events/moment-one/pdf');
     const studio = page.locator('.dn-pdf-studio-page');
-    const download = studio.getByRole('button', { name: 'Download customized PDF' });
+    const download = studio.getByRole('button', { name: 'Download PDF' });
     await expect(download).toBeEnabled({ timeout: 30000 });
     const source = await page.evaluate(() => localStorage.getItem('dn_guest_eventGroups'));
     const fingerprint = () => page.evaluate(async () => {

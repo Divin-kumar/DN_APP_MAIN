@@ -1,3 +1,5 @@
+**Moment navigation, filters and downloads (12 December 2026, development).** On a phone, use Finance or PDF inside a Moment. On a wider screen, use Transactions or PDF Studio. In the ledger, Refine opens the filters and Export CSV saves just the matching rows. Screen readers announce how many rows will be exported. In PDF Studio, Pages opens the thumbnails. After zooming in, tap the percentage beside the reset icon to return to 100%.
+
 **Transaction saves (3 December 2026, development).** When you add or edit a transaction in the ledger, the saved row gets a brief outline if its title is in view. Your filters and place in the list stay put. With Reduce Motion on, the outline stays still.
 
 **Mobile readability (12 December 2026, development).** Supporting text and form labels use clearer colors in both themes. The theme and profile buttons are easier to tap. On narrow phones, Transaction Type and Category stay lined up even when a label takes two lines. Device testing remains pending.

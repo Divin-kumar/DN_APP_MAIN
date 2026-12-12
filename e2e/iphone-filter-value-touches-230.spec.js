@@ -27,7 +27,7 @@ for (const [width, height] of [[320, 640], [390, 844], [430, 932], [844, 390]]) 
       }));
     });
     await page.reload();
-    await page.getByRole('button', { name: /^Filters and sort/ }).tap();
+    await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).tap();
     const sheet = page.getByRole('dialog', { name: 'Transaction filters' });
     const before = await page.evaluate(() => ({
       records: ['dn_guest_eventGroups', 'dn_guest_incomes', 'dn_guest_expenses']

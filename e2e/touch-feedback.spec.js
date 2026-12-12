@@ -48,7 +48,7 @@ test.describe('touch feedback', () => {
       await expect.poll(() => restingStyle(profile)).toEqual(closedProfile);
 
       await page.goto('/activities');
-      const refine = page.getByRole('button', { name: /^Filters and sort/ });
+      const refine = page.getByRole('button', { name: /^Refine(?: \d|$)/ });
       const sheet = page.getByRole('dialog', { name: 'Activity filters' });
       await expect(refine).toBeVisible();
       const closedRefine = await restingStyle(refine);

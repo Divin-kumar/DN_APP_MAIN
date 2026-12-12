@@ -130,9 +130,9 @@ html[data-theme] .dn-pdf-preview-tools button,html[data-theme] .dn-pdf-fullscree
   font-size:.74rem;font-weight:680;cursor:pointer;
 }
 html[data-theme] .dn-pdf-preview-tools button:disabled {opacity:.45;cursor:default;}
-html[data-theme] .dn-pdf-preview-tools button[aria-pressed="true"] {border-color:var(--color-primary);color:var(--color-primary);}
+html[data-theme] .dn-pdf-preview-tools button[aria-expanded="true"] {border-color:var(--color-primary);color:var(--color-primary);}
 html[data-theme] .dn-pdf-preview-zoom-controls {display:flex;align-items:center;gap:4px;}
-html[data-theme] .dn-pdf-preview-zoom-controls button:nth-child(2) {min-width:56px;}
+html[data-theme] .dn-pdf-preview-zoom-controls button:nth-child(2) {min-width:56px;gap:3px;}
 html[data-theme] .dn-pdf-preview-viewport {
   --dn-pdf-rail-clearance:calc(76px + var(--space-xs));
   --dn-pdf-preview-max-height:min(75dvh,920px);
@@ -670,7 +670,7 @@ html[data-theme] .dn-pdf-page-announcement {
   clip-path:inset(50%);white-space:nowrap;
 }
 
-html[data-theme] .dn-pdf-preview-tools button[aria-pressed="true"] {
+html[data-theme] .dn-pdf-preview-tools button[aria-expanded="true"] {
   border-color: var(--action-border);
   color: var(--action-ink);
   background: var(--action-fill);

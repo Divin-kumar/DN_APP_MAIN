@@ -87,7 +87,7 @@ test('completed Activities require reopening before Edit, and a stale editor can
 
 test('detail swipes follow the Activities sort order across reused child IDs, with short/vertical gestures ignored', async ({ page }) => {
   await seedGuest(page); await page.goto('/activities');
-  await page.getByRole('button', { name: /Filters and sort/ }).click();
+  await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
   await page.getByRole('button', { name: 'Sort by Title', exact: true }).click();
   await page.getByRole('button', { name: 'Apply sort', exact: true }).click();
   const titles = await page.locator('.event-activity-title-row > strong').allTextContents();
@@ -166,8 +166,8 @@ test('Story keeps full writing, original previews and Dashboard access to the sa
   await page.getByRole('button', { name:`PDF Studio for ${moments[0].name}`, exact:true }).click();
   const studio = page.getByRole('region', { name:'PDF Studio', exact:true });
   await expect(studio.getByRole('img', { name:'Rendered PDF page 1' })).toBeVisible();
-  await expect(studio.getByRole('button', { name:'Download customized PDF' })).toBeEnabled();
-  const downloaded = page.waitForEvent('download'); await studio.getByRole('button', { name: 'Download customized PDF' }).click();
+  await expect(studio.getByRole('button', { name:'Download PDF' })).toBeEnabled();
+  const downloaded = page.waitForEvent('download'); await studio.getByRole('button', { name: 'Download PDF' }).click();
   const pdfDownload = await downloaded;
   expect(pdfDownload.suggestedFilename()).toMatch(/-summary\.pdf$/i);
   const bytes = await readFile(await pdfDownload.path());

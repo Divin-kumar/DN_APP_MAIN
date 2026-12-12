@@ -51,7 +51,7 @@ for (const [width, height] of [[320, 640], [390, 844], [430, 932]]) {
     expect(geometry.listBottom).toBeLessThanOrEqual(geometry.dockTop - 4);
     expect(geometry.documentWidth).toBeLessThanOrEqual(width + 1);
 
-    const refine = page.getByRole('button', { name: /^Filters and sort/ });
+    const refine = page.getByRole('button', { name: /^Refine(?: \d|$)/ });
     await refine.click();
     const sheet = page.locator('.dn-refine-sheet');
     const sort = sheet.locator('.dn-refine-sort-chips');

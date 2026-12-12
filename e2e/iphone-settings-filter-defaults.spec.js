@@ -24,14 +24,14 @@ for (const config of lists) {
       await expect(settingsOrder.getByRole('button', { name: 'Sort by ' + config.option + ', descending' })).toBeVisible();
 
       await page.goto(config.path);
-      await page.getByRole('button', { name: /^Filters and sort/ }).click();
+      await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
       let sheet = page.getByRole('dialog');
       const chips = sheet.getByRole('group', { name: config.sort });
       await expect(chips.getByRole('button', { name: new RegExp('^Sort by ' + config.option + ', descending') })).toBeVisible();
       await chips.getByRole('button', { name: new RegExp('^Sort by ' + config.option + ', descending') }).click();
       await expect(chips.getByRole('button', { name: new RegExp('^Sort by ' + config.option + ', ascending') })).toBeVisible();
       await sheet.getByRole('button', { name: 'Apply sort' }).click();
-      await page.getByRole('button', { name: /^Filters and sort/ }).click();
+      await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
       sheet = page.getByRole('dialog');
       await sheet.getByRole('button', { name: 'Reset', exact: true }).click();
       await expect(chips.getByRole('button', { name: new RegExp('^Sort by ' + config.option + ', descending') })).toBeVisible();
@@ -64,14 +64,14 @@ test('Activity filter baseline Reset stages conditions until Show results', asyn
   await page.goto('/activities');
   const cards = page.locator('.dn-v2-activity-card');
   await expect(cards).toHaveCount(1);
-  await page.getByRole('button', { name: /^Filters and sort/ }).click();
+  await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
   let sheet = page.getByRole('dialog', { name: 'Activity filters' });
   await sheet.getByRole('button', { name: 'Clear all' }).click();
   await expect(sheet.getByRole('status')).toContainText('4 matching activities');
   await expect(cards).toHaveCount(1); // Draft only.
   await sheet.getByRole('button', { name: 'Show results' }).click();
   await expect(cards).toHaveCount(4);
-  await page.getByRole('button', { name: /^Filters and sort/ }).click();
+  await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
   sheet = page.getByRole('dialog', { name: 'Activity filters' });
   await sheet.getByRole('button', { name: 'Reset', exact: true }).click();
   await expect(sheet.getByRole('status')).toContainText('1 matching activities');

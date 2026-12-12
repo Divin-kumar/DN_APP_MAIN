@@ -18,7 +18,7 @@ for (const [width, height] of [[320, 640], [390, 844], [430, 932]]) {
         await expect(records).toHaveCount(section.count);
         const before = await page.evaluate(() => ['dn_guest_eventGroups', 'dn_guest_incomes', 'dn_guest_expenses']
           .map((key) => localStorage.getItem(key)));
-        const refine = page.getByRole('button', { name: /^Filters and sort/ });
+        const refine = page.getByRole('button', { name: /^Refine(?: \d|$)/ });
         {
           const search = page.getByRole('searchbox', { name: section.input });
           await search.fill('no-match-search-only');

@@ -89,7 +89,7 @@ for (const [width, height, theme] of [[320, 740, 'dark'], [390, 844, 'light']]) 
     await page.setViewportSize({ width, height });
     await page.goto('/events/moment-one/pdf');
     const studio = page.locator('.dn-pdf-studio-page');
-    const download = studio.getByRole('button', { name: 'Download customized PDF' });
+    const download = studio.getByRole('button', { name: 'Download PDF' });
     await expect(download).toBeEnabled({ timeout: 30000 });
     const before = await page.evaluate(() => localStorage.getItem('dn_guest_eventGroups'));
     const activityLayout = studio.getByRole('radiogroup', { name: 'Activity page layout' });
@@ -122,7 +122,7 @@ for (const [width, height, theme] of [[320, 740, 'dark'], [390, 844, 'light']]) 
     await studio.getByRole('button', { name: 'Go to PDF page' }).click();
     await expect(studio.getByRole('img', { name: 'Rendered PDF page ' + count })).toBeVisible();
     await expect(jump).toHaveValue(String(count));
-    await studio.getByRole('button', { name: 'Toggle PDF page thumbnails' }).click();
+    await studio.getByRole('button', { name: 'Pages', exact: true }).click();
     const thumbnails = studio.getByRole('navigation', { name: 'PDF page thumbnails' });
     await expect(thumbnails.getByRole('button', { name: 'Go to PDF page ' + count })).toHaveAttribute('aria-current', 'page');
     await studio.getByRole('button', { name: 'Go to first PDF page' }).click();

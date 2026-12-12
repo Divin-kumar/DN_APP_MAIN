@@ -21,13 +21,13 @@ test('PDF Studio keeps style separate from format and blocks stale exports', asy
   const unchangedRecords = await page.evaluate(() => localStorage.getItem('dn_guest_eventGroups'));
   await studio.getByRole('button', { name: 'PDF design Heritage' }).click();
   await expect(studio.getByRole('combobox', { name: 'PDF story format' })).toContainText('Journal');
-  await expect(studio.getByRole('button', { name: 'Download customized PDF' })).toBeDisabled();
+  await expect(studio.getByRole('button', { name: 'Download PDF' })).toBeDisabled();
   await studio.getByRole('button', { name: 'Update preview' }).click();
-  await expect(studio.getByRole('button', { name: 'Download customized PDF' })).toBeEnabled({ timeout: 20000 });
+  await expect(studio.getByRole('button', { name: 'Download PDF' })).toBeEnabled({ timeout: 20000 });
   await expect(studio.getByRole('button', { name: 'PDF design Heritage' })).toHaveAttribute('aria-pressed', 'true');
   const heritagePage = await hashPage();
   expect(heritagePage).not.toBe(baselinePage);
-  await studio.getByRole('button', { name: 'Toggle PDF page thumbnails' }).click();
+  await studio.getByRole('button', { name: 'Pages', exact: true }).click();
   await expect(studio.getByRole('navigation', { name: 'PDF page thumbnails' })).toBeVisible();
   await studio.getByRole('button', { name: 'Zoom in PDF preview' }).click();
   await expect(studio.getByRole('button', { name: 'Reset PDF preview zoom' })).toContainText('125%');
@@ -41,7 +41,7 @@ test('PDF Studio keeps style separate from format and blocks stale exports', asy
   await studio.getByRole('button', { name: 'PDF design Minimal' }).click();
   await studio.getByRole('button', { name: 'Use saved default' }).click();
   await expect(studio.getByRole('button', { name: 'PDF design Editorial' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(studio.getByRole('button', { name: 'Download customized PDF' })).toBeDisabled();
+  await expect(studio.getByRole('button', { name: 'Download PDF' })).toBeDisabled();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
   expect(overflow).toBe(false);
   expect(await page.evaluate(() => localStorage.getItem('dn_guest_eventGroups'))).toBe(unchangedRecords);

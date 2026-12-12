@@ -1,5 +1,11 @@
 # DN — MASTER SOURCE OF TRUTH
 
+## Phase 4 screen controls (12 December 2026, development)
+
+Moment section links take their accessible names from the labels visible at the current width. At 580px and below these include Finance and PDF. Wider layouts show Transactions and PDF Studio. The Activities link includes the count when the badge is visible. Shared list controls announce Refine and the active filter count. Applied filter controls use the displayed +N, Less and Clear filters wording. Export CSV describes the matching count and downloads those transactions in their current order.
+
+PDF Studio names the download and thumbnail controls Download PDF and Pages. Pages exposes its expanded state and identifies the open thumbnail panel. The zoom percentage names the reset action. Above 100%, a reset icon appears beside the percentage. See CHG-20261212-640.
+
 ## Mobile readability and touch targets (10 December 2026, development)
 
 Phase 3 improves secondary copy in selected mobile lists and settings, common record form labels and placeholders, and keyboard focus colors. Header theme and profile controls target at least 44 by 44 CSS pixels. Existing semantic status colors, date/time geometry, compact filters, photo and PDF presentation, desktop layout and stored data are preserved. The release-information tests check the three v2.3.15 highlights. On mobile Transaction forms, paired controls start below the taller label, so Type and Category stay aligned when a label wraps. See CHG-20261210-637 and CHG-20261212-638 for browser coverage. Native-device acceptance is pending.

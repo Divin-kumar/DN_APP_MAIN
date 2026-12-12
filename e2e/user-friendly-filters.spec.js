@@ -57,7 +57,7 @@ for (const width of [320, 390]) {
     for (const consumer of consumers) {
       await test.step(consumer.route, async () => {
         await page.goto(consumer.route);
-        await page.getByRole('button', { name: /^Filters(?: and sort)?(?:,|$)/ }).click();
+        await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
         const clear = page.getByRole('button', { name: 'Clear all', exact: true });
         if (await clear.count()) await clear.click();
         await page.getByRole('button', { name: 'Add filter', exact: true }).first().click();
@@ -110,7 +110,7 @@ for (const width of [320, 390]) {
 test('friendly status and transaction type choices use readable labels while storing the existing values', async ({ page }) => {
   await seedGuest(page);
   await page.goto('/activities');
-  await page.getByRole('button', { name: /^Filters/ }).click();
+  await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
   await page.getByRole('button', { name: 'Clear all', exact: true }).click();
   await page.getByRole('button', { name: 'Add filter', exact: true }).click();
   await select(page, 'Filter by', 'Status');
@@ -122,7 +122,7 @@ test('friendly status and transaction type choices use readable labels while sto
   expect(storedStatus).toBe('in-progress');
 
   await page.goto('/financials');
-  await page.getByRole('button', { name: /^Filters/ }).click();
+  await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
   await page.getByRole('button', { name: 'Add filter', exact: true }).click();
   await select(page, 'Filter by', 'Type');
   await select(page, 'Value for Type', 'Expense');
@@ -156,7 +156,7 @@ for (const inputMode of ['mouse', 'touch']) {
       for (const consumer of consumers) {
         await test.step(consumer.route, async () => {
           await page.goto(consumer.route);
-          await press(page.getByRole('button', { name: /^Filters(?: and sort)?(?:,|$)/ }));
+          await press(page.getByRole('button', { name: /^Refine(?: \d|$)/ }));
           await noTextFocus(page);
           const clear = page.getByRole('button', { name: 'Clear all', exact: true });
           if (await clear.count()) await press(clear);
@@ -189,7 +189,7 @@ for (const inputMode of ['mouse', 'touch']) {
       }
 
       await page.goto('/activities');
-      await press(page.getByRole('button', { name: /^Filters/ }));
+      await press(page.getByRole('button', { name: /^Refine(?: \d|$)/ }));
       await press(page.getByRole('button', { name: 'Clear all', exact: true }));
       await press(page.getByRole('button', { name: 'Add filter', exact: true }));
       const field = page.getByRole('combobox', { name: 'Filter by', exact: true });
@@ -225,7 +225,7 @@ for (const inputMode of ['mouse', 'touch']) {
 test('many phone filters stay inside a scrollable bottom sheet with its final actions reachable', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await seedGuest(page); await page.goto('/financials');
-  await page.getByRole('button', { name: /^Filters/ }).click();
+  await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
   const add = page.getByRole('button', { name: 'Add filter', exact: true });
   for (let index = 0; index < 12; index += 1) await add.click();
   const panel = page.locator('.dn-refine-sheet');
@@ -243,7 +243,7 @@ for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 740 });
     const errors = await seedGuest(page);
     await page.goto('/financials');
-    await page.getByRole('button', { name: /^Filters/ }).click();
+    await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
     for (let index = 0; index < 6; index += 1) await page.getByRole('button', { name: 'Add filter', exact: true }).click();
     const stack = page.locator('.dn-condition-children').first();
     await expect(page.locator('.dn-condition-rule')).toHaveCount(6);

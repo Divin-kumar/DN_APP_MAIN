@@ -105,7 +105,7 @@ async function auditRoutes(page, testInfo, { width, theme }) {
       }
       if (step === '17-pdf-studio') {
         await expect(page.locator('.dn-pdf-studio-page')).toBeVisible({ timeout: 20000 });
-        await expect(page.getByRole('button', { name: 'Download customized PDF' })).toBeEnabled({ timeout: 35000 });
+        await expect(page.getByRole('button', { name: 'Download PDF' })).toBeEnabled({ timeout: 35000 });
       }
       if (step === '12a-settings-appearance') {
         await expect(page.getByRole('group', { name: 'Color theme' })).toBeVisible();

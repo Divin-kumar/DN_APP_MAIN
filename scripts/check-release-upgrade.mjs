@@ -87,7 +87,7 @@ try {
       await page.screenshot({ path:resolve(output, mode + '-about.png') });
       expect(await snapshot(page)).toEqual(before);
       await page.goto('/events');
-      await page.getByRole('button', { name:/^Filters/ }).click();
+      await page.getByRole('button', { name:/^Refine(?: \d|$)/ }).click();
       // The upgraded premium Moments search has a new accessible name;
       // the user's persisted query must remain unchanged after the update.
       await expect(page.getByRole('searchbox', { name:'Search moments', exact:true })).toHaveValue('Ooty');

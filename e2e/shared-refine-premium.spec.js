@@ -13,7 +13,7 @@ for (const [route, label] of [
       await page.setViewportSize({ width, height });
       const errors = await seedGuest(page);
       await page.goto(route);
-      const trigger = page.getByRole('button', { name: /^Filters and sort/ }).first();
+      const trigger = page.getByRole('button', { name: /^Refine(?: \d|$)/ }).first();
       await expect(trigger).toBeVisible();
       await trigger.click();
       const sheet = page.getByRole('dialog', { name: label });
@@ -63,7 +63,7 @@ test('selected chip does not create overlapping controls in the Refine footer', 
   await page.setViewportSize({ width: 390, height: 844 });
   const errors = await seedGuest(page);
   await page.goto('/events');
-  await page.getByRole('button', { name: /^Filters and sort/ }).click();
+  await page.getByRole('button', { name: /^Refine(?: \d|$)/ }).click();
   const sheet = page.getByRole('dialog', { name: 'Moment filters' });
   const sort = sheet.locator('.dn-refine-sort-chips');
   const before = await sort.boundingBox();

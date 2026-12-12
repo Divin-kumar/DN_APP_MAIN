@@ -20,12 +20,12 @@ test('searchable PDF retains preview pixels and exports real ToUnicode writing w
   await expect(option).not.toBeChecked();
   await option.check();
   await expect(studio.getByText('Settings changed. Update the preview to download.')).toBeVisible();
-  await expect(studio.getByRole('button', { name: 'Download customized PDF' })).toBeDisabled();
+  await expect(studio.getByRole('button', { name: 'Download PDF' })).toBeDisabled();
   await studio.getByRole('button', { name: 'Update preview' }).click();
-  await expect(studio.getByRole('button', { name: 'Download customized PDF' })).toBeEnabled({ timeout: 25000 });
+  await expect(studio.getByRole('button', { name: 'Download PDF' })).toBeEnabled({ timeout: 25000 });
   expect(await fingerprint()).toBe(before);
   const done = page.waitForEvent('download');
-  await studio.getByRole('button', { name: 'Download customized PDF' }).click();
+  await studio.getByRole('button', { name: 'Download PDF' }).click();
   const file = await readFile(await (await done).path());
   const pdf = file.toString('latin1');
   expect(pdf).toContain('/ToUnicode');
@@ -35,10 +35,10 @@ test('searchable PDF retains preview pixels and exports real ToUnicode writing w
   expect(await page.evaluate(() => localStorage.getItem('dn_guest_eventGroups'))).toBe(recordsBefore);
   await option.uncheck();
   await studio.getByRole('button', { name: 'Update preview' }).click();
-  await expect(studio.getByRole('button', { name: 'Download customized PDF' })).toBeEnabled({ timeout: 25000 });
+  await expect(studio.getByRole('button', { name: 'Download PDF' })).toBeEnabled({ timeout: 25000 });
   expect(await fingerprint()).toBe(before);
   const legacyDownload = page.waitForEvent('download');
-  await studio.getByRole('button', { name: 'Download customized PDF' }).click();
+  await studio.getByRole('button', { name: 'Download PDF' }).click();
   const standard = (await readFile(await (await legacyDownload).path())).toString('latin1');
   expect(standard).not.toContain('/ToUnicode');
   expect(await page.evaluate(() => localStorage.getItem('dn_guest_eventGroups'))).toBe(recordsBefore);

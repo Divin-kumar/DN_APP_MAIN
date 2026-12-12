@@ -44,7 +44,7 @@ for (const [width, theme] of [[320, 'light'], [390, 'dark'], [768, 'light'], [12
       if (label === 'PDF Studio') {
         const studio = page.getByRole('region', { name:'PDF Studio', exact:true });
         await expect(studio.getByRole('img', { name:'Rendered PDF page 1' })).toBeVisible();
-        await expect(studio.getByRole('button', { name:'Download customized PDF' })).toBeEnabled();
+        await expect(studio.getByRole('button', { name:'Download PDF' })).toBeEnabled();
         const preview = await studio.locator('.dn-pdf-preview-page').boundingBox();
         expect(preview.width).toBeGreaterThanOrEqual(190);
       }
