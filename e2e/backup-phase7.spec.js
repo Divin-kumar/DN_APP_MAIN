@@ -110,11 +110,20 @@ test('backup reading can be cancelled before confirmation or persistence and the
 });
 
 test('new Guest backup guidance is versioned and older edited tours wait for explicit refresh', { tag: '@guest-mobile' }, async ({ page }) => {
-  test.setTimeout(60000);
+  test.setTimeout(90000);
+  const photoWarnings = [];
+  page.on('console', (message) => {
+    if (message.type() === 'warning' && message.text().includes('Guest tour illustrations')) photoWarnings.push(message.text());
+  });
+  const waitForPhotos = async () => {
+    await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('dn_dev_fixture_data') || 'null')?.imagesReady), { timeout: 30000 }).toBe(true)
+      .catch((error) => { throw new Error('Guest photo preparation did not finish. Browser warnings: ' + photoWarnings.join('; '), { cause: error }); });
+  };
   await page.goto('/login');
   await page.getByRole('button', { name: 'Continue as Guest' }).click();
+  await expect(page.locator('.dashboard-greeting')).toContainText('Viewing sample data');
+  await waitForPhotos();
   await page.goto('/settings');
-  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('dn_dev_fixture_data') || 'null')?.imagesReady), { timeout: 20000 }).toBe(true);
   const panel = page.getByRole('region', { name: 'Explore DN guest demo' });
   await panel.getByRole('button', { name: 'Use my Guest data' }).click();
   await expect(panel.getByRole('button', { name: 'Explore demo', exact: true })).toBeVisible();
@@ -160,7 +169,7 @@ test('new Guest backup guidance is versioned and older edited tours wait for exp
   await expect(panel.getByRole('status')).toContainText('Preparing sample records and images');
   await expect.poll(() => page.evaluate(() => typeof window.__releaseDemoImage)).toBe('function');
   await page.evaluate(() => window.__releaseDemoImage());
-  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('dn_dev_fixture_data')).imagesReady), { timeout: 20000 }).toBe(true);
+  await waitForPhotos();
   const current = await page.evaluate(() => JSON.parse(localStorage.getItem('dn_dev_fixture_data')));
   expect(current.events[0].notes).toContain('We took the road into the hills before sunrise');
   expect(current.demoVersion).toBe(await page.evaluate(async () => (await import('/src/dev/sampleData.js')).GUEST_TOUR_VERSION));

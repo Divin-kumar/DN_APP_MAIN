@@ -1,5 +1,11 @@
 # DN — Change Log
 
+## CHG-20261219-646 | Repair Guest verification and dependency advisories
+
+- **Evidence.** On e174482, development deployment and all four Chromium shards succeeded; WebKit run 50511730840 failed waiting for Guest photos and on a duplicated PDF Studio landmark. Full verification run 50511730880 reported Vite (GHSA-p4f5-76q4-ffq7) and semver (GHSA-rfgr-cjwv-66j6).
+- **Scope.** Update Vite 7.3.7 to 7.3.8 and semver 6.3.1 to 6.3.2 in the existing dependency graph, using npm registry tarball integrity metadata. Wait for initial Guest photo readiness before a document navigation, retain refresh and personal-record assertions, capture photo preparation warnings, and target the inner PDF Studio region.
+- **Verification.** Targeted WebKit and full release workflows requested. Results pending; physical Safari and VoiceOver remain manual. Development only; no production or Android changes.
+
 ## CHG-20261219-645 | Verify the Guest phone flows in WebKit
 
 - **Scope.** Add an opt-in WebKit run for the iPhone 15 Plus profile. Check Transaction controls with 150% labels at 430 and 320 CSS pixels, cancel the form, and open Finance and PDF from the sample getaway using their accessible names.

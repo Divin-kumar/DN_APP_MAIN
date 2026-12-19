@@ -58,5 +58,7 @@ test('Guest Transaction fields fit with larger labels and Moment links use their
   await expect(page).toHaveURL(/\/transactions$/);
   await pdf.click();
   await expect(pdf).toHaveAttribute('aria-current', 'page');
-  await expect(page.getByRole('region', { name: 'PDF Studio', exact: true })).toBeVisible();
+  const studio = page.locator('section[aria-label="PDF Studio"]');
+  await expect(studio).toHaveCount(1);
+  await expect(studio).toBeVisible();
 });
