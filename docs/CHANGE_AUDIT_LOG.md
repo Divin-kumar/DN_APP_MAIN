@@ -1,5 +1,12 @@
 # DN — Change Log
 
+## CHG-20261219-645 | Verify the Guest phone flows in WebKit
+
+- **Scope.** Add an opt-in WebKit run for the iPhone 15 Plus profile. Check Transaction controls with 150% labels at 430 and 320 CSS pixels, cancel the form, and open Finance and PDF from the sample getaway using their accessible names.
+- **Guest isolation.** The existing refresh regression now creates a personal Moment through the form, confirms it disappears from the demo, compares its saved records across refresh, and opens the Moment after returning to personal Guest data. All records used by the check belong to the test browser.
+- **Executed on prior source 5d7bbc4.** Full verification run 48976323760 recorded 309 browser passes and two skips. Development run 48976323793 verified Hosting and its About ledger. The live development Guest form and desktop Moment links opened, and 638 unit tests, lint, build and documentation checks passed locally.
+- **Verification at commit time.** The two WebKit cases are selected for CI. Physical Safari page zoom and spoken VoiceOver output remain open. Both checks use the public examples already present in src/dev/sampleData.js, edition 2026.12.12.1.
+
 ## CHG-20261212-644 | Prevent overlapping Guest demo refresh actions
 
 - **Executed on prior source 3891484.** Full verification run 48951813601 passed 638 Node tests, lint, build, documentation, zero dependency advisories, offline/PDF/originals and upgrade checks; browser shards reported 309 passed, 2 skipped, 0 failed. Development run 48951813713 verified the exact build on Hosting; production skipped.

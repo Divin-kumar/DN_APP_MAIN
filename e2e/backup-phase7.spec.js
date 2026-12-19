@@ -109,24 +109,43 @@ test('backup reading can be cancelled before confirmation or persistence and the
   expect(errors).toEqual([]);
 });
 
-test('new Guest backup guidance is versioned and older edited tours wait for explicit refresh', async ({ page }) => {
+test('new Guest backup guidance is versioned and older edited tours wait for explicit refresh', { tag: '@guest-mobile' }, async ({ page }) => {
+  test.setTimeout(60000);
   await page.goto('/login');
   await page.getByRole('button', { name: 'Continue as Guest' }).click();
   await page.goto('/settings');
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('dn_dev_fixture_data') || 'null')?.imagesReady), { timeout: 20000 }).toBe(true);
+  const panel = page.getByRole('region', { name: 'Explore DN guest demo' });
+  await panel.getByRole('button', { name: 'Use my Guest data' }).click();
+  await expect(panel.getByRole('button', { name: 'Explore demo', exact: true })).toBeVisible();
+
+  const personalMoment = page.getByRole('button', { name: 'Open Private Guest memory', exact: true });
+  await page.goto('/events?create=event');
+  const editor = page.getByRole('dialog', { name: 'New Moment' });
+  await editor.getByRole('textbox', { name: 'Moment name' }).fill('Private Guest memory');
+  await editor.getByRole('button', { name: 'Save Moment' }).click();
+  await expect(editor).toHaveCount(0);
+  await page.goto('/events');
+  await expect(personalMoment).toBeVisible();
+  const personal = await page.evaluate(() => localStorage.getItem('dn_guest_eventGroups'));
+
+  await page.goto('/settings');
+  await panel.getByRole('button', { name: 'Explore demo', exact: true }).click();
+  await expect(panel.getByRole('button', { name: 'Refresh demo' })).toBeEnabled({ timeout: 20000 });
+  await page.goto('/events');
+  await expect(page.getByRole('button', { name: 'Open Explore DN · Our little getaway' })).toBeVisible();
+  await expect(personalMoment).toHaveCount(0);
+  await page.goto('/settings');
   const existing = await page.evaluate(() => {
     const data = JSON.parse(localStorage.getItem('dn_dev_fixture_data'));
     data.demoVersion = 'an-earlier-edition';
     data.events[0].notes = 'My own edited demonstration';
-    localStorage.setItem('dn_guest_eventGroups', JSON.stringify([{ id: 'private-refresh-moment', name: 'Private Guest memory', type: 'Personal', date: '2026-10-28', activities: [], memories: [], attachments: [] }]));
     localStorage.setItem('dn_dev_fixture_data', JSON.stringify(data));
     return data.events[0].notes;
   });
   await page.reload();
-  const panel = page.getByRole('region', { name: 'Explore DN guest demo' });
   await expect(panel).toContainText('Updated examples available');
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('dn_dev_fixture_data')).events[0].notes)).toBe(existing);
-  const personal = await page.evaluate(() => localStorage.getItem('dn_guest_eventGroups'));
   // Hold photo generation so the busy state is deterministic on fast CI runners.
   await page.evaluate(() => {
     const original = HTMLCanvasElement.prototype.toBlob;
@@ -152,6 +171,7 @@ test('new Guest backup guidance is versioned and older edited tours wait for exp
   expect(await page.evaluate(() => localStorage.getItem('dn_guest_eventGroups'))).toBe(personal);
   await panel.getByRole('button', { name: 'Use my Guest data' }).click();
   await page.goto('/events');
-  await expect(page.getByText('Private Guest memory')).toBeVisible();
   await expect(page.getByRole('region', { name: 'Explore DN sample data' })).toHaveCount(0);
+  await personalMoment.click();
+  await expect(page.getByRole('heading', { name: 'Private Guest memory', exact: true })).toBeVisible();
 });

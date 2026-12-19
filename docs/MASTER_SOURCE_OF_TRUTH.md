@@ -8,6 +8,8 @@ PDF Studio names the download and thumbnail controls Download PDF and Pages. Pag
 
 ## Mobile readability and touch targets (10 December 2026, development)
 
+The optional WebKit checks exercise 150% Transaction labels, the Finance and PDF links in the public Guest tour, and opening a personal Moment after refreshing the demo and switching back. They use an emulated iPhone 15 Plus. See CHG-20261219-645 for the verification scope.
+
 Phase 3 improves secondary copy in selected mobile lists and settings, common record form labels and placeholders, and keyboard focus colors. Header theme and profile controls target at least 44 by 44 CSS pixels. Existing semantic status colors, date/time geometry, compact filters, photo and PDF presentation, desktop layout and stored data are preserved. The release-information tests check the three v2.3.15 highlights. On mobile Transaction forms, paired controls start below the taller label, so Type and Category stay aligned when a label wraps. See CHG-20261210-637 and CHG-20261212-638 for browser coverage. Native-device acceptance is pending.
 
 ## UI acceptance and verification repair (10 December 2026, development)
