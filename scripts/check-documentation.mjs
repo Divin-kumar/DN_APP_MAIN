@@ -24,7 +24,11 @@ for (const file of allowed.filter((path) => !path.endsWith('CHANGE_AUDIT_LOG.md'
 }
 const base = process.argv[2] || 'HEAD';
 if (base !== 'HEAD' && !/^[a-f\d]{7,40}$/i.test(base)) throw new Error('Supply HEAD or a Git base commit SHA.');
-const previous = execFileSync('git', ['show', `${base}:docs/CHANGE_AUDIT_LOG.md`], { cwd: root, encoding: 'utf8' });
+const auditObject = `${base}:docs/CHANGE_AUDIT_LOG.md`;
+// Size the Git read to the actual history rather than Node's default 1 MiB buffer.
+const previousBytes = Number(execFileSync('git', ['cat-file', '-s', auditObject], { cwd: root, encoding: 'utf8' }).trim());
+if (!Number.isSafeInteger(previousBytes) || previousBytes < 0) throw new Error('Invalid historical audit log size.');
+const previous = execFileSync('git', ['show', auditObject], { cwd: root, encoding: 'utf8', maxBuffer: previousBytes + 1024 });
 const current = readFileSync(join(root, 'docs/CHANGE_AUDIT_LOG.md'), 'utf8');
 const audit = verifyAuditLog(previous, current);
 const master = readFileSync(join(root, 'docs/MASTER_SOURCE_OF_TRUTH.md'), 'utf8');
